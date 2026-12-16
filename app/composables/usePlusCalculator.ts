@@ -192,12 +192,6 @@ export const usePlusCalculator = () => {
   const { config, modelOf, colorsOf, heightOf, heightValid, heightOptions } = base;
 
   const state = useState<PlusState>("plusCalculatorState", initialState);
-  // LAIKINA – du kraštinių variantai bandymui (išsirinkus – vienas išimamas kartu su ?kv=b):
-  // a (numatytas) – „be tvoros“ ir žingsnyje „Sklypas“, ir žingsnyje „Tvora“ (atžymėjus kraštinę);
-  // b (?kv=b) – „be tvoros“ tik žingsnyje „Sklypas“ (ir paspaudus kraštinę vaizde), žingsnyje „Tvora“ kraštinė tik
-  // perkeliama tarp tvorų (sąrašas rodomas, kai tvorų kelios)
-  const route = useRoute();
-  const sidesVariant = computed<"a" | "b">(() => (route.query.kv === "b" ? "b" : "a"));
   // vartų žingsnyje paskutinės pridėtos ar keičiamos angos id – prie jos priartinama kamera
   const focusedOpening = useState<number | null>("plusFocusedOpening", () => null);
   const result = useState<EstimateResponse | null>("plusCalculatorResult", () => null);
@@ -485,16 +479,11 @@ export const usePlusCalculator = () => {
     side.fence = side.fence === null ? fence.value.id : null;
   };
 
-  // Kraštinė priskiriama redaguojamai tvorai arba (jau jai priklausanti) lieka be tvoros.
-  // Variantas b: tik perkeliama redaguojamai tvorai (be tvoros – žingsnyje „Sklypas“)
+  // Kraštinė su tvora perkeliama redaguojamai tvorai. Ar kraštinėje reikia tvoros – tik žingsnyje „Sklypas“
+  // (ir paspaudus kraštinę vaizde, toggleSide), todėl čia kraštinė be tvoros nelieka
   const assignSide = (index: number) => {
     const side = state.value.sides[index];
-    if (!side) return;
-    if (sidesVariant.value === "b") {
-      if (side.fence !== null) side.fence = fence.value.id;
-      return;
-    }
-    side.fence = side.fence === fence.value.id ? null : fence.value.id;
+    if (side && side.fence !== null) side.fence = fence.value.id;
   };
 
   const canAddFence = computed(() => !!config.value && state.value.fences.length < Math.min(config.value.maxFences, FENCE_MARKS.length));
@@ -960,7 +949,6 @@ export const usePlusCalculator = () => {
     ensureDefaults,
     toggleSide,
     assignSide,
-    sidesVariant,
     canAddPlusFence: canAddFence,
     addPlusFence: addFence,
     removePlusFence: removeFence,
