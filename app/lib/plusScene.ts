@@ -625,21 +625,8 @@ export function createPlusScene(canvas: HTMLCanvasElement, onLabels: (labels: Sc
             sy: CAP_HEIGHT,
             sz: 2 * (TRIM_BACK + TRIM_RETURN) + 0.002,
           });
-          return;
         }
-        // kepurė ant stulpo (skarda šiek tiek platesnė už stulpą)
-        if (!segment) {
-          const cap = at(t - size / 2 - 0.006, 0);
-          addPost(`cap:${fence.color}:${size}`, color, {
-            x: cap.x,
-            y: top + 0.02,
-            z: cap.z,
-            angle,
-            sx: size + 0.012,
-            sy: 0.02,
-            sz: depth + 0.012,
-          });
-        }
+        // be apkaustų (ir tvoralentėms, segmentams) – paprastas stulpas be kepurės
       };
 
       const plinths: Placement[] = [];
