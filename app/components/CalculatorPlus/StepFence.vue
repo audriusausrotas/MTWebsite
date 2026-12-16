@@ -3,7 +3,8 @@ import type { CalculatorCategory, CalculatorModel } from "#shared/types/calculat
 import { FENCE_MARKS, type PlinthNeed, type PolesNeed } from "~/composables/usePlusCalculator";
 
 // 2 žingsnis – tvora: kurioms kraštinėms, modelis, pramatomumas, aukštis, stulpai ir pamatėliai.
-// Skirtingoms kraštinėms – skirtingos tvoros („Pridėti kitą tvorą“), iki MTSoft leidžiamo skaičiaus.
+// Skirtingoms kraštinėms – skirtingos tvoros („+ Pridėti kitą tvorą“ ir „×“ – viršuje, prie tvorų skirtukų),
+// iki MTSoft leidžiamo skaičiaus.
 const { t, locale } = useI18n();
 const {
   config,
@@ -17,9 +18,6 @@ const {
   heightValid,
   selectPlusModel,
   selectSeeThrough,
-  canAddPlusFence,
-  addPlusFence,
-  removePlusFence,
   fenceLength,
   fenceIndexOf,
 } = usePlusCalculator();
@@ -63,18 +61,18 @@ const PLINTHS: PlinthNeed[] = ["need", "none", "existing"];
       <p class="text-sm text-gray-600">{{ t("calcPlus.fence.help") }}</p>
     </div>
 
-    <CalculatorPlusFenceTabs />
+    <CalculatorPlusFenceTabs manage />
 
     <!-- kraštinės -->
     <div class="flex flex-col gap-2">
       <h3 class="text-xs font-bold tracking-widest text-gray-500 uppercase">{{ t("calcPlus.fence.sides") }}</h3>
-      <div class="flex flex-wrap gap-2">
+      <div class="flex flex-wrap gap-2 *:grow *:basis-[calc(50%-0.25rem)]">
         <button
           v-for="(side, index) in plus.sides"
           :key="side.id"
           type="button"
           :aria-pressed="side.fence === plusFence.id"
-          class="flex items-center gap-2 min-h-11 px-3 py-1.5 border-2 rounded-lg font-bold transition-colors hover:cursor-pointer"
+          class="flex items-center justify-center gap-2 min-h-11 px-3 py-1.5 border-2 rounded-lg font-bold transition-colors hover:cursor-pointer"
           :class="side.fence === plusFence.id ? 'text-white' : 'bg-white border-gray-300 hover:border-black'"
           :style="
             side.fence === plusFence.id
@@ -104,14 +102,14 @@ const PLINTHS: PlinthNeed[] = ["need", "none", "existing"];
     <!-- modelis -->
     <div class="flex flex-col gap-3">
       <h3 class="text-xs font-bold tracking-widest text-gray-500 uppercase">{{ t("calc.steps.model") }}</h3>
-      <div v-if="groups.length > 1" class="flex flex-wrap gap-2" role="tablist">
+      <div v-if="groups.length > 1" class="flex flex-wrap gap-2 *:grow *:basis-[calc(50%-0.25rem)]" role="tablist">
         <button
           v-for="group in groups"
           :key="group.category"
           type="button"
           role="tab"
           :aria-selected="shown?.category === group.category"
-          class="min-h-10 px-3 py-1.5 border-2 rounded-lg text-sm font-bold transition-colors hover:cursor-pointer"
+          class="min-h-11 px-3 py-1.5 border-2 rounded-lg text-sm font-bold transition-colors hover:cursor-pointer"
           :class="shown?.category === group.category ? 'border-black bg-black text-white' : 'border-gray-300 bg-white hover:border-black'"
           @click="category = group.category"
         >
@@ -147,7 +145,7 @@ const PLINTHS: PlinthNeed[] = ["need", "none", "existing"];
       <!-- pramatomumas -->
       <div v-if="plusModel.seeThrough.length" class="flex flex-col gap-2">
         <h3 class="text-xs font-bold tracking-widest text-gray-500 uppercase">{{ t("calc.seeThrough.title") }}</h3>
-        <div class="flex flex-wrap gap-2">
+        <div class="flex flex-wrap gap-2 *:grow *:basis-[calc(50%-0.25rem)]">
           <CalculatorChip
             v-for="value in plusModel.seeThrough"
             :key="value"
@@ -162,7 +160,7 @@ const PLINTHS: PlinthNeed[] = ["need", "none", "existing"];
       <!-- tvoralentės: vienpusės ar dvipusės -->
       <div v-if="plusModel.twoSided" class="flex flex-col gap-2">
         <h3 class="text-xs font-bold tracking-widest text-gray-500 uppercase">{{ t("calc.boards.title") }}</h3>
-        <div class="flex flex-wrap gap-2">
+        <div class="flex flex-wrap gap-2 *:grow *:basis-[calc(50%-0.25rem)]">
           <CalculatorChip :selected="!plusFence.twoSided" @select="plusFence.twoSided = false">{{ t("calc.boards.oneSided") }}</CalculatorChip>
           <CalculatorChip :selected="plusFence.twoSided" @select="plusFence.twoSided = true">{{ t("calc.boards.twoSided") }}</CalculatorChip>
         </div>
@@ -171,7 +169,7 @@ const PLINTHS: PlinthNeed[] = ["need", "none", "existing"];
       <!-- aukštis -->
       <div class="flex flex-col gap-2">
         <h3 class="text-xs font-bold tracking-widest text-gray-500 uppercase">{{ t("calcPlus.fence.height") }}</h3>
-        <div class="flex flex-wrap gap-2">
+        <div class="flex flex-wrap gap-2 *:grow *:basis-[calc(25%-0.375rem)]">
           <CalculatorChip
             v-for="value in heightChoices(plusFence)"
             :key="value"
@@ -212,7 +210,7 @@ const PLINTHS: PlinthNeed[] = ["need", "none", "existing"];
       <!-- stulpai ir pamatėliai -->
       <div class="flex flex-col gap-2">
         <h3 class="text-xs font-bold tracking-widest text-gray-500 uppercase">{{ t("calcPlus.parts.poles") }}</h3>
-        <div class="flex flex-wrap gap-2">
+        <div class="flex flex-wrap gap-2 *:grow *:basis-[calc(50%-0.25rem)]">
           <CalculatorChip v-for="value in POLES" :key="value" :selected="plusFence.poles === value" @select="plusFence.poles = value">
             {{ t(`calcPlus.parts.poles_${value}`) }}
           </CalculatorChip>
@@ -220,7 +218,7 @@ const PLINTHS: PlinthNeed[] = ["need", "none", "existing"];
       </div>
       <div class="flex flex-col gap-2">
         <h3 class="text-xs font-bold tracking-widest text-gray-500 uppercase">{{ t("calcPlus.parts.plinth") }}</h3>
-        <div class="flex flex-wrap gap-2">
+        <div class="flex flex-wrap gap-2 *:grow *:basis-[calc(33.333%-0.334rem)] *:px-2">
           <CalculatorChip v-for="value in PLINTHS" :key="value" :selected="plusFence.plinth === value" @select="plusFence.plinth = value">
             {{ t(`calcPlus.parts.plinth_${value}`) }}
           </CalculatorChip>
@@ -228,28 +226,5 @@ const PLINTHS: PlinthNeed[] = ["need", "none", "existing"];
         <p class="text-sm text-gray-600">{{ t("calcPlus.parts.help") }}</p>
       </div>
     </template>
-
-    <!-- kitos tvoros -->
-    <div class="flex flex-col gap-2 pt-2 border-t border-gray-200">
-      <p class="text-sm text-gray-600">{{ t("calcPlus.fence.otherHelp") }}</p>
-      <div class="flex flex-wrap gap-2">
-        <button
-          v-if="canAddPlusFence"
-          type="button"
-          class="min-h-11 px-4 py-2 border-2 border-gray-300 rounded-lg font-bold hover:border-red-main hover:text-red-main hover:cursor-pointer"
-          @click="addPlusFence"
-        >
-          + {{ t("calc.fences.add") }}
-        </button>
-        <button
-          v-if="plus.fences.length > 1"
-          type="button"
-          class="min-h-11 px-4 py-2 border-2 border-gray-300 rounded-lg font-bold text-gray-600 hover:border-red-main hover:text-red-main hover:cursor-pointer"
-          @click="removePlusFence(plus.active)"
-        >
-          {{ t("calcPlus.fence.remove", { n: plus.active + 1 }) }}
-        </button>
-      </div>
-    </div>
   </div>
 </template>

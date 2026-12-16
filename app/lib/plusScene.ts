@@ -49,8 +49,18 @@ export interface SceneLabel {
   visible: boolean;
 }
 
+// Kameros taikinys: kraštinės vieta `at` metrų nuo jos pradžios, matomas plotis `span` m, tvoros aukštis m
+export interface CameraFocus {
+  side: number;
+  at: number;
+  span: number;
+  height: number;
+}
+
 export interface PlusScene {
   update(data: SceneData): void;
+  // null – pradinis vaizdas (visas sklypas)
+  focus(target: CameraFocus | null): void;
   resize(): void;
   rotate(degrees: number): void;
   zoom(factor: number): void;
@@ -791,14 +801,21 @@ export function createPlusScene(canvas: HTMLCanvasElement, onLabels: (labels: Sc
           addPost(`handle`, dark, { x: h.x, y: 1.0, z: h.z, angle: frame.angle, sx: 0.12, sy: 0.025, sz: 0.025 });
         } else if (opening.kind === "swing") {
           const half = (outer - inner) / 2 - 0.01;
-          leftLeaf(inner, half);
-          rightLeaf(outer, half);
+          const left = leftLeaf(inner, half);
+          const right = rightLeaf(outer, half);
           if (opening.automatics) {
-            // pavaros kiemo pusėje prie stulpų
-            [inner + 0.1, outer - 0.6].forEach((t) => {
-              const m = at(t, -0.12);
-              addPost(`motor`, dark, { x: m.x, y: 0.75, z: m.z, angle, sx: 0.5, sy: 0.07, sz: 0.07 });
-            });
+            // linijinės pavaros kiemo pusėje: nuo laikiklio ant stulpo (už vyrio) iki pravertos varčios –
+            // sukasi kartu su varčia, todėl niekur nekyšo
+            const y = 0.75;
+            const reach = Math.min(0.6, half * 0.5);
+            // laikiklis – trumpas strypas nuo stulpo kiemo pusės iki pavaros galo
+            const drive = (t: number, onLeaf: { x: number; z: number }) => {
+              const mount = point(t, y, -0.16);
+              beam(point(t, y, -0.04), mount, 0.05, dark);
+              beam(mount, new THREE.Vector3(onLeaf.x, y, onLeaf.z), 0.07, dark);
+            };
+            drive(from + 0.02, left.at(reach, -0.06));
+            drive(to - 0.02, right.at(half - reach, -0.06));
           }
         } else {
           // stumdomi: varčia angoje, uodega (atsvara) – už angos atitraukimo pusėje, kiemo pusėje
@@ -883,24 +900,34 @@ export function createPlusScene(canvas: HTMLCanvasElement, onLabels: (labels: Sc
 
   // ---------- sklandūs kameros judesiai (mygtukai)
 
-  let tween: { from: THREE.Spherical; to: THREE.Spherical; fromTarget: THREE.Vector3; toTarget: THREE.Vector3; start: number } | null = null;
+  let tween: {
+    from: THREE.Spherical;
+    to: THREE.Spherical;
+    fromTarget: THREE.Vector3;
+    toTarget: THREE.Vector3;
+    start: number;
+    ms: number;
+  } | null = null;
   const TWEEN_MS = 380;
+  // perėjimas tarp žingsnių – lėčiau, kad būtų aišku, kur „nuskrido“
+  const FOCUS_MS = 650;
+  let corners: Point[] = [];
 
   const sphericalOf = (pos: THREE.Vector3, target: THREE.Vector3) => new THREE.Spherical().setFromVector3(pos.clone().sub(target));
 
-  const animate = (to: THREE.Spherical, toTarget: THREE.Vector3) => {
+  const animate = (to: THREE.Spherical, toTarget: THREE.Vector3, ms = TWEEN_MS) => {
     const from = sphericalOf(camera.position, controls.target);
     // trumpesnis kelias aplink
     let delta = to.theta - from.theta;
     delta = Math.atan2(Math.sin(delta), Math.cos(delta));
     to.theta = from.theta + delta;
-    tween = { from, to, fromTarget: controls.target.clone(), toTarget, start: performance.now() };
+    tween = { from, to, fromTarget: controls.target.clone(), toTarget, start: performance.now(), ms };
   };
 
   const stepTween = (now: number) => {
     if (!tween) return false;
-    const t = Math.min(1, (now - tween.start) / TWEEN_MS);
-    const e = 1 - (1 - t) ** 3;
+    const t = Math.min(1, (now - tween.start) / tween.ms);
+    const e = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
     const s = new THREE.Spherical(
       THREE.MathUtils.lerp(tween.from.radius, tween.to.radius, e),
       THREE.MathUtils.lerp(tween.from.phi, tween.to.phi, e),
@@ -957,6 +984,7 @@ export function createPlusScene(canvas: HTMLCanvasElement, onLabels: (labels: Sc
       scene.add(world);
       buildEnvironment(data);
       buildFences(data);
+      corners = data.corners;
 
       // etiketės – už tvoros prie žemės, ilgiausios atkarpos be vartų viduryje (kad neuždengtų vartų)
       anchors = data.corners.map((_corner, index) => {
@@ -1020,6 +1048,29 @@ export function createPlusScene(canvas: HTMLCanvasElement, onLabels: (labels: Sc
 
     reset() {
       animate(sphericalOf(home.position, home.target), home.target.clone());
+    },
+
+    focus(target) {
+      if (!target || !corners[target.side]) {
+        animate(sphericalOf(home.position, home.target), home.target.clone(), FOCUS_MS);
+        return;
+      }
+      const { a, dir, normal } = sideFrame(corners, target.side);
+      const point = new THREE.Vector3(a[0] + dir[0] * target.at, Math.min(target.height * 0.62, 1.3), a[1] + dir[1] * target.at);
+      // iš lauko (gatvės) pusės, ~25° įstrižai ir šiek tiek iš viršaus
+      const turn = THREE.MathUtils.degToRad(25);
+      const horizontal = new THREE.Vector3(
+        normal[0] * Math.cos(turn) + dir[0] * Math.sin(turn),
+        0,
+        normal[1] * Math.cos(turn) + dir[1] * Math.sin(turn),
+      );
+      // atstumas: kad tilptų `span` metrų pločio (siaurame ekrane – ir pagal plotį), su atsarga
+      const vertical = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+      const half = Math.max(target.span / 2, target.height * 0.9) * 1.25;
+      const distance = THREE.MathUtils.clamp(half / (vertical * Math.min(camera.aspect, 1.6)), controls.minDistance, controls.maxDistance);
+      const phi = THREE.MathUtils.degToRad(72);
+      const to = new THREE.Spherical(distance, phi, Math.atan2(horizontal.x, horizontal.z));
+      animate(to, point, FOCUS_MS);
     },
 
     dispose() {

@@ -3,7 +3,7 @@ import { FENCE_MARKS } from "~/composables/usePlusCalculator";
 
 // 5 žingsnis – rezultatas: kiekvienos tvoros pasirinkimai, montavimas, MTSoft kaina ir iš ko ji susideda;
 // „Gauti pasiūlymą“ (užklausa vadybininkui) ir „Dalintis nuoroda“ (atidaro skaičiuoklę su tais pačiais pasirinkimais)
-const { t } = useI18n();
+const { t, locale } = useI18n();
 const localePath = useLocalePath();
 const { plus, plusResult, plusLoading, plusMissing, plusRequest, usedFences, fenceIndexOf, config, consoleCount, shareCode } =
   usePlusCalculator();
@@ -50,6 +50,23 @@ const share = async () => {
 const requestOpen = ref(false);
 const price = computed(() => (plusResult.value?.status === "ok" ? plusResult.value.price : null));
 const canRequest = computed(() => !!plusRequest.value);
+
+// ---------- detali sąmata (MTSoft eilutės su PVM; kol MTSoft jų negrąžina – tik stambios dalys)
+
+const money = (value: number) =>
+  new Intl.NumberFormat(locale.value === "en" ? "en-GB" : "lt-LT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value);
+
+const groups = computed(() => {
+  const result = plusResult.value;
+  if (result?.status !== "ok") return [];
+  const lines = result.lines;
+  return [
+    { key: "materials", label: t("calc.summary.materials"), total: result.parts.materials, lines: lines?.materials ?? [] },
+    { key: "gates", label: t("calc.summary.gates"), total: result.parts.gates, lines: lines?.gates ?? [] },
+    { key: "works", label: t("calc.summary.works"), total: result.parts.works, lines: lines?.works ?? [] },
+    { key: "mailConsoles", label: t("calcPlus.result.mailConsoles"), total: result.parts.mailConsoles ?? 0, lines: lines?.mailConsoles ?? [] },
+  ].filter((group) => group.total > 0 || group.lines.length);
+});
 </script>
 
 <template>
@@ -91,17 +108,23 @@ const canRequest = computed(() => !!plusRequest.value);
           <span class="font-semibold">{{ t("calc.summary.price") }}</span>
           <span class="text-2xl font-bold" :class="plusLoading ? 'opacity-40' : ''">{{ number(plusResult.price) }} €</span>
         </div>
-        <div class="flex justify-between text-sm text-gray-600">
-          <span>{{ t("calc.summary.materials") }}</span><span>{{ number(plusResult.parts.materials) }} €</span>
-        </div>
-        <div v-if="plusResult.parts.gates" class="flex justify-between text-sm text-gray-600">
-          <span>{{ t("calc.summary.gates") }}</span><span>{{ number(plusResult.parts.gates) }} €</span>
-        </div>
-        <div v-if="plusResult.parts.works" class="flex justify-between text-sm text-gray-600">
-          <span>{{ t("calc.summary.works") }}</span><span>{{ number(plusResult.parts.works) }} €</span>
-        </div>
-        <div v-if="plusResult.parts.mailConsoles" class="flex justify-between text-sm text-gray-600">
-          <span>{{ t("calcPlus.result.mailConsoles") }}</span><span>{{ number(plusResult.parts.mailConsoles) }} €</span>
+        <div v-for="group in groups" :key="group.key" class="flex flex-col" :class="plusLoading ? 'opacity-40' : ''">
+          <div class="flex justify-between gap-4 text-sm" :class="group.lines.length ? 'font-bold text-gray-800 pt-2' : 'text-gray-600'">
+            <span>{{ group.label }}</span><span class="shrink-0">{{ number(group.total) }} €</span>
+          </div>
+          <ul v-if="group.lines.length" class="flex flex-col mt-1 border-t border-gray-200">
+            <li
+              v-for="(line, index) in group.lines"
+              :key="index"
+              class="flex items-baseline justify-between gap-3 py-1 text-xs text-gray-600 border-b border-gray-200"
+            >
+              <span class="min-w-0">
+                {{ line.name }}
+                <span class="whitespace-nowrap text-gray-400">× {{ number(line.quantity, 2) }}</span>
+              </span>
+              <span class="shrink-0 tabular-nums">{{ money(line.price) }} €</span>
+            </li>
+          </ul>
         </div>
         <p v-if="consoleCount && !config?.mailConsole" class="text-sm text-amber-700">{{ t("calcPlus.gates.consoleNoPrice") }}</p>
         <p class="text-sm text-gray-500">{{ t("calc.summary.net", { value: number(plusResult.priceNet) }) }}</p>

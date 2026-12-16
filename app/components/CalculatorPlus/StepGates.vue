@@ -21,6 +21,7 @@ const {
   moveOpening,
   setGateStyle,
   setGateWidth,
+  focusOpening,
 } = usePlusCalculator();
 
 const number = (value: number, digits = 2) =>
@@ -76,13 +77,13 @@ const onSlide = (entry: PlacedOpening, event: Event) => moveOpening(entry.openin
       <!-- kraštinė ir pridėjimas -->
       <div class="flex flex-col gap-2">
         <h3 class="text-xs font-bold tracking-widest text-gray-500 uppercase">{{ t("calcPlus.gates.side") }}</h3>
-        <div class="flex flex-wrap gap-2">
+        <div class="flex flex-wrap gap-2 *:grow *:basis-[calc(50%-0.25rem)]">
           <button
             v-for="{ index } in fencedSides"
             :key="index"
             type="button"
             :aria-pressed="plus.gateSide === index"
-            class="flex items-center gap-2 min-h-11 px-3 py-1.5 border-2 rounded-lg font-bold transition-colors hover:cursor-pointer"
+            class="flex items-center justify-center gap-2 min-h-11 px-3 py-1.5 border-2 rounded-lg font-bold transition-colors hover:cursor-pointer"
             :class="plus.gateSide === index ? 'text-white' : 'bg-white border-gray-300 hover:border-black'"
             :style="plus.gateSide === index ? { backgroundColor: markOf(index), borderColor: markOf(index) } : undefined"
             @click="plus.gateSide = index"
@@ -117,6 +118,7 @@ const onSlide = (entry: PlacedOpening, event: Event) => moveOpening(entry.openin
           :key="entry.opening.id"
           class="flex flex-col gap-3 p-3 border-2 rounded-lg"
           :class="entry.active ? 'border-gray-200' : 'border-dashed border-gray-300 opacity-70'"
+          @pointerdown="focusOpening(entry.opening.id)"
         >
           <div class="flex items-center gap-2">
             <span
@@ -142,7 +144,7 @@ const onSlide = (entry: PlacedOpening, event: Event) => moveOpening(entry.openin
             <!-- vartai: tipas, plotis, atitraukimas, automatika -->
             <template v-if="entry.opening.kind === 'gate'">
               <p v-if="isSegmentFence(fenceOfSide(entry.opening.side))" class="text-sm text-gray-600">{{ t("calc.gates.kitText") }}</p>
-              <div v-else-if="stylesOf(entry).length > 1" class="flex flex-wrap gap-2">
+              <div v-else-if="stylesOf(entry).length > 1" class="flex flex-wrap gap-2 *:grow *:basis-[calc(50%-0.25rem)]">
                 <CalculatorChip
                   v-for="style in stylesOf(entry)"
                   :key="style"
@@ -155,7 +157,7 @@ const onSlide = (entry: PlacedOpening, event: Event) => moveOpening(entry.openin
 
               <div class="flex flex-col gap-1.5">
                 <span class="text-sm font-semibold">{{ t("calc.gates.width") }}</span>
-                <div class="flex flex-wrap gap-2">
+                <div class="flex flex-wrap gap-2 *:grow *:basis-[calc(33.333%-0.334rem)] *:px-2">
                   <CalculatorChip
                     v-for="width in gateWidths(entry.opening.side, isSegmentFence(fenceOfSide(entry.opening.side)) ? 'swing' : entry.opening.style)"
                     :key="width"
@@ -169,7 +171,7 @@ const onSlide = (entry: PlacedOpening, event: Event) => moveOpening(entry.openin
 
               <div v-if="entry.opening.style === 'sliding' && !isSegmentFence(fenceOfSide(entry.opening.side))" class="flex flex-col gap-1.5">
                 <span class="text-sm font-semibold">{{ t("calcPlus.gates.direction") }}</span>
-                <div class="flex flex-wrap gap-2">
+                <div class="flex flex-wrap gap-2 *:grow *:basis-[calc(50%-0.25rem)]">
                   <CalculatorChip
                     v-for="direction in DIRECTIONS"
                     :key="direction"
@@ -185,7 +187,7 @@ const onSlide = (entry: PlacedOpening, event: Event) => moveOpening(entry.openin
                 </span>
               </div>
 
-              <div v-if="automationAvailable(entry.opening)" class="flex flex-wrap gap-2">
+              <div v-if="automationAvailable(entry.opening)" class="flex flex-wrap gap-2 *:grow *:basis-[calc(50%-0.25rem)]">
                 <CalculatorChip :selected="entry.opening.automatics" @select="entry.opening.automatics = true">
                   {{ t("calc.gates.withAutomatics") }}
                 </CalculatorChip>
@@ -200,7 +202,7 @@ const onSlide = (entry: PlacedOpening, event: Event) => moveOpening(entry.openin
               v-else-if="entry.opening.kind === 'wicket' && config?.gates.electricLock && !isSegmentFence(fenceOfSide(entry.opening.side))"
               class="flex flex-col gap-1.5"
             >
-              <div class="flex flex-wrap gap-2">
+              <div class="flex flex-wrap gap-2 *:grow *:basis-[calc(50%-0.25rem)]">
                 <CalculatorChip :selected="entry.opening.lock === 'simple'" @select="entry.opening.lock = 'simple'">
                   {{ t("calc.gates.lockSimple") }}
                 </CalculatorChip>

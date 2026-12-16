@@ -13,7 +13,7 @@ const color = computed({
 <template>
   <div class="flex flex-col gap-6">
     <div class="flex flex-col gap-1">
-      <h2 class="text-xl font-bold">{{ t("calc.steps.color") }}</h2>
+      <h2 class="text-xl font-bold">{{ plusModel && !plusModel.steel ? t("calcPlus.steps.color") : t("calc.steps.color") }}</h2>
       <p class="text-sm text-gray-600">{{ t("calcPlus.color.help") }}</p>
     </div>
 

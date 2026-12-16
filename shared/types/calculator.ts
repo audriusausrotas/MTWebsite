@@ -108,6 +108,20 @@ export interface EstimateRequest {
   mailConsoles?: number;
 }
 
+// Detalios sąmatos eilutė: kiekis – kaip MTSoft pasiūlyme (be vienetų), suma – eurais su PVM
+export interface EstimateLine {
+  name: string;
+  quantity: number;
+  price: number;
+}
+
+export interface EstimateLines {
+  materials: EstimateLine[];
+  gates: EstimateLine[];
+  works: EstimateLine[];
+  mailConsoles?: EstimateLine[];
+}
+
 export type EstimateResponse =
   | {
       status: "ok";
@@ -116,6 +130,8 @@ export type EstimateResponse =
       priceNet: number;
       // dalys su PVM
       parts: { materials: number; gates: number; works: number; mailConsoles?: number };
+      // detali sąmata (kol MTSoft jos negrąžina – nėra)
+      lines?: EstimateLines;
     }
   // kainą paskaičiuos vadybininkas (kainyne kažko nerasta)
   | { status: "manual" }

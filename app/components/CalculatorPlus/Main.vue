@@ -97,17 +97,18 @@ const priceText = computed(() => {
         id="plus-steps"
         class="scroll-mt-[calc(40svh+92px)] lg:scroll-mt-0 flex flex-col min-w-0 lg:w-[460px] lg:shrink-0 bg-white border border-gray-200 rounded-xl lg:overflow-hidden"
       >
-        <nav class="flex gap-1 p-2 overflow-x-auto border-b border-gray-200" :aria-label="t('calcPlus.steps.label')">
+        <!-- visi žingsniai vienoje eilutėje (be slinkimo): be numerių, telefone – smulkiau -->
+        <nav class="flex gap-0.5 sm:gap-1 p-1.5 sm:p-2 border-b border-gray-200" :aria-label="t('calcPlus.steps.label')">
           <button
-            v-for="(step, index) in PLUS_STEPS"
+            v-for="step in PLUS_STEPS"
             :key="step"
             type="button"
             :aria-current="plus.step === step ? 'step' : undefined"
-            class="shrink-0 px-3 py-2 rounded-full text-sm font-semibold transition-colors hover:cursor-pointer"
+            class="flex-auto min-w-0 px-1 sm:px-2 py-2 rounded-full text-[13px] sm:text-sm font-semibold whitespace-nowrap transition-colors hover:cursor-pointer"
             :class="plus.step === step ? 'bg-black text-white' : 'text-gray-700 hover:bg-gray-100'"
             @click="go(step)"
           >
-            <span class="opacity-60">{{ index + 1 }}.</span> {{ t(`calcPlus.steps.${step}`) }}
+            {{ t(`calcPlus.steps.${step}`) }}
           </button>
         </nav>
 

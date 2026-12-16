@@ -1,6 +1,6 @@
 import type { CalculatorModel, EstimateFence, EstimateGate, EstimateRequest, EstimateResponse, WicketLock } from "#shared/types/calculator";
 import type { FenceSelection } from "~/composables/useCalculator";
-import type { SceneData, SceneFence, SceneOpening } from "~/lib/plusScene";
+import type { CameraFocus, SceneData, SceneFence, SceneOpening } from "~/lib/plusScene";
 import { edgeOf, polygonArea, selfIntersects, type PlotPoint } from "~/lib/plusGeometry";
 
 // „Skaičiuoklė plus“ (laikinas puslapis /skaiciuokle-plus): sklypas, kraštinės ir tvoros 3D vaizde.
@@ -185,6 +185,8 @@ export const usePlusCalculator = () => {
   const { config, modelOf, colorsOf, heightOf, heightValid, heightOptions } = base;
 
   const state = useState<PlusState>("plusCalculatorState", initialState);
+  // vartų žingsnyje paskutinės pridėtos ar keičiamos angos id – prie jos priartinama kamera
+  const focusedOpening = useState<number | null>("plusFocusedOpening", () => null);
   const result = useState<EstimateResponse | null>("plusCalculatorResult", () => null);
   const loading = useState<boolean>("plusCalculatorLoading", () => false);
 
@@ -354,6 +356,15 @@ export const usePlusCalculator = () => {
     opening.direction = around.left >= around.right ? "left" : "right";
     opening.automatics = kind === "gate" && automationAvailable(opening);
     value.openings.push(opening);
+    focusedOpening.value = opening.id;
+  };
+
+  // Lankytojas keičia šią angą (paspaudė jos kortelę) – kamera prie jos, kraštinė pažymima
+  const focusOpening = (id: number) => {
+    const opening = state.value.openings.find((item) => item.id === id);
+    if (!opening) return;
+    focusedOpening.value = id;
+    state.value.gateSide = opening.side;
   };
 
   const removeOpening = (id: number) => {
@@ -793,6 +804,72 @@ export const usePlusCalculator = () => {
     return true;
   };
 
+  // ---------- kamera pagal žingsnį
+  // Sklypas ir rezultatas – visas sklypas; tvora ir spalva – redaguojamos tvoros ilgiausia kraštinė; vartai – paskutiniai
+  // pridėti ar keičiami vartai (jei jų nėra – pasirinkta kraštinė). key keičiasi tik pakeitus žingsnį, tvorą ar angą –
+  // tada kamera ir pajuda (lankytojo pasukto vaizdo kitais pakeitimais negadina).
+
+  const freeRuns = (index: number) => {
+    const length = sideLength(index);
+    const runs: [number, number][] = [];
+    let cursor = 0;
+    placedOn(index)
+      .filter((entry) => entry.active)
+      .forEach((entry) => {
+        if (entry.start - cursor > 0.05) runs.push([cursor, entry.start]);
+        cursor = Math.max(cursor, entry.end);
+      });
+    if (length - cursor > 0.05) runs.push([cursor, length]);
+    return runs;
+  };
+
+  const fenceHeight = (index: number) => {
+    const item = fenceOfSide(index);
+    return (item ? (heightOf(item) ?? 150) : 150) / 100;
+  };
+
+  const cameraFocus = computed<{ key: string; focus: CameraFocus | null }>(() => {
+    const value = state.value;
+    if (value.step === "fence" || value.step === "color") {
+      const sides = sidesOf(fence.value).map(({ index }) => index);
+      if (!sides.length) return { key: "home", focus: null };
+      const side = sides.reduce((best, index) => (sideLength(index) > sideLength(best) ? index : best), sides[0]!);
+      const runs = freeRuns(side);
+      const run = runs.reduce<[number, number]>((best, item) => (item[1] - item[0] > best[1] - best[0] ? item : best), runs[0] ?? [0, sideLength(side)]);
+      const span = Math.min(run[1] - run[0], 7.5);
+      return {
+        key: `fence:${fence.value.id}:${side}`,
+        focus: { side, at: (run[0] + run[1]) / 2, span: Math.max(span, 3), height: fenceHeight(side) },
+      };
+    }
+    if (value.step === "gates") {
+      const active = placed.value.filter((entry) => entry.active);
+      const entry =
+        active.find((item) => item.opening.id === focusedOpening.value && item.opening.side === value.gateSide) ??
+        [...active].reverse().find((item) => item.opening.side === value.gateSide);
+      if (entry) {
+        const width = entry.end - entry.start;
+        // stumdomiems – kartu ir atitraukimo vieta
+        const sliding = entry.opening.kind === "gate" && entry.opening.style === "sliding" && !isSegment(fenceOfSide(entry.opening.side));
+        const shift = sliding ? (entry.opening.direction === "right" ? width / 2 : -width / 2) : 0;
+        return {
+          key: `opening:${entry.opening.id}`,
+          focus: {
+            side: entry.opening.side,
+            at: (entry.start + entry.end) / 2 + shift / 2,
+            span: Math.max(width * (sliding ? 2 : 1) + 2.5, 4),
+            height: fenceHeight(entry.opening.side),
+          },
+        };
+      }
+      const side = value.gateSide;
+      if (side >= value.sides.length || value.sides[side]?.fence === null) return { key: "home", focus: null };
+      const length = sideLength(side);
+      return { key: `side:${side}`, focus: { side, at: length / 2, span: Math.min(length, 12), height: fenceHeight(side) } };
+    }
+    return { key: "home", focus: null };
+  });
+
   // ---------- 3D vaizdas
 
   const sceneFence = (item: PlusFence): SceneFence | null => {
@@ -895,5 +972,7 @@ export const usePlusCalculator = () => {
     setGateWidth,
     shareCode,
     restoreShare,
+    focusOpening,
+    cameraFocus,
   };
 };

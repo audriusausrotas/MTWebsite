@@ -4,7 +4,7 @@ import type { PlusScene, SceneLabel } from "~/lib/plusScene";
 // Vaizdas: 3D (Three.js, kraunamas tik naršyklėje) arba planas iš viršaus. Ant kraštinių – raidė ir ilgis;
 // paspaudus kraštinė įjungiama ar išjungiama. Jei 3D įrenginyje neveikia – rodomas tik planas.
 const { t, locale } = useI18n();
-const { sceneData, sideLength, toggleSide } = usePlusCalculator();
+const { sceneData, sideLength, toggleSide, cameraFocus } = usePlusCalculator();
 
 // bendras su sklypo žingsniu: įjungus laisvą formą rodomas planas (kampai tempiami jame)
 const mode = usePlusViewMode();
@@ -27,6 +27,7 @@ onMounted(async () => {
     scene = createPlusScene(canvas.value, (list) => (labels.value = list));
     scene.resize();
     scene.update(sceneData.value);
+    if (cameraFocus.value.focus) scene.focus(cameraFocus.value.focus);
     ready.value = true;
     observer = new ResizeObserver(() => scene?.resize());
     if (box.value) observer.observe(box.value);
@@ -38,6 +39,14 @@ onMounted(async () => {
 });
 
 watch(sceneData, (data) => scene?.update(data), { deep: true });
+
+// Kamera pagal žingsnį (sklypas/rezultatas – visas sklypas, tvora – tvora, vartai – vartai): tik pasikeitus taikiniui.
+// flush: "post" – kad scena jau būtų atnaujinta (pvz. ką tik pridėti vartai jau nupiešti)
+watch(
+  () => cameraFocus.value.key,
+  () => scene?.focus(cameraFocus.value.focus),
+  { flush: "post" },
+);
 
 // grįžus į 3D – drobės dydis galėjo pasikeisti
 watch(mode, (value) => {
