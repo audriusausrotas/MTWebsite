@@ -72,11 +72,17 @@ export interface PlusScene {
 
 const POST_SPACING = 2.5;
 const POST = 0.06;
-// Apkaustas: 12 cm pločio apdaila per stulpą (4 cm stulpas + po 3,5 cm U profilių ir po 0,5 cm laisvumo),
-// prieš lameles iš gatvės ir iš kiemo pusės
-const TRIM_WIDTH = 0.12;
-const TRIM_THICKNESS = 0.006;
-const TRIM_OFFSET = 0.034;
+// Apkaustas (MTSoft brėžinys, vaizdas iš viršaus): lygi 116 mm juosta per stulpą (4 cm stulpas + po 3,5 cm U profilių
+// ir laisvumas), kraštai 10 mm užlenkti link tvoros ir dar 10 mm į vidų; prieš lameles iš gatvės ir iš kiemo pusės
+const TRIM_WIDTH = 0.116;
+const TRIM_RETURN = 0.01;
+const TRIM_SHEET = 0.002;
+// atstumas nuo tvoros vidurio iki apkausto užlenkimų (lamelės ir stulpas – iki 3 cm)
+const TRIM_BACK = 0.031;
+// Kepurė su apkaustais (MTSoft brėžinys „Kepurė 60mm, 60x40 stulpui“): 118 mm išilgai tvoros, 20 mm aukščio,
+// viršus lygus su tvoros viršumi
+const CAP_LENGTH = 0.118;
+const CAP_HEIGHT = 0.02;
 const PLINTH_HEIGHT = 0.2;
 const PLINTH_THICKNESS = 0.05;
 const GROUND_GAP = 0.05;
@@ -578,43 +584,46 @@ export function createPlusScene(canvas: HTMLCanvasElement, onLabels: (labels: Sc
       const post = (t: number, size: number) => {
         const shift = at(t - size / 2, 0);
         const depth = size === POST ? postDepth : size;
+        const bound = fence.bindings && size === POST;
         addPost(`post:${fence.color}:${size}:${depth}`, color, {
           x: shift.x,
           y: 0,
           z: shift.z,
           angle,
           sx: size,
-          sy: top + (segment ? 0.03 : 0.02),
+          // su apkaustais stulpas baigiasi po kepure, lygiai su tvoros viršumi
+          sy: bound ? top - CAP_HEIGHT : top + (segment ? 0.03 : 0.02),
           sz: depth,
         });
-        // apkaustai: apdaila per visą tvoros aukštį iš abiejų pusių (su išilgine briauna ties stulpu) ir kepurė,
-        // uždengianti stulpą su apkaustais
-        if (fence.bindings && size === POST) {
-          const height = top + 0.02 - bottom;
-          [1, -1].forEach((sideSign) => {
-            const plate = at(t - TRIM_WIDTH / 2, sideSign * (TRIM_OFFSET + TRIM_THICKNESS / 2));
-            addPost(`trim:${fence.color}`, color, {
-              x: plate.x,
-              y: bottom,
-              z: plate.z,
-              angle,
-              sx: TRIM_WIDTH,
-              sy: height,
-              sz: TRIM_THICKNESS,
-            });
-            const rib = at(t - 0.025, sideSign * (TRIM_OFFSET + TRIM_THICKNESS + 0.002));
-            addPost(`trimRib:${fence.color}`, color, { x: rib.x, y: bottom, z: rib.z, angle, sx: 0.05, sy: height, sz: 0.004 });
+        // apkaustai: nuo žemės (per visą pamatėlį) iki kepurės iš abiejų pusių (lygi juosta su užlenktais
+        // kraštais); kepurė (118 × 78, 20 mm) uždengia stulpą su apkaustais, jos viršus lygus su tvora
+        if (bound) {
+          const height = top - CAP_HEIGHT;
+          const left = t - TRIM_WIDTH / 2;
+          const right = t + TRIM_WIDTH / 2;
+          const sheet = (from: number, width: number, offset: number, depth: number) => {
+            const p = at(from, offset);
+            addPost(`trim:${fence.color}:${width}:${depth}`, color, { x: p.x, y: 0, z: p.z, angle, sx: width, sy: height, sz: depth });
+          };
+          [1, -1].forEach((sign) => {
+            // priekis
+            sheet(left, TRIM_WIDTH, sign * (TRIM_BACK + TRIM_RETURN - TRIM_SHEET / 2), TRIM_SHEET);
+            // kraštai link tvoros
+            sheet(left, TRIM_SHEET, sign * (TRIM_BACK + TRIM_RETURN / 2), TRIM_RETURN);
+            sheet(right - TRIM_SHEET, TRIM_SHEET, sign * (TRIM_BACK + TRIM_RETURN / 2), TRIM_RETURN);
+            // užlenkimai į vidų
+            sheet(left, TRIM_RETURN, sign * (TRIM_BACK + TRIM_SHEET / 2), TRIM_SHEET);
+            sheet(right - TRIM_RETURN, TRIM_RETURN, sign * (TRIM_BACK + TRIM_SHEET / 2), TRIM_SHEET);
           });
-          const depth = 2 * (TRIM_OFFSET + TRIM_THICKNESS) + 0.012;
-          const cap = at(t - (TRIM_WIDTH + 0.01) / 2, 0);
+          const cap = at(t - CAP_LENGTH / 2, 0);
           addPost(`bindingCap:${fence.color}`, color, {
             x: cap.x,
-            y: top + 0.02,
+            y: top - CAP_HEIGHT,
             z: cap.z,
             angle,
-            sx: TRIM_WIDTH + 0.01,
-            sy: 0.025,
-            sz: depth,
+            sx: CAP_LENGTH,
+            sy: CAP_HEIGHT,
+            sz: 2 * (TRIM_BACK + TRIM_RETURN) + 0.002,
           });
           return;
         }
