@@ -108,11 +108,16 @@ export interface EstimateRequest {
   mailConsoles?: number;
 }
 
-// Detalios sąmatos eilutė: kiekis – kaip MTSoft pasiūlyme (be vienetų), suma – eurais su PVM
+// Detalios sąmatos eilutė – kaip MTSoft kliento pasiūlyme: pavadinimas, savybės (pvz. „Premium · Nepramatoma“),
+// spalva, kiekis su vienetu, vieneto kaina ir suma (eurais be PVM)
 export interface EstimateLine {
   name: string;
+  details: string;
+  color: string;
   quantity: number;
-  price: number;
+  unit: string;
+  unitPrice: number;
+  total: number;
 }
 
 export interface EstimateLines {
@@ -128,10 +133,14 @@ export type EstimateResponse =
       // eurais: sąmatos suma su PVM ir be PVM
       price: number;
       priceNet: number;
-      // dalys su PVM
+      // dalys su PVM (senoji skaičiuoklė)
       parts: { materials: number; gates: number; works: number; mailConsoles?: number };
-      // detali sąmata (kol MTSoft jos negrąžina – nėra)
+      // tikslios sumos kaip pasiūlyme: be PVM, PVM (21 %), su PVM
+      totals?: { net: number; vat: number; gross: number };
+      // detali sąmata (eilutės be PVM)
       lines?: EstimateLines;
+      // MTSoft išsaugotos sąmatos žetonas: paprašius pasiūlymo į sistemą įdedama lygiai ši sąmata
+      estimate?: string;
     }
   // kainą paskaičiuos vadybininkas (kainyne kažko nerasta)
   | { status: "manual" }

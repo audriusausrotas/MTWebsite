@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { FENCE_MARKS } from "~/composables/usePlusCalculator";
 
-// 5 žingsnis – rezultatas: kiekvienos tvoros pasirinkimai, montavimas, MTSoft kaina ir iš ko ji susideda;
+// 5 žingsnis – rezultatas: kiekvienos tvoros pasirinkimai, montavimas, MTSoft sąmata kaip kliento pasiūlyme (eilutės
+// su kiekiu, vienetu, vieneto kaina ir suma be PVM; apačioje – suma be PVM, PVM ir su PVM);
 // „Gauti pasiūlymą“ (užklausa vadybininkui) ir „Dalintis nuoroda“ (atidaro skaičiuoklę su tais pačiais pasirinkimais)
 const { t, locale } = useI18n();
 const localePath = useLocalePath();
@@ -48,24 +49,28 @@ const share = async () => {
 // ---------- užklausa
 
 const requestOpen = ref(false);
-const price = computed(() => (plusResult.value?.status === "ok" ? plusResult.value.price : null));
+const ok = computed(() => (plusResult.value?.status === "ok" ? plusResult.value : null));
+const priceNet = computed(() => (ok.value ? (ok.value.totals?.net ?? ok.value.priceNet) : null));
 const canRequest = computed(() => !!plusRequest.value);
 
-// ---------- detali sąmata (MTSoft eilutės su PVM; kol MTSoft jų negrąžina – tik stambios dalys)
+// ---------- sąmata (MTSoft eilutės be PVM, kaip pasiūlyme)
 
 const money = (value: number) =>
   new Intl.NumberFormat(locale.value === "en" ? "en-GB" : "lt-LT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value);
+// vienetai – kaip MTSoft pasiūlyme (lietuviškai); angliškai – „pcs“
+const unitOf = (unit: string) => (locale.value === "en" && unit === "vnt." ? "pcs" : unit);
 
 const groups = computed(() => {
-  const result = plusResult.value;
-  if (result?.status !== "ok") return [];
-  const lines = result.lines;
+  const lines = ok.value?.lines;
+  if (!lines) return [];
   return [
-    { key: "materials", label: t("calc.summary.materials"), total: result.parts.materials, lines: lines?.materials ?? [] },
-    { key: "gates", label: t("calc.summary.gates"), total: result.parts.gates, lines: lines?.gates ?? [] },
-    { key: "works", label: t("calc.summary.works"), total: result.parts.works, lines: lines?.works ?? [] },
-    { key: "mailConsoles", label: t("calcPlus.result.mailConsoles"), total: result.parts.mailConsoles ?? 0, lines: lines?.mailConsoles ?? [] },
-  ].filter((group) => group.total > 0 || group.lines.length);
+    { key: "materials", label: t("calc.summary.materials"), lines: lines.materials },
+    { key: "gates", label: t("calc.summary.gates"), lines: lines.gates },
+    { key: "works", label: t("calc.summary.works"), lines: lines.works },
+    { key: "mailConsoles", label: t("calcPlus.result.mailConsoles"), lines: lines.mailConsoles ?? [] },
+  ]
+    .filter((group) => group.lines.length)
+    .map((group) => ({ ...group, total: Math.round(group.lines.reduce((sum, line) => sum + line.total, 0) * 100) / 100 }));
 });
 </script>
 
@@ -103,31 +108,52 @@ const groups = computed(() => {
 
     <div class="flex flex-col gap-2 p-4 rounded-lg bg-gray-50">
       <p v-if="missingText" class="font-semibold text-red-main">{{ missingText }}</p>
-      <template v-else-if="plusResult?.status === 'ok'">
+      <template v-else-if="ok && ok.totals && groups.length">
         <div class="flex items-baseline justify-between gap-4">
-          <span class="font-semibold">{{ t("calc.summary.price") }}</span>
-          <span class="text-2xl font-bold" :class="plusLoading ? 'opacity-40' : ''">{{ number(plusResult.price) }} €</span>
+          <span class="font-semibold">{{ t("calcPlus.result.net") }}</span>
+          <span class="text-2xl font-bold tabular-nums" :class="plusLoading ? 'opacity-40' : ''">{{ money(ok.totals.net) }} €</span>
         </div>
-        <div v-for="group in groups" :key="group.key" class="flex flex-col" :class="plusLoading ? 'opacity-40' : ''">
-          <div class="flex justify-between gap-4 text-sm" :class="group.lines.length ? 'font-bold text-gray-800 pt-2' : 'text-gray-600'">
-            <span>{{ group.label }}</span><span class="shrink-0">{{ number(group.total) }} €</span>
-          </div>
-          <ul v-if="group.lines.length" class="flex flex-col mt-1 border-t border-gray-200">
-            <li
-              v-for="(line, index) in group.lines"
-              :key="index"
-              class="flex items-baseline justify-between gap-3 py-1 text-xs text-gray-600 border-b border-gray-200"
-            >
-              <span class="min-w-0">
-                {{ line.name }}
-                <span class="whitespace-nowrap text-gray-400">× {{ number(line.quantity, 2) }}</span>
+        <p class="text-xs text-gray-500">{{ t("calcPlus.result.pricesNet") }}</p>
+
+        <div v-for="group in groups" :key="group.key" class="flex flex-col mt-2" :class="plusLoading ? 'opacity-40' : ''">
+          <h3 class="pb-1 text-sm font-bold text-gray-800 border-b-2 border-gray-300">{{ group.label }}</h3>
+          <ul class="flex flex-col">
+            <li v-for="(line, index) in group.lines" :key="index" class="flex flex-col gap-0.5 py-2 border-b border-gray-200">
+              <span class="text-sm font-medium text-gray-900">{{ line.name }}</span>
+              <span v-if="line.details || line.color" class="text-xs text-gray-500">
+                {{ [line.details, line.color].filter(Boolean).join(" · ") }}
               </span>
-              <span class="shrink-0 tabular-nums">{{ money(line.price) }} €</span>
+              <span class="flex items-baseline justify-between gap-3 text-xs text-gray-600">
+                <span class="tabular-nums">
+                  {{ number(line.quantity, 2) }} {{ unitOf(line.unit) }} × {{ money(line.unitPrice) }} €
+                </span>
+                <span class="shrink-0 text-sm font-semibold text-gray-900 tabular-nums">{{ money(line.total) }} €</span>
+              </span>
             </li>
           </ul>
+          <div class="flex justify-between gap-4 pt-1.5 text-sm text-gray-600">
+            <span>{{ t("calcPlus.result.groupTotal") }}</span>
+            <span class="font-semibold tabular-nums">{{ money(group.total) }} €</span>
+          </div>
         </div>
+
+        <dl class="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 mt-3 pt-3 text-sm border-t-2 border-gray-300" :class="plusLoading ? 'opacity-40' : ''">
+          <dt class="text-gray-600">{{ t("calcPlus.result.net") }}</dt>
+          <dd class="text-right tabular-nums">{{ money(ok.totals.net) }} €</dd>
+          <dt class="text-gray-600">{{ t("calcPlus.result.vat") }}</dt>
+          <dd class="text-right tabular-nums">{{ money(ok.totals.vat) }} €</dd>
+          <dt class="font-bold">{{ t("calcPlus.result.gross") }}</dt>
+          <dd class="text-right font-bold tabular-nums">{{ money(ok.totals.gross) }} €</dd>
+        </dl>
         <p v-if="consoleCount && !config?.mailConsole" class="text-sm text-amber-700">{{ t("calcPlus.gates.consoleNoPrice") }}</p>
-        <p class="text-sm text-gray-500">{{ t("calc.summary.net", { value: number(plusResult.priceNet) }) }}</p>
+      </template>
+      <!-- MTSoft be detalios sąmatos (senesnė versija) – tik suma -->
+      <template v-else-if="ok">
+        <div class="flex items-baseline justify-between gap-4">
+          <span class="font-semibold">{{ t("calcPlus.result.net") }}</span>
+          <span class="text-2xl font-bold tabular-nums" :class="plusLoading ? 'opacity-40' : ''">{{ number(ok.priceNet) }} €</span>
+        </div>
+        <p class="text-sm text-gray-500">{{ t("calcPlus.result.gross") }}: {{ number(ok.price) }} €</p>
       </template>
       <p v-else-if="plusLoading || !plusResult">{{ t("calc.summary.calculating") }}</p>
       <p v-else-if="plusResult.status === 'manual'">{{ t("calc.summary.manual") }}</p>
@@ -162,6 +188,13 @@ const groups = computed(() => {
       <p class="text-xs text-gray-500">{{ t("calcPlus.share.help") }}</p>
     </div>
 
-    <CalculatorPlusRequest v-model="requestOpen" :fields="inquiryFields" :price="price" :calculator="plusRequest" :link="managerLink" />
+    <CalculatorPlusRequest
+      v-model="requestOpen"
+      :fields="inquiryFields"
+      :price-net="priceNet"
+      :estimate="ok?.estimate ?? ''"
+      :calculator="plusRequest"
+      :link="managerLink"
+    />
   </div>
 </template>

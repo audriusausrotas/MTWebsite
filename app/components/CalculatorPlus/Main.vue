@@ -2,13 +2,10 @@
 import type { EstimateResponse } from "#shared/types/calculator";
 import { PLUS_STEPS, type PlusStep } from "~/composables/usePlusCalculator";
 
-// „Skaičiuoklė plus“: kairėje (telefone – viršuje, prilipęs) 3D vaizdas ar planas, dešinėje – žingsniai,
-// apačioje – visada matoma kaina. Kaina perskaičiuojama MTSoft'e po kiekvieno pasirinkimo (/api/estimate).
-const { t, locale } = useI18n();
-const { plus, plusResult, plusLoading, plusMissing, plusRequest, totalLength, usedFences, modelOf } = usePlusCalculator();
-
-const number = (value: number, digits = 0) =>
-  new Intl.NumberFormat(locale.value === "en" ? "en-GB" : "lt-LT", { maximumFractionDigits: digits }).format(value);
+// „Skaičiuoklė plus“: kairėje (telefone – viršuje, prilipęs) 3D vaizdas ar planas, dešinėje – žingsniai.
+// Kaina perskaičiuojama MTSoft'e po kiekvieno pasirinkimo (/api/estimate), sąmata rodoma žingsnyje „Rezultatas“.
+const { t } = useI18n();
+const { plus, plusResult, plusLoading, plusRequest } = usePlusCalculator();
 
 // ---------- kaina
 
@@ -58,34 +55,10 @@ const go = (step: PlusStep) => {
     }
   });
 };
-
-// ---------- kainos juosta
-
-const barTitle = computed(() => {
-  const list = usedFences.value.map((item) => {
-    const entry = modelOf(item);
-    return entry ? (entry.category === "Segmentas" ? t("calc.model.segment") : entry.name) : "";
-  });
-  return [...new Set(list.filter(Boolean))].join(" + ") || t("calcPlus.bar.noFence");
-});
-
-const missingText = computed(() => {
-  const value = plusMissing.value;
-  if (!value) return "";
-  const text = t(`calcPlus.missing.${value.key}`, { max: value.max ?? "", side: value.side ?? "" });
-  return value.fence ? t("calc.summary.inFence", { n: value.fence, text }) : text;
-});
-
-const priceText = computed(() => {
-  if (missingText.value) return "";
-  if (plusResult.value?.status === "ok") return `${number(plusResult.value.price)} €`;
-  if (plusLoading.value || !plusResult.value) return t("calc.summary.calculating");
-  return "";
-});
 </script>
 
 <template>
-  <div class="flex flex-col gap-4 min-w-0 pb-28 lg:pb-0">
+  <div class="flex flex-col gap-4 min-w-0">
     <div class="flex flex-col lg:flex-row gap-4 min-w-0 lg:h-[calc(100dvh-9rem)] lg:min-h-[620px] lg:max-h-[860px]">
       <!-- vaizdas: telefone prilimpa po meniu juosta -->
       <div class="sticky top-[78px] z-20 h-[40svh] min-h-64 min-w-0 lg:static lg:h-auto lg:flex-1 lg:min-w-0">
@@ -140,27 +113,6 @@ const priceText = computed(() => {
           </button>
         </div>
       </section>
-    </div>
-
-    <!-- kaina: kompiuteryje – po skaičiuokle, telefone – prilipusi apačioje -->
-    <div
-      class="fixed lg:static bottom-0 inset-x-0 z-30 flex items-center justify-between gap-3 pl-20 pr-3 py-3 lg:pl-24 lg:pr-6 lg:py-4 bg-white border-t lg:border border-gray-200 lg:rounded-xl shadow-[0_-4px_12px_rgba(0,0,0,0.08)] lg:shadow-none"
-    >
-      <div class="flex flex-col min-w-0">
-        <span class="font-bold truncate">{{ barTitle }}<template v-if="totalLength">: {{ number(totalLength, 1) }} m</template></span>
-        <span class="text-xs sm:text-sm text-gray-500 truncate">{{ missingText || t("calcPlus.bar.note") }}</span>
-      </div>
-      <div class="flex items-center gap-3 shrink-0">
-        <span v-if="priceText" class="text-xl sm:text-2xl font-bold" :class="plusLoading ? 'opacity-40' : ''">{{ priceText }}</span>
-        <button
-          v-if="plus.step !== 'result'"
-          type="button"
-          class="px-4 py-2.5 sm:px-5 sm:py-3 rounded-full bg-red-main text-white font-bold hover:brightness-110 hover:cursor-pointer"
-          @click="go('result')"
-        >
-          {{ t("calcPlus.bar.cta") }}
-        </button>
-      </div>
     </div>
   </div>
 </template>

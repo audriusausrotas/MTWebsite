@@ -766,7 +766,9 @@
       "right": "Rotate right",
       "zoomIn": "Zoom in",
       "zoomOut": "Zoom out",
-      "reset": "Default view"
+      "reset": "Default view",
+      "expand": "Fill the window",
+      "shrink": "Exit full window"
     },
     "steps": {
       "label": "Steps",
@@ -871,12 +873,16 @@
       "mailConsoles": "Mail consoles",
       "at": "from {value} m",
       "plotRect": "Rectangle {L} × {W} m, area {area} m²",
-      "plotFree": "Other shape, {sides} sides, area {area} m²"
-    },
-    "bar": {
-      "noFence": "Fence",
-      "note": "Preliminary price incl. VAT",
-      "cta": "Result"
+      "plotFree": "Other shape, {sides} sides, area {area} m²",
+      "estimate": "Estimate",
+      "pricesNet": "Prices excl. VAT, as in our offer",
+      "colQuantity": "Qty",
+      "colPrice": "Price",
+      "colTotal": "Total",
+      "net": "Total excl. VAT",
+      "vat": "VAT (21%)",
+      "gross": "Total incl. VAT",
+      "groupTotal": "Total"
     },
     "missing": {
       "noSides": "Mark at least one side with a fence",
@@ -896,8 +902,7 @@
       "button": "Share link",
       "copied": "Link copied – you can paste it into a message or email.",
       "manual": "Copy the link:",
-      "help": "The link opens the calculator with all your choices – plot, fences and gates.",
-      "linkLabel": "Calculator link"
+      "help": "The link opens the calculator with all your choices – plot, fences and gates."
     }
   }
 }

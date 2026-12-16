@@ -1,15 +1,28 @@
 import type { EstimateLine, EstimateLines, EstimateResponse } from "#shared/types/calculator";
 
-// MTSoft sąmatos eilutės → tik pavadinimas, kiekis ir suma (kitkas nepraleidžiama)
+const textOf = (value: unknown, max: number) => (typeof value === "string" ? value.slice(0, max) : "");
+const numberOf = (value: unknown) => (Number.isFinite(Number(value)) ? Number(value) : 0);
+
+// MTSoft sąmatos eilutės → tik tai, kas rodoma lankytojui (kitkas nepraleidžiama)
 const linesOf = (value: unknown): EstimateLine[] =>
   (Array.isArray(value) ? value : [])
     .slice(0, 200)
     .map((item) => ({
-      name: typeof item?.name === "string" ? item.name.slice(0, 120) : "",
-      quantity: Number(item?.quantity) || 0,
-      price: Number(item?.price) || 0,
+      name: textOf(item?.name, 120),
+      details: textOf(item?.details, 160),
+      color: textOf(item?.color, 40),
+      quantity: numberOf(item?.quantity),
+      unit: textOf(item?.unit, 10),
+      unitPrice: numberOf(item?.unitPrice),
+      total: numberOf(item?.total),
     }))
     .filter((item) => item.name);
+
+const totalsOf = (value: unknown) => {
+  const raw = (value && typeof value === "object" ? value : {}) as Record<string, unknown>;
+  const totals = { net: numberOf(raw.net), vat: numberOf(raw.vat), gross: numberOf(raw.gross) };
+  return totals.net > 0 && totals.gross > 0 ? totals : undefined;
+};
 
 const detailOf = (value: unknown): EstimateLines | undefined => {
   if (!value || typeof value !== "object") return undefined;
@@ -48,7 +61,9 @@ export default defineEventHandler(async (event): Promise<EstimateResponse> => {
         works: Number(data.parts?.works) || 0,
         ...(Number(data.parts?.mailConsoles) > 0 ? { mailConsoles: Number(data.parts.mailConsoles) } : {}),
       },
+      ...(totalsOf(data.totals) ? { totals: totalsOf(data.totals) } : {}),
       ...(detailOf(data.lines) ? { lines: detailOf(data.lines) } : {}),
+      ...(typeof data.estimate === "string" && /^[a-f0-9]{64}$/.test(data.estimate) ? { estimate: data.estimate } : {}),
     };
   } catch (error) {
     console.error("Nepavyko paskaičiuoti kainos MTSoft'e:", error);

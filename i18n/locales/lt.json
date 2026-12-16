@@ -774,7 +774,9 @@
       "right": "Pasukti dešinėn",
       "zoomIn": "Priartinti",
       "zoomOut": "Nutolinti",
-      "reset": "Pradinis vaizdas"
+      "reset": "Pradinis vaizdas",
+      "expand": "Per visą langą",
+      "shrink": "Sumažinti"
     },
     "steps": {
       "label": "Žingsniai",
@@ -879,12 +881,16 @@
       "mailConsoles": "Pašto konsolės",
       "at": "nuo {value} m",
       "plotRect": "Stačiakampis {L} × {W} m, plotas {area} m²",
-      "plotFree": "Kita forma, {sides} kraštinės, plotas {area} m²"
-    },
-    "bar": {
-      "noFence": "Tvora",
-      "note": "Preliminari kaina su PVM",
-      "cta": "Rezultatas"
+      "plotFree": "Kita forma, {sides} kraštinės, plotas {area} m²",
+      "estimate": "Sąmata",
+      "pricesNet": "Kainos be PVM, kaip pasiūlyme",
+      "colQuantity": "Kiekis",
+      "colPrice": "Kaina",
+      "colTotal": "Suma",
+      "net": "Suma be PVM",
+      "vat": "PVM (21 %)",
+      "gross": "Suma su PVM",
+      "groupTotal": "Iš viso"
     },
     "missing": {
       "noSides": "Pažymėkite bent vieną kraštinę su tvora",
@@ -904,8 +910,7 @@
       "button": "Dalintis nuoroda",
       "copied": "Nuoroda nukopijuota – galite ją įklijuoti žinutėje ar laiške.",
       "manual": "Nukopijuokite nuorodą:",
-      "help": "Nuoroda atidaro skaičiuoklę su visais jūsų pasirinkimais – sklypu, tvoromis ir vartais.",
-      "linkLabel": "Nuoroda į skaičiuoklę"
+      "help": "Nuoroda atidaro skaičiuoklę su visais jūsų pasirinkimais – sklypu, tvoromis ir vartais."
     }
   }
 }

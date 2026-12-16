@@ -2,21 +2,22 @@
 import type { EstimateRequest } from "#shared/types/calculator";
 
 // „Skaičiuoklė plus“: užklausa vadybininkui – kaip paprastos skaičiuoklės (Calculator/Request.vue): lankytojo kontaktai
-// ir pageidavimas keliauja į MTSoft „Užklausas“ (meta-gateway /web/calculations) su pasirinkimais; MTSoft prisega tą pačią
-// sąmatą. Papildomai – sklypo eilutės ir nuoroda, kuri atidaro šią skaičiuoklę su tais pačiais pasirinkimais (3D, planas).
-// Nuoroda – atskira eilutė, jei telpa (iki 200 simbolių), kitaip pridedama komentaro gale.
+// ir pageidavimas keliauja į MTSoft „Užklausas“ (meta-gateway /web/calculations) su pasirinkimais. MTSoft į sistemą
+// (MTT) įdeda lygiai tą sąmatą, kurią lankytojas matė (žetonas `estimate`), nieko neperskaičiuodamas.
+// Papildomai – nuoroda, kuri atidaro šią skaičiuoklę su tais pačiais pasirinkimais (MTSoft ją rodo mygtuku).
 const props = defineProps<{
   // pasirinkimų eilutės užklausos laukams
   fields: { label: string; values: string[] }[];
-  // sąmatos kaina su PVM, kurią matė lankytojas
-  price: number | null;
+  // sąmatos suma be PVM, kurią matė lankytojas
+  priceNet: number | null;
+  // MTSoft išsaugotos sąmatos žetonas
+  estimate: string;
   // MTSoft /api/webEstimate pasirinkimai
   calculator: EstimateRequest | null;
   // nuoroda į skaičiuoklę su pasirinkimais
   link: string;
 }>();
 
-const LINK_IN_FIELDS = 200;
 const MAX_COMMENT = 3000;
 
 const open = defineModel<boolean>({ required: true });
@@ -39,9 +40,6 @@ const form = reactive({
   website: "",
 });
 
-const linkFits = computed(() => props.link.length <= LINK_IN_FIELDS);
-// kai nuoroda dedama į komentarą – lankytojo komentaras trumpesnis
-const commentMax = computed(() => (linkFits.value ? MAX_COMMENT : Math.max(500, MAX_COMMENT - props.link.length - 60)));
 
 const sending = ref(false);
 const error = ref("");
@@ -74,17 +72,17 @@ const submit = async () => {
       body: {
         data: {
           calculator: props.calculator,
-          summary: linkFits.value ? [...props.fields, { label: t("calcPlus.share.linkLabel"), values: [props.link] }] : props.fields,
+          ...(props.estimate ? { estimate: props.estimate } : {}),
+          summary: props.fields,
           request: form.type,
-          price: props.price,
+          priceNet: props.priceNet,
+          link: props.link,
           customer: {
             first_name: form.name.trim(),
             phone: form.phone.trim(),
             email: form.email.trim(),
             city: form.city.trim(),
-            comment: linkFits.value
-              ? form.comment.trim()
-              : [form.comment.trim(), `${t("calcPlus.share.linkLabel")}: ${props.link}`].filter(Boolean).join("\n\n"),
+            comment: form.comment.trim(),
           },
         },
       },
@@ -196,7 +194,7 @@ const inputClass = "h-12 w-full px-4 border-2 border-gray-300 bg-white focus:out
             <textarea
               v-model="form.comment"
               rows="3"
-              :maxlength="commentMax"
+              :maxlength="MAX_COMMENT"
               class="w-full px-4 py-3 border-2 border-gray-300 bg-white focus:outline-none focus:border-red-main"
             ></textarea>
           </label>

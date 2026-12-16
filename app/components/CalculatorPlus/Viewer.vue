@@ -14,6 +14,9 @@ const labels = ref<SceneLabel[]>([]);
 const ready = ref(false);
 const failed = ref(false);
 
+// Per visą naršyklės langą: vaizdas perkeliamas į <body> (Teleport – scena neperkuriama), Esc – atgal
+const expanded = ref(false);
+
 let scene: PlusScene | null = null;
 let observer: ResizeObserver | null = null;
 
@@ -53,7 +56,25 @@ watch(mode, (value) => {
   if (value === "3d") nextTick(() => scene?.resize());
 });
 
+const onKey = (event: KeyboardEvent) => {
+  if (event.key === "Escape") expanded.value = false;
+};
+
+// išdidinus – puslapis po vaizdu neslenka
+watch(expanded, (value) => {
+  document.documentElement.style.overflow = value ? "hidden" : "";
+  if (value) window.addEventListener("keydown", onKey);
+  else window.removeEventListener("keydown", onKey);
+  // kitokia lango forma – kamera vėl pritaikoma (visas sklypas arba žingsnio taikinys)
+  nextTick(() => {
+    scene?.resize();
+    scene?.focus(cameraFocus.value.focus);
+  });
+});
+
 onBeforeUnmount(() => {
+  window.removeEventListener("keydown", onKey);
+  if (expanded.value) document.documentElement.style.overflow = "";
   observer?.disconnect();
   scene?.dispose();
   scene = null;
@@ -64,7 +85,12 @@ const markOf = (index: number) => sceneData.value.sides[index]?.mark ?? null;
 </script>
 
 <template>
-  <div ref="box" class="relative w-full h-full overflow-hidden rounded-xl bg-[#eef0f1] select-none">
+  <Teleport to="body" :disabled="!expanded">
+  <div
+    ref="box"
+    class="overflow-hidden bg-[#eef0f1] select-none"
+    :class="expanded ? 'fixed inset-0 z-[80] w-dvw h-dvh' : 'relative w-full h-full rounded-xl'"
+  >
     <canvas
       v-show="mode === '3d'"
       ref="canvas"
@@ -114,16 +140,16 @@ const markOf = (index: number) => sceneData.value.sides[index]?.mark ?? null;
       </button>
     </div>
 
-    <!-- kameros mygtukai -->
-    <div v-if="mode === '3d' && ready" class="absolute top-3 right-3 flex flex-col gap-2">
+    <!-- kameros mygtukai (3D) ir išdidinimas per visą langą -->
+    <div class="absolute top-3 right-3 flex flex-col gap-2">
       <button
-        v-for="action in [
+        v-for="action in mode === '3d' && ready ? [
           { key: 'left', run: () => scene?.rotate(-30), path: 'M3 12a9 9 0 1 0 3-6.7M3 4v5h5' },
           { key: 'right', run: () => scene?.rotate(30), path: 'M21 12a9 9 0 1 1-3-6.7M21 4v5h-5' },
           { key: 'zoomIn', run: () => scene?.zoom(0.75), path: 'M12 5v14M5 12h14' },
           { key: 'zoomOut', run: () => scene?.zoom(1.33), path: 'M5 12h14' },
-          { key: 'reset', run: () => scene?.reset(), path: 'M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6' },
-        ]"
+          { key: 'reset', run: () => scene?.reset(), path: 'M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-5.5h4V20' },
+        ] : []"
         :key="action.key"
         type="button"
         class="hidden sm:flex w-10 h-10 items-center justify-center rounded-lg bg-white shadow-sm hover:bg-gray-100 hover:cursor-pointer"
@@ -136,10 +162,27 @@ const markOf = (index: number) => sceneData.value.sides[index]?.mark ?? null;
           <path :d="action.path" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </button>
+      <button
+        type="button"
+        class="flex w-10 h-10 items-center justify-center rounded-lg bg-white shadow-sm hover:bg-gray-100 hover:cursor-pointer"
+        :aria-label="t(expanded ? 'calcPlus.view.shrink' : 'calcPlus.view.expand')"
+        :title="t(expanded ? 'calcPlus.view.shrink' : 'calcPlus.view.expand')"
+        :aria-pressed="expanded"
+        @click="expanded = !expanded"
+      >
+        <svg class="w-5 h-5 fill-none stroke-current stroke-2" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            :d="expanded ? 'M9 4v5H4M15 20v-5h5M9 9 3 3M15 15l6 6' : 'M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6'"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
     </div>
 
     <p v-if="failed" class="absolute bottom-3 left-3 right-3 text-sm text-gray-600 bg-white/90 rounded-lg px-3 py-2">
       {{ t("calcPlus.view.failed") }}
     </p>
   </div>
+  </Teleport>
 </template>
