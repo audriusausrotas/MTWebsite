@@ -833,7 +833,13 @@
       "plinthShort_need": "with plinths",
       "plinthShort_none": "no plinths",
       "plinthShort_existing": "plinths already in place",
-      "help": "Posts or plinths that are already in place or not needed are not included in the price."
+      "help": "Posts or plinths that are already in place or not needed are not included in the price.",
+      "bindings": "Post covers",
+      "bindings_yes": "With post covers",
+      "bindings_no": "Without post covers",
+      "bindingsShort_yes": "with post covers",
+      "bindingsShort_no": "without post covers",
+      "bindingsHelp": "Post covers are trim strips that hide the posts and rivets on both sides of the fence, with a cap on top. Without them the posts and the U profiles holding the slats are visible."
     },
     "color": {
       "help": "Colours we make for this model. With several fences, choose a colour for each one."

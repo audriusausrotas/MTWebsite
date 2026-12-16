@@ -1,4 +1,4 @@
-import { sideLetter, type PlacedOpening, type PlusFence } from "~/composables/usePlusCalculator";
+import { bindingsChoice, sideLetter, type PlacedOpening, type PlusFence } from "~/composables/usePlusCalculator";
 
 // „Skaičiuoklė plus“ pasirinkimai žmogui suprantamomis eilutėmis: rezultato žingsniui ir užklausai vadybininkui
 // (meta-gateway priima iki 12 grupių po 15 eilučių, eilutė iki 200 simbolių).
@@ -58,7 +58,13 @@ export const usePlusSummary = () => {
     return [
       details.join(", "),
       t("calcPlus.result.size", { height: heightOf(item) ?? "–", length: number(fenceLength(item), 2), sides }),
-      `${t(`calcPlus.parts.polesShort_${item.poles}`)} · ${t(`calcPlus.parts.plinthShort_${item.plinth}`)}`,
+      [
+        t(`calcPlus.parts.polesShort_${item.poles}`),
+        t(`calcPlus.parts.plinthShort_${item.plinth}`),
+        bindingsChoice(entry) ? t(item.bindings ? "calcPlus.parts.bindingsShort_yes" : "calcPlus.parts.bindingsShort_no") : "",
+      ]
+        .filter(Boolean)
+        .join(" · "),
       ...openingsOf(item).map((entry) => openingLine(entry, isSegmentFence(item))),
     ].filter(Boolean);
   };

@@ -20,7 +20,14 @@ export const PLUS_STEPS: PlusStep[] = ["plot", "fence", "color", "gates", "resul
 export interface PlusFence extends FenceSelection {
   poles: PolesNeed;
   plinth: PlinthNeed;
+  // apkaustai – stulpų apdaila iš abiejų pusių su kepure (tik horizontalioms lamelėms, bindingsChoice)
+  bindings: boolean;
 }
+
+// Apkaustų pasirinkimas – tik skardinei tvorai horizontaliomis lamelėmis (MTSoft juos skaičiuoja tik tokioms;
+// `steps` turi tik horizontalios skardinės tvoros)
+export const bindingsChoice = (entry: CalculatorModel | null | undefined) =>
+  !!entry && entry.category === "Tvora" && Object.keys(entry.steps).length > 0;
 
 export interface PlusSide {
   id: number;
@@ -163,6 +170,7 @@ const newFence = (id: number): PlusFence => ({
   gates: [],
   poles: "need",
   plinth: "need",
+  bindings: true,
 });
 
 const initialState = (): PlusState => ({
@@ -659,6 +667,7 @@ export const usePlusCalculator = () => {
       // visa kraštinė – vartai: tvoros atkarpos nėra, skaičiuojami tik vartai
       length: length >= (config.value?.lengthRange.min ?? 1) || !gates.length ? length : undefined,
       parts: partsOf(item),
+      ...(bindingsChoice(entry) ? { bindings: item.bindings } : {}),
       gates,
     };
   };
@@ -693,6 +702,7 @@ export const usePlusCalculator = () => {
         item.heightText,
         item.poles === "existing" ? "e" : "n",
         item.plinth === "existing" ? "e" : item.plinth === "none" ? "0" : "n",
+        item.bindings ? 1 : 0,
       ]),
       o: value.openings.map((item) => [
         item.side,
@@ -766,6 +776,8 @@ export const usePlusCalculator = () => {
       item.heightText = String(Math.round(num(Number(row[5]), 0, 1000, 0)) || "");
       item.poles = row[6] === "e" ? "existing" : "need";
       item.plinth = row[7] === "e" ? "existing" : row[7] === "0" ? "none" : "need";
+      // senose nuorodose apkaustų nėra – su jais (numatytai)
+      item.bindings = row[8] !== 0;
       const id = text(row[0], 80);
       selectModel(item, models.some((entry) => entry.id === id) ? id : (models.find((entry) => entry.category === "Tvora") ?? models[0]!).id);
       return item;
@@ -902,7 +914,7 @@ export const usePlusCalculator = () => {
     const step = (entry.steps[item.seeThrough] ?? entry.steps.nepramatoma ?? 12) / 100;
     const face = Math.min(step, (entry.steps.aklina ?? step * 100) / 100);
     const kind = /žaliuz/i.test(entry.id) ? "louvre" : "horizontal";
-    return { ...common, kind, step, face };
+    return { ...common, kind, step, face, bindings: bindingsChoice(entry) && item.bindings };
   };
 
   const sceneData = computed<SceneData>(() => ({

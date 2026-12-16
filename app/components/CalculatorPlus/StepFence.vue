@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import type { CalculatorCategory, CalculatorModel } from "#shared/types/calculator";
-import { FENCE_MARKS, type PlinthNeed, type PolesNeed } from "~/composables/usePlusCalculator";
+import { bindingsChoice, FENCE_MARKS, type PlinthNeed, type PolesNeed } from "~/composables/usePlusCalculator";
 
-// 2 žingsnis – tvora: kurioms kraštinėms, modelis, pramatomumas, aukštis, stulpai ir pamatėliai.
+// 2 žingsnis – tvora: kurioms kraštinėms, modelis, pramatomumas, aukštis, stulpai, pamatėliai ir apkaustai.
 // Skirtingoms kraštinėms – skirtingos tvoros („+ Pridėti kitą tvorą“ ir „×“ – viršuje, prie tvorų skirtukų),
 // iki MTSoft leidžiamo skaičiaus.
 const { t, locale } = useI18n();
@@ -234,6 +234,21 @@ const PLINTHS: PlinthNeed[] = ["need", "none", "existing"];
           </CalculatorChip>
         </div>
         <p class="text-sm text-gray-600">{{ t("calcPlus.parts.help") }}</p>
+      </div>
+      <!-- apkaustai: stulpų apdaila iš abiejų pusių su kepure (tik horizontalioms lamelėms) -->
+      <div v-if="bindingsChoice(plusModel)" class="flex flex-col gap-2">
+        <h3 class="text-xs font-bold tracking-widest text-gray-500 uppercase">{{ t("calcPlus.parts.bindings") }}</h3>
+        <div class="flex flex-wrap gap-2 *:grow *:basis-[calc(50%-0.25rem)]">
+          <CalculatorChip
+            v-for="value in [true, false]"
+            :key="String(value)"
+            :selected="plusFence.bindings === value"
+            @select="plusFence.bindings = value"
+          >
+            {{ t(value ? "calcPlus.parts.bindings_yes" : "calcPlus.parts.bindings_no") }}
+          </CalculatorChip>
+        </div>
+        <p class="text-sm text-gray-600">{{ t("calcPlus.parts.bindingsHelp") }}</p>
       </div>
     </template>
   </div>

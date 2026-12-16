@@ -24,6 +24,8 @@ export interface SceneFence {
   // vertikalioms lamelėms: tarpas (dalis lamelės pločio)
   gap?: number;
   twoSided?: boolean;
+  // horizontalioms lamelėms: apkaustai – stulpų apdaila iš abiejų pusių su platesne kepure
+  bindings?: boolean;
 }
 
 // Anga kraštinėje (metrais nuo kraštinės pradžios): vartai, varteliai ar pašto konsolė
@@ -70,6 +72,11 @@ export interface PlusScene {
 
 const POST_SPACING = 2.5;
 const POST = 0.06;
+// Apkaustas: 12 cm pločio apdaila per stulpą (4 cm stulpas + po 3,5 cm U profilių ir po 0,5 cm laisvumo),
+// prieš lameles iš gatvės ir iš kiemo pusės
+const TRIM_WIDTH = 0.12;
+const TRIM_THICKNESS = 0.006;
+const TRIM_OFFSET = 0.034;
 const PLINTH_HEIGHT = 0.2;
 const PLINTH_THICKNESS = 0.05;
 const GROUND_GAP = 0.05;
@@ -580,6 +587,37 @@ export function createPlusScene(canvas: HTMLCanvasElement, onLabels: (labels: Sc
           sy: top + (segment ? 0.03 : 0.02),
           sz: depth,
         });
+        // apkaustai: apdaila per visą tvoros aukštį iš abiejų pusių (su išilgine briauna ties stulpu) ir kepurė,
+        // uždengianti stulpą su apkaustais
+        if (fence.bindings && size === POST) {
+          const height = top + 0.02 - bottom;
+          [1, -1].forEach((sideSign) => {
+            const plate = at(t - TRIM_WIDTH / 2, sideSign * (TRIM_OFFSET + TRIM_THICKNESS / 2));
+            addPost(`trim:${fence.color}`, color, {
+              x: plate.x,
+              y: bottom,
+              z: plate.z,
+              angle,
+              sx: TRIM_WIDTH,
+              sy: height,
+              sz: TRIM_THICKNESS,
+            });
+            const rib = at(t - 0.025, sideSign * (TRIM_OFFSET + TRIM_THICKNESS + 0.002));
+            addPost(`trimRib:${fence.color}`, color, { x: rib.x, y: bottom, z: rib.z, angle, sx: 0.05, sy: height, sz: 0.004 });
+          });
+          const depth = 2 * (TRIM_OFFSET + TRIM_THICKNESS) + 0.012;
+          const cap = at(t - (TRIM_WIDTH + 0.01) / 2, 0);
+          addPost(`bindingCap:${fence.color}`, color, {
+            x: cap.x,
+            y: top + 0.02,
+            z: cap.z,
+            angle,
+            sx: TRIM_WIDTH + 0.01,
+            sy: 0.025,
+            sz: depth,
+          });
+          return;
+        }
         // kepurė ant stulpo (skarda šiek tiek platesnė už stulpą)
         if (!segment) {
           const cap = at(t - size / 2 - 0.006, 0);
@@ -628,8 +666,7 @@ export function createPlusScene(canvas: HTMLCanvasElement, onLabels: (labels: Sc
             lamels.push({ x: p.x, y: y0 + (height - usable) / 2 + j * step, z: p.z, angle: F.angle, sx: span, sy: 1, sz: 1 });
           }
           lamelGeo = horizontalLamel(fence.model);
-          // viršutinis U profilis
-          frames.push({ x: p.x, y: y1 - 0.02, z: p.z, angle: F.angle, sx: span, sy: 0.025, sz: 0.065 });
+          // viršuje ir apačioje profilių nėra: lamelės galais įstatytos į U profilius prie stulpų
         } else if (fence.kind === "vertical") {
           const width = profileSize(fence.model);
           const gap = width * (fence.gap ?? 0.1);

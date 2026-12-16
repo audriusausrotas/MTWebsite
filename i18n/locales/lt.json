@@ -841,7 +841,13 @@
       "plinthShort_need": "su pamatėliais",
       "plinthShort_none": "be pamatėlių",
       "plinthShort_existing": "pamatėliai jau įrengti",
-      "help": "Jei stulpai ar pamatėliai jau yra arba jų nereikia, jie į kainą neįskaičiuojami."
+      "help": "Jei stulpai ar pamatėliai jau yra arba jų nereikia, jie į kainą neįskaičiuojami.",
+      "bindings": "Apkaustai",
+      "bindings_yes": "Su apkaustais",
+      "bindings_no": "Be apkaustų",
+      "bindingsShort_yes": "su apkaustais",
+      "bindingsShort_no": "be apkaustų",
+      "bindingsHelp": "Apkaustai – apdailos juostos, iš abiejų tvoros pusių uždengiančios stulpus ir kniedes, su kepure viršuje. Be jų matosi stulpai ir U profiliai, į kuriuos įstatytos lamelės."
     },
     "color": {
       "help": "Spalvos, kurias šiam modeliui gaminame. Jei tvorų kelios – spalva renkama kiekvienai atskirai."

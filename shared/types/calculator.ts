@@ -90,6 +90,8 @@ export interface EstimateFence {
   // m
   length?: number;
   parts?: "full" | "poles" | "borders" | "none";
+  // apkaustai (tik horizontalioms skardinėms lamelėms; nenurodžius – su jais)
+  bindings?: boolean;
   gates?: EstimateGate[];
 }
 
