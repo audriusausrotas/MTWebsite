@@ -817,7 +817,8 @@
       "heightHelp": "Suggested heights match the profile and see-through level, so slats fit whole.",
       "heightSegment": "Panels are made in these heights only.",
       "otherHelp": "A different fence on another side? Add another fence.",
-      "remove": "Remove fence {n}"
+      "remove": "Remove fence {n}",
+      "sidesMove": "Tap a side to give it to this fence. Sides without a fence are set in the “Plot” step."
     },
     "parts": {
       "poles": "Posts",

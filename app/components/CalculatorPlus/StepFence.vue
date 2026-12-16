@@ -20,7 +20,17 @@ const {
   selectSeeThrough,
   fenceLength,
   fenceIndexOf,
+  sidesVariant,
 } = usePlusCalculator();
+
+// Kraštinių mygtukai. Variantas b (?kv=b, LAIKINA): tik kraštinės su tvora ir tik kai tvorų kelios
+// (su viena tvora visos kraštinės su tvora ir taip jos; be tvoros – žingsnyje „Sklypas“)
+const sideButtons = computed(() =>
+  plus.value.sides
+    .map((side, index) => ({ side, index }))
+    .filter(({ side }) => sidesVariant.value === "a" || side.fence !== null),
+);
+const showSides = computed(() => sidesVariant.value === "a" || plus.value.fences.length > 1);
 
 const number = (value: number, digits = 1) =>
   new Intl.NumberFormat(locale.value === "en" ? "en-GB" : "lt-LT", { maximumFractionDigits: digits }).format(value);
@@ -65,10 +75,12 @@ const PLINTHS: PlinthNeed[] = ["need", "none", "existing"];
 
     <!-- kraštinės -->
     <div class="flex flex-col gap-2">
+      <template v-if="showSides">
       <h3 class="text-xs font-bold tracking-widest text-gray-500 uppercase">{{ t("calcPlus.fence.sides") }}</h3>
+      <p v-if="sidesVariant === 'b'" class="text-sm text-gray-600">{{ t("calcPlus.fence.sidesMove") }}</p>
       <div class="flex flex-wrap gap-2 *:grow *:basis-[calc(50%-0.25rem)]">
         <button
-          v-for="(side, index) in plus.sides"
+          v-for="{ side, index } in sideButtons"
           :key="side.id"
           type="button"
           :aria-pressed="side.fence === plusFence.id"
@@ -91,6 +103,7 @@ const PLINTHS: PlinthNeed[] = ["need", "none", "existing"];
           ></span>
         </button>
       </div>
+      </template>
       <p class="text-sm text-gray-600">
         {{ t("calcPlus.fence.length", { value: number(fenceLength(plusFence), 2) }) }}
       </p>

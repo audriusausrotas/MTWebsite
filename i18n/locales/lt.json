@@ -825,7 +825,8 @@
       "heightHelp": "Siūlomi aukščiai parinkti pagal profilį ir pramatomumą – lamelės telpa sveikos.",
       "heightSegment": "Segmentai gaminami tik šių aukščių.",
       "otherHelp": "Skirtingose sklypo pusėse – skirtinga tvora? Pridėkite kitą tvorą.",
-      "remove": "Pašalinti tvorą {n}"
+      "remove": "Pašalinti tvorą {n}",
+      "sidesMove": "Paspauskite kraštinę – ji atiteks šiai tvorai. Kur tvoros nereikia, pažymima žingsnyje „Sklypas“."
     },
     "parts": {
       "poles": "Stulpai",
