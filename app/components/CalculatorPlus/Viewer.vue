@@ -14,8 +14,8 @@ const labels = ref<SceneLabel[]>([]);
 const ready = ref(false);
 const failed = ref(false);
 
-// Per visą naršyklės langą: vaizdas perkeliamas į <body> (Teleport – scena neperkuriama), Esc – atgal
-const expanded = ref(false);
+// Per visą langą ir pasirinkimų juosta – Main.vue (čia tik mygtukai)
+const { expanded, panelOpen } = usePlusLayout();
 
 let scene: PlusScene | null = null;
 let observer: ResizeObserver | null = null;
@@ -56,25 +56,16 @@ watch(mode, (value) => {
   if (value === "3d") nextTick(() => scene?.resize());
 });
 
-const onKey = (event: KeyboardEvent) => {
-  if (event.key === "Escape") expanded.value = false;
-};
-
-// išdidinus – puslapis po vaizdu neslenka
-watch(expanded, (value) => {
-  document.documentElement.style.overflow = value ? "hidden" : "";
-  if (value) window.addEventListener("keydown", onKey);
-  else window.removeEventListener("keydown", onKey);
-  // kitokia lango forma – kamera vėl pritaikoma (visas sklypas arba žingsnio taikinys)
+// išdidinus, sumažinus ar suskleidus juostą – kitokia vaizdo forma: kamera vėl pritaikoma
+// (visas sklypas arba žingsnio taikinys)
+watch([expanded, panelOpen], () =>
   nextTick(() => {
     scene?.resize();
     scene?.focus(cameraFocus.value.focus);
-  });
-});
+  }),
+);
 
 onBeforeUnmount(() => {
-  window.removeEventListener("keydown", onKey);
-  if (expanded.value) document.documentElement.style.overflow = "";
   observer?.disconnect();
   scene?.dispose();
   scene = null;
@@ -85,12 +76,7 @@ const markOf = (index: number) => sceneData.value.sides[index]?.mark ?? null;
 </script>
 
 <template>
-  <Teleport to="body" :disabled="!expanded">
-  <div
-    ref="box"
-    class="overflow-hidden bg-[#eef0f1] select-none"
-    :class="expanded ? 'fixed inset-0 z-[80] w-dvw h-dvh' : 'relative w-full h-full rounded-xl'"
-  >
+  <div ref="box" class="relative w-full h-full overflow-hidden bg-[#eef0f1] select-none" :class="expanded ? '' : 'rounded-xl'">
     <canvas
       v-show="mode === '3d'"
       ref="canvas"
@@ -162,6 +148,28 @@ const markOf = (index: number) => sceneData.value.sides[index]?.mark ?? null;
           <path :d="action.path" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </button>
+      <!-- pasirinkimų juosta: kompiuteryje visada, telefone – tik išdidinus (įprastai ji po vaizdu) -->
+      <button
+        type="button"
+        class="w-10 h-10 items-center justify-center rounded-lg shadow-sm hover:cursor-pointer"
+        :class="[expanded ? 'flex' : 'hidden lg:flex', panelOpen ? 'bg-white hover:bg-gray-100' : 'bg-black text-white hover:bg-gray-800']"
+        :aria-label="t(panelOpen ? 'calcPlus.view.panelHide' : 'calcPlus.view.panelShow')"
+        :title="t(panelOpen ? 'calcPlus.view.panelHide' : 'calcPlus.view.panelShow')"
+        :aria-pressed="panelOpen"
+        @click="panelOpen = !panelOpen"
+      >
+        <!-- kompiuteryje juosta dešinėje, telefone – apačioje -->
+        <svg class="hidden lg:block w-5 h-5 fill-none stroke-current stroke-2" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3.5" y="4.5" width="17" height="15" rx="2" />
+          <path d="M14.5 4.5v15" />
+          <path :d="panelOpen ? 'M7.5 9.5 10 12l-2.5 2.5' : 'M10.5 9.5 8 12l2.5 2.5'" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <svg class="lg:hidden w-5 h-5 fill-none stroke-current stroke-2" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3.5" y="4.5" width="17" height="15" rx="2" />
+          <path d="M3.5 14.5h17" />
+          <path :d="panelOpen ? 'M9.5 7.5 12 10l2.5-2.5' : 'M9.5 10.5 12 8l2.5 2.5'" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
       <button
         type="button"
         class="flex w-10 h-10 items-center justify-center rounded-lg bg-white shadow-sm hover:bg-gray-100 hover:cursor-pointer"
@@ -184,5 +192,4 @@ const markOf = (index: number) => sceneData.value.sides[index]?.mark ?? null;
       {{ t("calcPlus.view.failed") }}
     </p>
   </div>
-  </Teleport>
 </template>

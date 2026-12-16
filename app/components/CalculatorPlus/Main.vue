@@ -50,25 +50,76 @@ const go = (step: PlusStep) => {
   nextTick(() => {
     panel.value?.scrollTo({ top: 0 });
     // telefone – į žingsnio pradžią (po prilipusiu vaizdu)
-    if (window.matchMedia("(max-width: 1023px)").matches) {
+    if (!expanded.value && window.matchMedia("(max-width: 1023px)").matches) {
       document.getElementById("plus-steps")?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   });
 };
+
+// ---------- per visą langą ir pasirinkimų juosta
+
+// Išdidinus visa skaičiuoklė (vaizdas ir juosta) perkeliama į <body> per visą langą (Teleport – 3D scena neperkuriama);
+// Esc – atgal. Suskleidus juostą vaizdas užima visą plotį (telefone įprastame lange juosta visada po vaizdu).
+const { expanded, panelOpen } = usePlusLayout();
+
+// atvirą langą (užklausos formą) Esc uždaro pirmiau
+const onKey = (event: KeyboardEvent) => {
+  if (event.key === "Escape" && !document.querySelector('[role="dialog"]')) expanded.value = false;
+};
+
+// pokalbio mygtukas (meta-gateway chat-widget.js) išdidintame lange uždengtų mygtukus – tada paslepiamas
+const chatHidden = (hidden: boolean) =>
+  document.querySelector<HTMLElement>("[data-mtsoft-chat]")?.style.setProperty("display", hidden ? "none" : "");
+
+// išdidinus – puslapis po skaičiuokle neslenka
+watch(expanded, (value) => {
+  document.documentElement.style.overflow = value ? "hidden" : "";
+  chatHidden(value);
+  if (value) window.addEventListener("keydown", onKey);
+  else window.removeEventListener("keydown", onKey);
+});
+
+onBeforeUnmount(() => {
+  window.removeEventListener("keydown", onKey);
+  document.documentElement.style.overflow = "";
+  if (expanded.value) chatHidden(false);
+  expanded.value = false;
+});
 </script>
 
 <template>
   <div class="flex flex-col gap-4 min-w-0">
-    <div class="flex flex-col lg:flex-row gap-4 min-w-0 lg:h-[calc(100dvh-9rem)] lg:min-h-[620px] lg:max-h-[860px]">
-      <!-- vaizdas: telefone prilimpa po meniu juosta -->
-      <div class="sticky top-[78px] z-20 h-[40svh] min-h-64 min-w-0 lg:static lg:h-auto lg:flex-1 lg:min-w-0">
+    <Teleport to="body" :disabled="!expanded">
+    <div
+      class="flex flex-col lg:flex-row min-w-0"
+      :class="
+        expanded
+          ? 'fixed inset-0 z-[80] w-dvw h-dvh bg-white'
+          : 'gap-4 lg:h-[calc(100dvh-9rem)] lg:min-h-[620px] lg:max-h-[860px]'
+      "
+    >
+      <!-- vaizdas: telefone prilimpa po meniu juosta; išdidinus – visas likęs plotas -->
+      <div
+        class="min-w-0"
+        :class="
+          expanded
+            ? 'relative flex-1 min-h-0'
+            : 'sticky top-[78px] z-20 h-[40svh] min-h-64 lg:static lg:h-auto lg:flex-1 lg:min-w-0'
+        "
+      >
         <CalculatorPlusViewer />
       </div>
 
-      <!-- žingsniai -->
+      <!-- žingsniai (suskleidžiami) -->
       <section
         id="plus-steps"
-        class="scroll-mt-[calc(40svh+92px)] lg:scroll-mt-0 flex flex-col min-w-0 lg:w-[460px] lg:shrink-0 bg-white border border-gray-200 rounded-xl lg:overflow-hidden"
+        class="flex flex-col min-w-0 bg-white lg:w-[460px] lg:shrink-0 lg:overflow-hidden"
+        :class="[
+          expanded
+            ? 'h-[55dvh] shrink-0 overflow-hidden border-t border-gray-200 lg:h-auto lg:border-t-0 lg:border-l'
+            : 'scroll-mt-[calc(40svh+92px)] lg:scroll-mt-0 border border-gray-200 rounded-xl',
+          panelOpen ? '' : expanded ? 'hidden' : 'lg:hidden',
+        ]"
       >
         <!-- visi žingsniai vienoje eilutėje (be slinkimo): be numerių, telefone – smulkiau -->
         <nav class="flex gap-0.5 sm:gap-1 p-1.5 sm:p-2 border-b border-gray-200" :aria-label="t('calcPlus.steps.label')">
@@ -85,7 +136,7 @@ const go = (step: PlusStep) => {
           </button>
         </nav>
 
-        <div ref="panel" class="flex-1 p-4 sm:p-5 lg:overflow-y-auto">
+        <div ref="panel" class="flex-1 min-h-0 p-4 sm:p-5 lg:overflow-y-auto" :class="expanded ? 'overflow-y-auto' : ''">
           <CalculatorPlusStepPlot v-if="plus.step === 'plot'" />
           <CalculatorPlusStepFence v-else-if="plus.step === 'fence'" />
           <CalculatorPlusStepColor v-else-if="plus.step === 'color'" />
@@ -114,5 +165,6 @@ const go = (step: PlusStep) => {
         </div>
       </section>
     </div>
+    </Teleport>
   </div>
 </template>

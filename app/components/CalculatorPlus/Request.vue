@@ -117,7 +117,7 @@ const inputClass = "h-12 w-full px-4 border-2 border-gray-300 bg-white focus:out
   <Teleport to="body">
     <div
       v-if="open"
-      class="fixed inset-0 z-[60] flex items-start sm:items-center justify-center overflow-y-auto bg-black/60 p-4"
+      class="fixed inset-0 z-[90] flex items-start sm:items-center justify-center overflow-y-auto bg-black/60 p-4"
       @click.self="close"
     >
       <div

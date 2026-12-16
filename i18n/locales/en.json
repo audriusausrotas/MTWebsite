@@ -768,7 +768,9 @@
       "zoomOut": "Zoom out",
       "reset": "Default view",
       "expand": "Fill the window",
-      "shrink": "Exit full window"
+      "shrink": "Exit full window",
+      "panelHide": "Hide options",
+      "panelShow": "Show options"
     },
     "steps": {
       "label": "Steps",

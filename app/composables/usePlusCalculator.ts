@@ -71,6 +71,13 @@ export type PlotShape = "rect" | "free";
 // Vaizdo režimas (3D ar planas) – bendras vaizdui ir žingsniams
 export const usePlusViewMode = () => useState<"3d" | "plan">("plusViewMode", () => "3d");
 
+// Išdėstymas: visa skaičiuoklė per visą naršyklės langą (expanded) ir pasirinkimų juosta išskleista ar suskleista
+// (panelOpen; telefone įprastame lange juosta visada matoma po vaizdu)
+export const usePlusLayout = () => ({
+  expanded: useState<boolean>("plusExpanded", () => false),
+  panelOpen: useState<boolean>("plusPanelOpen", () => true),
+});
+
 // Laisvos formos sklypo kampų skaičius
 export const CORNER_RANGE = { min: 3, max: 12 };
 // trumpiausia kraštinė, m

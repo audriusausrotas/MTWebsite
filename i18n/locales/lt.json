@@ -776,7 +776,9 @@
       "zoomOut": "Nutolinti",
       "reset": "Pradinis vaizdas",
       "expand": "Per visą langą",
-      "shrink": "Sumažinti"
+      "shrink": "Sumažinti",
+      "panelHide": "Slėpti pasirinkimus",
+      "panelShow": "Rodyti pasirinkimus"
     },
     "steps": {
       "label": "Žingsniai",
