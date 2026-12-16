@@ -8,6 +8,7 @@
     "kiemo-vartai": "Gates",
     "lauko-zaliuzes": "Blinds",
     "tvoru-skaiciuokle": "Calculator",
+    "skaiciuokle-plus": "Calculator plus",
     "galerija": "Gallery",
     "apie-mus": "About us",
     "straipsniai": "Articles",
@@ -700,6 +701,11 @@
     "parduotuve": {
       "title": "Shop",
       "description": "Fence materials and accessories."
+    },
+    "skaiciuokle-plus": {
+      "title": "Calculator plus – your fence in 3D",
+      "description": "Draw your plot, choose a fence for each side, see it in 3D and get an instant preliminary price.",
+      "h1": "Calculator plus"
     }
   },
   "footer": {
@@ -745,5 +751,153 @@
   "shop": {
     "title": "The shop is on its way",
     "text": "We are still building the online shop. In the meantime you can order fences, gates and outdoor blinds by contacting us – we will advise you and prepare an offer."
+  },
+  "calcPlus": {
+    "view": {
+      "canvas": "3D view of the fence. Drag to rotate, pinch to zoom.",
+      "3d": "3D",
+      "plan": "Plan",
+      "loading": "Loading the 3D view…",
+      "failed": "The 3D view could not be shown on this device – showing the plan instead.",
+      "street": "Street",
+      "sideOn": "Click to remove the fence from this side",
+      "sideOff": "Click to add a fence on this side",
+      "left": "Rotate left",
+      "right": "Rotate right",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "reset": "Default view"
+    },
+    "steps": {
+      "label": "Steps",
+      "plot": "Plot",
+      "fence": "Fence",
+      "color": "Colour",
+      "gates": "Gates",
+      "result": "Result",
+      "back": "Back",
+      "next": "Next: {name}"
+    },
+    "plot": {
+      "title": "Your plot",
+      "help": "Enter the lengths of the plot sides and mark where no fence is needed (e.g. the neighbour already has one). You can also switch a side on or off by clicking it in the view.",
+      "length": "Street side (A and C)",
+      "depth": "Depth (B and D)",
+      "sides": "Sides and fence",
+      "sidesHelp": "A is the street side, then B, C and D around the plot.",
+      "street": "street side",
+      "fence": "Fence",
+      "noFence": "No fence",
+      "house": "Show a house (view only)",
+      "summary": "Fence {fence} m · perimeter {perimeter} m · area {area} m²",
+      "shape": "Plot shape",
+      "shapes": {
+        "rect": "Rectangle",
+        "free": "Other shape"
+      },
+      "freeHelp": "Drag the red corners on the plan; “+” in the middle of a side adds a new corner. Lengths can also be typed here – changing a length moves the end of the side.",
+      "sidesHelpFree": "A is the street side (from corner 1), then around the plot.",
+      "sideLength": "Length of side {side}, m",
+      "split": "+ Corner in the middle of side {side}",
+      "merge": "Join {side} and {next}",
+      "splitAria": "Split side {side}"
+    },
+    "fence": {
+      "title": "Fence",
+      "help": "Choose the model, height, posts and plinths. For different fences on different sides, add another fence and assign sides to it.",
+      "sides": "Sides with this fence",
+      "length": "Length of this fence: {value} m (without gates)",
+      "unused": "This fence has no sides yet – click a side above.",
+      "height": "Height without plinth, cm",
+      "other": "Other",
+      "heightHelp": "Suggested heights match the profile and see-through level, so slats fit whole.",
+      "heightSegment": "Panels are made in these heights only.",
+      "otherHelp": "A different fence on another side? Add another fence.",
+      "remove": "Remove fence {n}"
+    },
+    "parts": {
+      "poles": "Posts",
+      "poles_need": "Needed",
+      "poles_existing": "Already in place",
+      "polesShort_need": "With posts",
+      "polesShort_existing": "Posts already in place",
+      "plinth": "Plinths",
+      "plinth_need": "Needed",
+      "plinth_none": "Not needed",
+      "plinth_existing": "Already in place",
+      "plinthShort_need": "with plinths",
+      "plinthShort_none": "no plinths",
+      "plinthShort_existing": "plinths already in place",
+      "help": "Posts or plinths that are already in place or not needed are not included in the price."
+    },
+    "color": {
+      "help": "Colours we make for this model. With several fences, choose a colour for each one."
+    },
+    "gates": {
+      "title": "Gates, wickets and mail console",
+      "help": "Choose a side and add gates, wickets or a mail console. Gates use the same infill as that side's fence. Their width is subtracted from the fence length.",
+      "noSides": "First mark at least one side with a fence.",
+      "side": "Side",
+      "kinds": {
+        "gate": "Gates",
+        "wicket": "Wicket",
+        "console": "Mail console"
+      },
+      "styles": {
+        "sliding": "Sliding",
+        "swing": "Swing"
+      },
+      "dragHint": "In the plan, gates, wickets and the console can be dragged along the side.",
+      "empty": "Nothing added yet – the fence is continuous.",
+      "remove": "Remove",
+      "noFenceSide": "This side has no fence, so it is not priced. Mark the side with a fence or remove it.",
+      "direction": "Slides to the",
+      "left": "← Left",
+      "right": "Right →",
+      "directionHelp": "As seen from the street (outside). The space it slides into is dashed in the plan.",
+      "retraction": "The gate needs about {value} m of fence in this direction to slide open – there is not enough here (side end or other gates).",
+      "slides_left": "slides left",
+      "slides_right": "slides right",
+      "consoleText": "A 50 cm wide post in the fence line with a mailbox, intercom and house number.",
+      "consoleNoPrice": "The mail console price will be confirmed – it is not included in the preliminary price.",
+      "position": "Position on the side",
+      "positionValue": "{from}–{to} m",
+      "positionHelp": "Distance from the left corner of the side, as seen from outside.",
+      "overlap": "Overlaps other gates or wickets – move it."
+    },
+    "result": {
+      "title": "Your fence",
+      "size": "{height} cm high · {length} m · sides {sides}",
+      "mailConsoles": "Mail consoles",
+      "at": "from {value} m",
+      "plotRect": "Rectangle {L} × {W} m, area {area} m²",
+      "plotFree": "Other shape, {sides} sides, area {area} m²"
+    },
+    "bar": {
+      "noFence": "Fence",
+      "note": "Preliminary price incl. VAT",
+      "cta": "Result"
+    },
+    "missing": {
+      "noSides": "Mark at least one side with a fence",
+      "chooseModel": "Choose a fence model",
+      "chooseColor": "Choose a colour",
+      "enterHeight": "Enter the fence height",
+      "tooLong": "The fence is too long – {max} m at most",
+      "overlap": "On side {side}, gates or wickets overlap",
+      "tooManyGates": "Too many gates and wickets for one fence – at most {max}",
+      "gateWidth": "On side {side}, choose the gate width",
+      "gateUnavailable": "Side {side} fence has no such gates or wickets",
+      "badShape": "The plot sides cross or one is shorter than 0.5 m – adjust the corners on the plan."
+    },
+    "share": {
+      "title": "Fence calculator – my fence",
+      "request": "Get a quote",
+      "button": "Share link",
+      "copied": "Link copied – you can paste it into a message or email.",
+      "manual": "Copy the link:",
+      "help": "The link opens the calculator with all your choices – plot, fences and gates.",
+      "linkLabel": "Calculator link"
+    }
   }
 }

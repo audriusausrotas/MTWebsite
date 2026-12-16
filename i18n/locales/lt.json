@@ -8,6 +8,7 @@
     "kiemo-vartai": "Kiemo vartai",
     "lauko-zaliuzes": "Lauko žaliuzės",
     "tvoru-skaiciuokle": "Skaičiuoklė",
+    "skaiciuokle-plus": "Skaičiuoklė plus",
     "galerija": "Galerija",
     "straipsniai": "Straipsniai",
     "apie-mus": "Apie mus",
@@ -708,6 +709,11 @@
     "parduotuve": {
       "title": "Parduotuvė",
       "description": "Tvorų medžiagos ir priedai."
+    },
+    "skaiciuokle-plus": {
+      "title": "Skaičiuoklė plus – tvora 3D vaizde",
+      "description": "Nubraižykite sklypą, pasirinkite tvorą kiekvienai kraštinei, pamatykite ją 3D vaizde ir iškart sužinokite preliminarią kainą.",
+      "h1": "Skaičiuoklė plus"
     }
   },
   "footer": {
@@ -753,5 +759,153 @@
   "shop": {
     "title": "Parduotuvė jau ruošiama",
     "text": "Internetinę parduotuvę dar kuriame. Kol kas tvoras, vartus ir lauko žaliuzes galite užsisakyti susisiekę su mumis – pakonsultuosime ir parengsime pasiūlymą."
+  },
+  "calcPlus": {
+    "view": {
+      "canvas": "3D tvoros vaizdas. Tempkite, kad pasuktumėte, dviem pirštais – priartinti.",
+      "3d": "3D",
+      "plan": "Planas",
+      "loading": "Kraunamas 3D vaizdas…",
+      "failed": "Šiame įrenginyje 3D vaizdo parodyti nepavyko – rodomas planas.",
+      "street": "Gatvė",
+      "sideOn": "Paspauskite, kad šioje kraštinėje tvoros nebūtų",
+      "sideOff": "Paspauskite, kad šioje kraštinėje būtų tvora",
+      "left": "Pasukti kairėn",
+      "right": "Pasukti dešinėn",
+      "zoomIn": "Priartinti",
+      "zoomOut": "Nutolinti",
+      "reset": "Pradinis vaizdas"
+    },
+    "steps": {
+      "label": "Žingsniai",
+      "plot": "Sklypas",
+      "fence": "Tvora",
+      "color": "Spalva",
+      "gates": "Vartai",
+      "result": "Rezultatas",
+      "back": "Atgal",
+      "next": "Toliau: {name}"
+    },
+    "plot": {
+      "title": "Jūsų sklypas",
+      "help": "Įveskite sklypo kraštinių ilgius ir pažymėkite, kur tvoros nereikia (pvz., kaimynas jau turi tvorą). Kraštinę įjungti ar išjungti galima ir paspaudus ją vaizde.",
+      "length": "Gatvės pusė (A ir C)",
+      "depth": "Gylis (B ir D)",
+      "sides": "Kraštinės ir tvora",
+      "sidesHelp": "A – gatvės pusė, toliau B, C ir D aplink sklypą.",
+      "street": "gatvės pusė",
+      "fence": "Tvora",
+      "noFence": "Be tvoros",
+      "house": "Rodyti namą (tik vaizdui)",
+      "summary": "Tvoros {fence} m · perimetras {perimeter} m · plotas {area} m²",
+      "shape": "Sklypo forma",
+      "shapes": {
+        "rect": "Stačiakampis",
+        "free": "Kita forma"
+      },
+      "freeHelp": "Plane tempkite raudonus kampus, o „+“ kraštinės viduryje prideda naują kampą. Ilgius galima įvesti ir čia – keičiant ilgį pasislenka kraštinės galas.",
+      "sidesHelpFree": "A – gatvės pusė (nuo 1-o kampo), toliau aplink sklypą.",
+      "sideLength": "Kraštinės {side} ilgis, m",
+      "split": "+ Kampas kraštinės {side} viduryje",
+      "merge": "Sujungti {side} ir {next}",
+      "splitAria": "Padalinti kraštinę {side}"
+    },
+    "fence": {
+      "title": "Tvora",
+      "help": "Pasirinkite modelį, aukštį, stulpus ir pamatėlius. Jei skirtingose pusėse norite skirtingų tvorų – pridėkite kitą tvorą ir priskirkite jai kraštines.",
+      "sides": "Kraštinės su šia tvora",
+      "length": "Šios tvoros ilgis: {value} m (be vartų ir vartelių)",
+      "unused": "Ši tvora dar nepriskirta jokiai kraštinei – paspauskite kraštinę aukščiau.",
+      "height": "Aukštis be pamatėlio, cm",
+      "other": "Kitas",
+      "heightHelp": "Siūlomi aukščiai parinkti pagal profilį ir pramatomumą – lamelės telpa sveikos.",
+      "heightSegment": "Segmentai gaminami tik šių aukščių.",
+      "otherHelp": "Skirtingose sklypo pusėse – skirtinga tvora? Pridėkite kitą tvorą.",
+      "remove": "Pašalinti tvorą {n}"
+    },
+    "parts": {
+      "poles": "Stulpai",
+      "poles_need": "Reikalingi",
+      "poles_existing": "Jau pastatyti",
+      "polesShort_need": "Su stulpais",
+      "polesShort_existing": "Stulpai jau pastatyti",
+      "plinth": "Pamatėliai (borteliai)",
+      "plinth_need": "Reikalingi",
+      "plinth_none": "Nereikalingi",
+      "plinth_existing": "Jau įrengti",
+      "plinthShort_need": "su pamatėliais",
+      "plinthShort_none": "be pamatėlių",
+      "plinthShort_existing": "pamatėliai jau įrengti",
+      "help": "Jei stulpai ar pamatėliai jau yra arba jų nereikia, jie į kainą neįskaičiuojami."
+    },
+    "color": {
+      "help": "Spalvos, kurias šiam modeliui gaminame. Jei tvorų kelios – spalva renkama kiekvienai atskirai."
+    },
+    "gates": {
+      "title": "Vartai, varteliai ir pašto konsolė",
+      "help": "Pasirinkite kraštinę ir pridėkite vartus, vartelius ar pašto konsolę. Vartų užpildas – toks pat kaip tos kraštinės tvoros. Jų plotis atimamas iš tvoros ilgio.",
+      "noSides": "Pirmiausia pažymėkite bent vieną kraštinę su tvora.",
+      "side": "Kraštinė",
+      "kinds": {
+        "gate": "Vartai",
+        "wicket": "Varteliai",
+        "console": "Pašto konsolė"
+      },
+      "styles": {
+        "sliding": "Stumdomi",
+        "swing": "Varstomi"
+      },
+      "dragHint": "Plane vartus, vartelius ir konsolę galima tempti išilgai kraštinės.",
+      "empty": "Kol kas nieko nepridėta – tvora ištisinė.",
+      "remove": "Pašalinti",
+      "noFenceSide": "Šioje kraštinėje tvoros nėra – neskaičiuojama. Pažymėkite kraštinę su tvora arba pašalinkite.",
+      "direction": "Atsitraukia į",
+      "left": "← Kairę",
+      "right": "Dešinę →",
+      "directionHelp": "Žiūrint iš gatvės (iš lauko pusės). Atsitraukimo vieta plane pažymėta brūkšnine linija.",
+      "retraction": "Vartams atitraukti reikia apie {value} m tvoros šia kryptimi – čia jos per mažai (kraštinės galas ar kiti vartai).",
+      "slides_left": "atsitraukia į kairę",
+      "slides_right": "atsitraukia į dešinę",
+      "consoleText": "50 cm pločio stulpas tvoros linijoje su pašto dėžute, domofonu ir namo numeriu.",
+      "consoleNoPrice": "Pašto konsolės kaina bus patikslinta – į preliminarią kainą ji neįtraukta.",
+      "position": "Vieta kraštinėje",
+      "positionValue": "{from}–{to} m",
+      "positionHelp": "Atstumas nuo kairiojo kraštinės kampo, žiūrint iš lauko.",
+      "overlap": "Užeina ant kitų vartų ar vartelių – perkelkite."
+    },
+    "result": {
+      "title": "Jūsų tvora",
+      "size": "{height} cm aukščio · {length} m · kraštinės {sides}",
+      "mailConsoles": "Pašto konsolės",
+      "at": "nuo {value} m",
+      "plotRect": "Stačiakampis {L} × {W} m, plotas {area} m²",
+      "plotFree": "Kita forma, {sides} kraštinės, plotas {area} m²"
+    },
+    "bar": {
+      "noFence": "Tvora",
+      "note": "Preliminari kaina su PVM",
+      "cta": "Rezultatas"
+    },
+    "missing": {
+      "noSides": "Pažymėkite bent vieną kraštinę su tvora",
+      "chooseModel": "Pasirinkite tvoros modelį",
+      "chooseColor": "Pasirinkite spalvą",
+      "enterHeight": "Nurodykite tvoros aukštį",
+      "tooLong": "Tvora per ilga – daugiausia {max} m",
+      "overlap": "Kraštinėje {side} vartai ar varteliai užeina vienas ant kito",
+      "tooManyGates": "Per daug vartų ir vartelių vienai tvorai – daugiausia {max}",
+      "gateWidth": "Kraštinėje {side} pasirinkite vartų plotį",
+      "gateUnavailable": "Kraštinės {side} tvorai tokių vartų ar vartelių nėra",
+      "badShape": "Sklypo kraštinės kertasi arba kuri nors trumpesnė nei 0,5 m – pataisykite kampus plane."
+    },
+    "share": {
+      "title": "Tvoros skaičiuoklė – mano tvora",
+      "request": "Gauti pasiūlymą",
+      "button": "Dalintis nuoroda",
+      "copied": "Nuoroda nukopijuota – galite ją įklijuoti žinutėje ar laiške.",
+      "manual": "Nukopijuokite nuorodą:",
+      "help": "Nuoroda atidaro skaičiuoklę su visais jūsų pasirinkimais – sklypu, tvoromis ir vartais.",
+      "linkLabel": "Nuoroda į skaičiuoklę"
+    }
   }
 }

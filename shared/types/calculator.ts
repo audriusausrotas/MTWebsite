@@ -56,6 +56,8 @@ export interface CalculatorConfig {
     // vartų ir vartelių vienai tvorai
     maxItems: number;
   };
+  // ar galima pridėti pašto konsolę (kainyne yra jos kaina); senesnis MTSoft lauko neturi
+  mailConsole?: boolean;
   // null – lauko žaliuzės neskaičiuojamos
   blinds: CalculatorBlinds | null;
 }
@@ -102,6 +104,8 @@ export interface EstimateRequest {
     openings: { width: number; height: number; count: number }[];
   };
   installation: boolean;
+  // pašto konsolių skaičius (tik jei config.mailConsole)
+  mailConsoles?: number;
 }
 
 export type EstimateResponse =
@@ -111,7 +115,7 @@ export type EstimateResponse =
       price: number;
       priceNet: number;
       // dalys su PVM
-      parts: { materials: number; gates: number; works: number };
+      parts: { materials: number; gates: number; works: number; mailConsoles?: number };
     }
   // kainą paskaičiuos vadybininkas (kainyne kažko nerasta)
   | { status: "manual" }

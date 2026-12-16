@@ -86,6 +86,8 @@ export default defineNuxtConfig({
       "apie-mus": { en: "/about-us", lt: "/apie-mus" },
       "tvoros-tvoralentes": { en: "/fences/fenceboards", lt: "/tvoros/tvoralentes" },
       "tvoru-skaiciuokle": { en: "/fence-calculator", lt: "/tvoru-skaiciuokle" },
+      // LAIKINA: nauja skaičiuoklė su 3D
+      "skaiciuokle-plus": { en: "/calculator-plus", lt: "/skaiciuokle-plus" },
       "privatumo-politika": { en: "/privacy-policy", lt: "/privatumo-politika" },
       "pristatymas-ir-grazinimas": { en: "/shipping-and-return", lt: "/pristatymas-ir-grazinimas" },
       "finansuojamas-projektas": { en: "/funded-project", lt: "/finansuojamas-projektas" },

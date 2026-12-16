@@ -23,6 +23,7 @@ export default defineEventHandler(async (event): Promise<EstimateResponse> => {
         materials: Number(data.parts?.materials) || 0,
         gates: Number(data.parts?.gates) || 0,
         works: Number(data.parts?.works) || 0,
+        ...(Number(data.parts?.mailConsoles) > 0 ? { mailConsoles: Number(data.parts.mailConsoles) } : {}),
       },
     };
   } catch (error) {
