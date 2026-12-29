@@ -62,3 +62,26 @@ jobs:
             pm2 save
 
             rm -rf .output-old
+
+      # Naujas serveris (Platformos valdymo skydas → „Tinklapiai“). Kol nėra SITE_KEY – praleidžiama.
+      # Raktu serveryje galima tik įdiegti šį tinklapį; naujai versijai nepasileidus serveris pats grąžina ankstesnę.
+      - name: Naujas serveris
+        env:
+          SITE_HOST: ${{ secrets.SITE_HOST }}
+          SITE_KEY: ${{ secrets.SITE_KEY }}
+          # viešas serverio raktas: jungiamasi tik prie šio serverio
+          SERVER_KEY: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPATRwABL1SKjGt80WrtCsZgRxsU6jHc8yBiheDeG0Vh
+        run: |
+          [[ -n $SITE_KEY && -n $SITE_HOST ]] || { echo "Dar neprijungtas – praleista"; exit 0; }
+          version=$(date -u +%Y%m%d-%H%M%S)-${GITHUB_SHA::7}
+          cp "$(node -p process.execPath)" .output/node
+          tar -C .output -czf "$RUNNER_TEMP/tinklapis.tar.gz" node server public
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SITE_KEY" | tr -d '\r' >~/.ssh/tinklapis
+          printf '%s %s\n' "$SITE_HOST" "$SERVER_KEY" >~/.ssh/known_hosts
+          code=0
+          ssh -i ~/.ssh/tinklapis -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o ServerAliveInterval=30 \
+            "root@$SITE_HOST" "$version" <"$RUNNER_TEMP/tinklapis.tar.gz" || code=$?
+          rm -f ~/.ssh/tinklapis
+          exit "$code"
