@@ -24,64 +24,27 @@ jobs:
       - name: Build website
         run: npm run build
 
-      # Naujas build – į tuščią .output-new (rm: išvalomas prieš įkeliant), ne ant seno .output: scp failų netrina,
-      # todėl senų versijų failai kauptųsi. Sukeitimas – kitame žingsnyje. (Tas pats principas kaip MTSoft.)
-      - name: Upload to VPS
-        uses: appleboy/scp-action@v0.1.7
-        with:
-          host: ${{ secrets.VPS_IP }}
-          username: ${{ secrets.VPS_USERNAME }}
-          key: ${{ secrets.VPS_SSH_KEY }}
-          source: ".output,package.json"
-          target: "/var/www/modernitvora/.output-new"
-          rm: true
-
-      - name: Restart website
-        uses: appleboy/ssh-action@v1.0.3
-        with:
-          host: ${{ secrets.VPS_IP }}
-          username: ${{ secrets.VPS_USERNAME }}
-          key: ${{ secrets.VPS_SSH_KEY }}
-          script: |
-            set -e
-            cd /var/www/modernitvora
-
-            # build įkeltas pilnai – kitaip nieko nekeičiam, veikia senas
-            test -f .output-new/.output/server/index.mjs
-
-            mv -f .output-new/package.json package.json
-
-            # sukeičiam: senas .output → .output-old, naujas → .output (serveryje lieka tik dabartinis build)
-            rm -rf .output-old
-            if [ -d .output ]; then mv .output .output-old; fi
-            mv .output-new/.output .output
-            rm -rf .output-new
-
-            # klausosi tik 127.0.0.1:7000 – viešai pasiekiama per Caddy (modernitvora.mtsoft.lt)
-            pm2 reload moderni-tvora-website || HOST=127.0.0.1 PORT=7000 pm2 start .output/server/index.mjs --name moderni-tvora-website
-            pm2 save
-
-            rm -rf .output-old
-
-      # Naujas serveris (Platformos valdymo skydas → „Tinklapiai“). Kol nėra SITE_KEY – praleidžiama.
-      # Raktu serveryje galima tik įdiegti šį tinklapį; naujai versijai nepasileidus serveris pats grąžina ankstesnę.
-      - name: Naujas serveris
+      # Serveryje tinklapį įdiegia site-receive.sh (Platformos projektas, deploy/): naujai versijai nepasileidus pats grąžina ankstesnę.
+      # Versijos ir būklė – Platformos valdymo skyde, „Tinklapiai“.
+      - name: Deploy to VPS
         env:
-          SITE_HOST: ${{ secrets.SITE_HOST }}
-          SITE_KEY: ${{ secrets.SITE_KEY }}
-          # viešas serverio raktas: jungiamasi tik prie šio serverio
+          VPS_IP: ${{ secrets.VPS_IP }}
+          VPS_USERNAME: ${{ secrets.VPS_USERNAME }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          # viešas serverio raktas (ne paslaptis): jungiamasi tik prie šio serverio
           SERVER_KEY: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPATRwABL1SKjGt80WrtCsZgRxsU6jHc8yBiheDeG0Vh
         run: |
-          [[ -n $SITE_KEY && -n $SITE_HOST ]] || { echo "Dar neprijungtas – praleista"; exit 0; }
           version=$(date -u +%Y%m%d-%H%M%S)-${GITHUB_SHA::7}
           cp "$(node -p process.execPath)" .output/node
           tar -C .output -czf "$RUNNER_TEMP/tinklapis.tar.gz" node server public
           umask 077
           mkdir -p ~/.ssh
-          printf '%s\n' "$SITE_KEY" | tr -d '\r' >~/.ssh/tinklapis
-          printf '%s %s\n' "$SITE_HOST" "$SERVER_KEY" >~/.ssh/known_hosts
+          printf '%s\n' "$VPS_SSH_KEY" | tr -d '\r' >~/.ssh/vps
+          printf '%s %s\n' "$VPS_IP" "$SERVER_KEY" >~/.ssh/known_hosts
           code=0
-          ssh -i ~/.ssh/tinklapis -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o ServerAliveInterval=30 \
-            "root@$SITE_HOST" "$version" <"$RUNNER_TEMP/tinklapis.tar.gz" || code=$?
-          rm -f ~/.ssh/tinklapis
+          ssh -i ~/.ssh/vps -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o ServerAliveInterval=30 \
+            "$VPS_USERNAME@$VPS_IP" "SSH_ORIGINAL_COMMAND=$version /usr/local/lib/platforma/site-receive.sh mtsoft" \
+            <"$RUNNER_TEMP/tinklapis.tar.gz" || code=$?
+          rm -f ~/.ssh/vps
+          [[ $code != 255 ]] || echo "::error::Prie serverio neprisijungta – patikrinkite VPS_IP (naujas serveris) ir VPS_SSH_KEY"
           exit "$code"
