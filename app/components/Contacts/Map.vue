@@ -1,5 +1,6 @@
 <script setup lang="ts">
-// Biurai – žemėlapis perjungiamas mygtukais; maršruto nuorodos atidaro Google Maps ir Waze programėles
+// Biurai – žemėlapis perjungiamas mygtukais; maršruto nuorodos atidaro Google Maps ir Waze programėles.
+// „Google“ žemėlapis įkeliamas tik paspaudus arba sutikus slapukų juostoje: iki tol „Google“ slapukų nėra.
 const { text } = useContent();
 
 // Marijampolės biuras – tikslus įmonės taškas žemėlapyje (kitas adresas rodomas pagal paiešką)
@@ -28,6 +29,10 @@ const offices = computed(() =>
   }),
 );
 
+const { allowed } = useCookieConsent();
+const clicked = ref(false);
+const loaded = computed(() => clicked.value || allowed.value);
+
 const activeKey = ref("office1");
 const office = computed(() => offices.value.find((item) => item.key === activeKey.value) ?? offices.value[0]);
 </script>
@@ -52,6 +57,7 @@ const office = computed(() => offices.value.find((item) => item.key === activeKe
     </div>
     <div class="relative">
       <iframe
+        v-if="loaded"
         :key="office.key"
         :title="`Moderni Tvora – ${office.city}`"
         :src="office.embed"
@@ -62,6 +68,10 @@ const office = computed(() => offices.value.find((item) => item.key === activeKe
         loading="lazy"
         referrerpolicy="strict-origin-when-cross-origin"
       ></iframe>
+      <div v-else class="h-[400px] flex flex-col items-center justify-center gap-4 px-4 pb-16 text-center bg-gray-100">
+        <p class="font-semibold">{{ office.address }}</p>
+        <BaseButton type="button" @click="clicked = true">{{ $t("map.show") }}</BaseButton>
+      </div>
       <div class="absolute bottom-6 right-4 flex flex-wrap justify-end gap-2">
         <a
           :href="office.google"

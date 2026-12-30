@@ -297,7 +297,15 @@
     "text": "Bandykite dar kartą šiek tiek vėliau.",
     "back": "Grįžti į pradžią"
   },
+  "cookies": {
+    "title": "Slapukai",
+    "privacy": "Privatumo politika",
+    "decline": "Nesutinku",
+    "accept": "Sutinku",
+    "settings": "Slapukų pasirinkimas"
+  },
   "map": {
+    "show": "Rodyti žemėlapį",
     "google": "Atidaryti Google Maps",
     "waze": "Atidaryti Waze"
   },

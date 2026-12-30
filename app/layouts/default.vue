@@ -7,5 +7,6 @@
       <slot />
     </main>
     <NavigationFooter />
+    <NavigationCookieBar />
   </div>
 </template>

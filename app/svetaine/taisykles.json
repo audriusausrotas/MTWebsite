@@ -433,547 +433,236 @@
   },
   "privatumo-politika": {
     "text": [
-      { "kind": "h", "lines": [[{ "text": "Privatumo politika" }]] },
       {
         "kind": "p",
         "lines": [
-          [
-            {
-              "text": "Šią Privatumo ir slapukų politiką (toliau – Politika) taikome tais atvejais, kai lankotės MB „Moderni tvora“ interneto svetainėje. Ši Politika netaikoma, kai naršote kitų bendrovių interneto svetainėse, patekdami per MB „Moderni tvora“ interneto svetainę."
-            }
-          ]
+          [{"text": "Čia paaiškiname, kokius jūsų duomenis gauname, kai lankotės šiame tinklapyje, skaičiuojate kainą, rašote ar skambinate mums, ir ką su jais darome. Atnaujinta 2026 m. gruodžio 30 d."}]
         ]
       },
+      {"kind": "h", "lines": [[{"text": "Kas tvarko jūsų duomenis"}]]},
       {
         "kind": "p",
         "lines": [
-          [
-            {
-              "text": "Mūsų interneto svetainės lankytojų duomenis renkame laikydamiesi Lietuvos Respublikos asmens duomenų teisinės apsaugos įstatymo, Lietuvos Respublikos elektroninių ryšių įstatymo, Europos Sąjungos asmens duomenų apsaugos įstatymų, kitų susijusių teisės aktų bei kontroliuojančių institucijų nurodymų."
-            }
-          ]
+          [{"text": "MB „Moderni tvora“, įmonės kodas 305174431, Lauko g. 1, Trakiškių k., Marijampolės sav. El. paštas "}, {"text": "info@modernitvora.lt", "href": "mailto:info@modernitvora.lt"}, {"text": ", telefonas "}, {"text": "+370 663 47011", "href": "tel:+37066347011"}, {"text": "."}]
         ]
       },
-      { "kind": "hr", "lines": [] },
-      { "kind": "h3", "lines": [[{ "text": "Kas mes esame" }]] },
-      {
-        "kind": "p",
-        "lines": [
-          [
-            { "text": "MB „Moderni tvora“.\nMūsų tinklalapio adresas: " },
-            { "text": "https://www.modernitvora.lt", "href": "/" },
-            { "text": "\nKlausimams: " },
-            { "text": "info@modernitvora.lt", "bold": true, "href": "mailto:info@modernitvora.lt" }
-          ]
-        ]
-      },
-      { "kind": "hr", "lines": [] },
-      { "kind": "h3", "lines": [[{ "text": "Asmens duomenų tvarkymo tikslas ir teisinis pagrindas" }]] },
-      {
-        "kind": "p",
-        "lines": [
-          [
-            {
-              "text": "a. Jūsų asmens duomenys pagal BDAR 6 str. 1 d. 1 p. b papunktį bus naudojami vykdant ikisutartines priemones, tokias kaip pasiūlymų rengimas ir sutarties vykdymas."
-            }
-          ]
-        ]
-      },
-      {
-        "kind": "p",
-        "lines": [
-          [
-            {
-              "text": "b. Jūsų asmens duomenys bus tvarkomi, jei yra teisinis įpareigojimas juos tvarkyti (BDAR 6 str. 1 d. 1 p. c papunktis)."
-            }
-          ]
-        ]
-      },
-      {
-        "kind": "p",
-        "lines": [
-          [
-            {
-              "text": "c. Įmonės duomenys gali būti perduodami kredito agentūrai teisėtų interesų pagrindu (BDAR 6 str. 1 d. 1 p. f papunktis)."
-            }
-          ]
-        ]
-      },
-      {
-        "kind": "p",
-        "lines": [
-          [
-            {
-              "text": "d. Remiantis BDAR 26 str., Jūsų kontaktiniai ir įmonės duomenys gali būti perduoti MB „Moderni tvora“ partneriams, kurie bendradarbiauja CRM sistemoje ir tvarko objektus."
-            }
-          ]
-        ]
-      },
-      { "kind": "hr", "lines": [] },
-      { "kind": "h3", "lines": [[{ "text": "Duomenų tvarkymo trukmė" }]] },
-      {
-        "kind": "p",
-        "lines": [
-          [
-            {
-              "text": "Duomenys saugomi tol, kol jų reikia atitinkamam tikslui. Pasibaigus saugojimo terminui, jie ištrinami. Tai taikoma ir komercinės teisės bei mokesčių įstatymų nustatytiems terminams."
-            }
-          ]
-        ]
-      },
-      { "kind": "hr", "lines": [] },
-      { "kind": "h3", "lines": [[{ "text": "Kokius asmens duomenis mes renkame" }]] },
-      { "kind": "p", "lines": [[{ "text": "Komentarai", "bold": true }]] },
+      {"kind": "h", "lines": [[{"text": "Kokius duomenis gauname"}]]},
       {
         "kind": "ul",
         "lines": [
-          [{ "text": "Renkami duomenys iš komentaro formos, IP adresas ir naršyklės vartotojo įrašas." }],
-          [{ "text": "Gali būti generuojamas anonimizuotas hash įrašas Gravatar paslaugai." }]
+          [{"text": "Kai siunčiate užklausą iš skaičiuoklės: vardą, telefono numerį, el. paštą, miestą, komentarą, skaičiuoklės pasirinkimus ir apskaičiuotą kainą. Privaloma nurodyti tik telefoną arba el. paštą."}],
+          [{"text": "Kai rašote pokalbių lange: jūsų žinutes, atsiųstus failus ir kontaktus, kuriuos patys nurodote."}],
+          [{"text": "Kai rašote el. paštu ar skambinate: jūsų kontaktus ir tai, ką mums pateikiate, pvz. objekto adresą, matmenis, nuotraukas."}],
+          [{"text": "Kai užsakote: sutarčiai, gamybai, pristatymui, montavimui ir atsiskaitymui reikalingus duomenis."}],
+          [{"text": "Kai tiesiog lankotės: kuris puslapis atidarytas ir kada, iš kurio tinklapio atėjote, naršyklės tipą ir IP adresą be paskutinės dalies."}]
         ]
       },
-      { "kind": "p", "lines": [[{ "text": "Failai", "bold": true }]] },
-      { "kind": "p", "lines": [[{ "text": "Jei įkeliate nuotraukas, venkite EXIF GPS duomenų — lankytojai gali juos išgauti." }]] },
-      { "kind": "hr", "lines": [] },
-      { "kind": "h3", "lines": [[{ "text": "Slapukai (Cookies)" }]] },
+      {"kind": "h", "lines": [[{"text": "Kam juos naudojame"}]]},
+      {
+        "kind": "ul",
+        "lines": [
+          [{"text": "Kainai apskaičiuoti, pasiūlymui parengti ir į jūsų klausimus atsakyti – jūsų prašymu prieš sudarant sutartį arba jūsų sutikimu (BDAR 6 str. 1 d. b ir a p.)."}],
+          [{"text": "Sutarčiai sudaryti ir vykdyti, garantiniam aptarnavimui (BDAR 6 str. 1 d. b p.)."}],
+          [{"text": "Buhalterinei apskaitai ir kitoms įstatymų nustatytoms pareigoms (BDAR 6 str. 1 d. c p.)."}],
+          [{"text": "Tinklapio lankomumui skaičiuoti, jo saugumui užtikrinti ir pretenzijoms nagrinėti – tai mūsų teisėtas interesas (BDAR 6 str. 1 d. f p.)."}]
+        ]
+      },
+      {"kind": "p", "lines": [[{"text": "Duomenų neparduodame."}]]},
+      {"kind": "h", "lines": [[{"text": "Dirbtinis intelektas"}]]},
       {
         "kind": "p",
         "lines": [
-          [{ "text": "Kai rašote komentarą, galite pasirinkti išsaugoti vardą, el. paštą ir svetainę slapukuose.\nSlapukai galioja:" }]
+          [{"text": "Atsakymus į pokalbių lange ir kitais kanalais gautas žinutes padeda parengti dirbtinis intelektas – „Anthropic“ (JAV) paslauga „Claude“. Jai perduodamas jūsų žinutės tekstas ir kita atsakymui reikalinga informacija. Sprendimų, turinčių jums teisinių pasekmių, automatiškai nepriimame. Jei norite bendrauti tik su žmogumi, paskambinkite."}]
+        ]
+      },
+      {"kind": "h", "lines": [[{"text": "Kam duomenys gali būti perduodami"}]]},
+      {
+        "kind": "ul",
+        "lines": [
+          [{"text": "Serverių, el. pašto ir mūsų sistemos priežiūros paslaugų teikėjams."}],
+          [{"text": "„Anthropic“ – atsakymams į žinutes parengti."}],
+          [{"text": "„hCaptcha“ („Intuition Machines“, JAV) – pradedant pokalbį patikrinama, kad rašo žmogus; tam perduodamas IP adresas ir naršyklės duomenys."}],
+          [{"text": "Partneriams, kurie gamina, pristato ar montuoja jūsų užsakymą, ir buhalterinės apskaitos paslaugų teikėjui."}],
+          [{"text": "Valstybės institucijoms, kai to reikalauja įstatymai."}]
+        ]
+      },
+      {
+        "kind": "p",
+        "lines": [
+          [{"text": "Kiekvienam perduodame tik tiek, kiek būtina. Kai paslaugos teikėjas yra ne Europos Sąjungoje, duomenys perduodami taikant BDAR numatytas apsaugos priemones, pvz. Europos Komisijos patvirtintas standartines sutarčių sąlygas."}]
+        ]
+      },
+      {"kind": "h", "lines": [[{"text": "Kiek laiko saugome"}]]},
+      {
+        "kind": "ul",
+        "lines": [
+          [{"text": "Užklausas ir pokalbius – 30 dienų nuo paskutinės žinutės, po to jie ištrinami automatiškai."}],
+          [{"text": "Nepatvirtintus pasiūlymus – iki 9 mėnesių nuo jų galiojimo pabaigos."}],
+          [{"text": "Užsakymų ir sutarčių duomenis – kol vykdoma sutartis, galioja garantija ir dar 10 metų (reikalavimų senaties terminas)."}],
+          [{"text": "Buhalterinius dokumentus – 10 metų."}],
+          [{"text": "Lankomumo skaičius – iki 400 dienų; pagal juos lankytojo atpažinti negalima."}]
+        ]
+      },
+      {"kind": "h", "lines": [[{"text": "Slapukai"}]]},
+      {
+        "kind": "p",
+        "lines": [
+          [{"text": "Savo reklamos ar statistikos slapukų nenaudojame, o lankytojus skaičiuojame be slapukų."}]
         ]
       },
       {
         "kind": "ul",
         "lines": [
-          [{ "text": "komentaro duomenims – " }, { "text": "1 metus", "bold": true }],
-          [{ "text": "prisijungimo slapukai – " }, { "text": "2 dienas", "bold": true }],
-          [{ "text": "ekrano nustatymų slapukai – " }, { "text": "1 metus", "bold": true }],
-          [{ "text": "„Prisiminti mane“ – " }, { "text": "2 savaites", "bold": true }]
+          [{"text": "Pradėjus pokalbį, jūsų naršyklėje įsimenamas pokalbio raktas, kad grįžę matytumėte savo žinutes. Kartu įkeliama „hCaptcha“ patikra gali įrašyti savo slapukų."}],
+          [{"text": "„Google“ žemėlapis įkeliamas tik jums paspaudus „Rodyti žemėlapį“ arba sutikus slapukų juostoje. Tada „Google“ gauna jūsų IP adresą ir gali įrašyti savo slapukų."}]
         ]
       },
-      { "kind": "hr", "lines": [] },
-      { "kind": "h3", "lines": [[{ "text": "Iš kitų tinklalapių įkeltas turinys" }]] },
       {
         "kind": "p",
         "lines": [
-          [
-            {
-              "text": "Įkeltas turinys (video, paveikslėliai, tekstas) elgiasi taip, lyg lankytumėtės originaliame tinklalapyje.\nTrečiosios šalys gali:"
-            }
-          ]
+          [{"text": "Jei tinklapyje rodoma slapukų juosta, pasirinkimą bet kada pakeisite puslapio apačioje paspaudę „Slapukų pasirinkimas“. Slapukus galite ištrinti ir savo naršyklės nustatymuose."}]
         ]
       },
-      {
-        "kind": "ul",
-        "lines": [[{ "text": "rinkti duomenis," }], [{ "text": "naudoti slapukus," }], [{ "text": "sekti veiksmus su įkeltu turiniu." }]]
-      },
-      { "kind": "hr", "lines": [] },
-      { "kind": "h3", "lines": [[{ "text": "Su kuo mes dalinamės Jūsų duomenimis" }]] },
-      { "kind": "p", "lines": [[{ "text": "Duomenys gali būti perduodami tiekėjams, jei užsakymas atliekamas su pristatymu į namus." }]] },
-      { "kind": "hr", "lines": [] },
-      { "kind": "h3", "lines": [[{ "text": "Kaip ilgai mes saugome Jūsų duomenis" }]] },
+      {"kind": "h", "lines": [[{"text": "Jūsų teisės"}]]},
       {
         "kind": "ul",
         "lines": [
-          [{ "text": "Komentarai saugomi " }, { "text": "neribotą laiką", "bold": true }, { "text": "." }],
-          [{ "text": "Paskyros duomenys saugomi tol, kol vartotojas juos ištrina." }],
-          [{ "text": "Užsakymų informacija saugoma pagal teisės aktų reikalavimus (mokestiniais ir apskaitos tikslais)." }]
+          [{"text": "Sužinoti, kokius jūsų duomenis turime, ir gauti jų kopiją."}],
+          [{"text": "Prašyti juos ištaisyti, ištrinti ar apriboti jų naudojimą, išskyrus duomenis, kuriuos privalome saugoti pagal įstatymus."}],
+          [{"text": "Nesutikti, kad duomenys būtų tvarkomi mūsų teisėto intereso pagrindu."}],
+          [{"text": "Bet kada atšaukti savo sutikimą."}],
+          [{"text": "Gauti savo pateiktus duomenis kompiuterio skaitomu formatu."}]
         ]
       },
-      { "kind": "hr", "lines": [] },
-      { "kind": "h3", "lines": [[{ "text": "Jūsų teisės" }]] },
-      { "kind": "p", "lines": [[{ "text": "Galite:" }]] },
-      {
-        "kind": "ul",
-        "lines": [
-          [{ "text": "gauti duomenų eksporto failą," }],
-          [{ "text": "reikalauti ištrinti visus turimus asmens duomenis (išskyrus tuos, kuriuos privalome saugoti pagal įstatymą)." }]
-        ]
-      },
-      { "kind": "hr", "lines": [] },
-      { "kind": "h3", "lines": [[{ "text": "Kur mes siunčiame Jūsų duomenis" }]] },
-      { "kind": "p", "lines": [[{ "text": "Komentarai gali būti tikrinami automatinėmis brukalų aptikimo sistemomis." }]] },
-      { "kind": "hr", "lines": [] },
-      { "kind": "h3", "lines": [[{ "text": "Kontaktinė informacija" }]] },
       {
         "kind": "p",
         "lines": [
-          [
-            { "text": "Klausimams dėl privatumo politikos:\n" },
-            { "text": "info@modernitvora.lt", "bold": true, "href": "mailto:info@modernitvora.lt" }
-          ]
+          [{"text": "Parašykite "}, {"text": "info@modernitvora.lt", "href": "mailto:info@modernitvora.lt"}, {"text": " – atsakysime ne vėliau kaip per 1 mėnesį. Jei manote, kad duomenis tvarkome netinkamai, galite pateikti skundą "}, {"text": "Valstybinei duomenų apsaugos inspekcijai", "href": "https://vdai.lrv.lt"}, {"text": "."}]
         ]
       },
-      { "kind": "hr", "lines": [] },
-      { "kind": "h3", "lines": [[{ "text": "Papildoma informacija" }]] },
-      { "kind": "p", "lines": [[{ "text": "Renkame informaciją apie jus apsipirkimo metu:" }]] },
-      {
-        "kind": "ul",
-        "lines": [
-          [{ "text": "peržiūrėtus produktus," }],
-          [{ "text": "vietą, IP adresą, naršyklės tipą," }],
-          [{ "text": "pristatymo adresą." }]
-        ]
-      },
-      { "kind": "p", "lines": [[{ "text": "Pirkdami pateikiate:" }]] },
-      {
-        "kind": "ul",
-        "lines": [
-          [{ "text": "vardą, pavardę," }],
-          [{ "text": "adresą," }],
-          [{ "text": "el. paštą," }],
-          [{ "text": "telefoną," }],
-          [{ "text": "mokėjimo informaciją." }]
-        ]
-      },
-      { "kind": "p", "lines": [[{ "text": "Ši informacija naudojama:" }]] },
-      {
-        "kind": "ul",
-        "lines": [
-          [{ "text": "užsakymų vykdymui," }],
-          [{ "text": "mokėjimų priėmimui," }],
-          [{ "text": "paskyros kūrimui," }],
-          [{ "text": "teisinių reikalavimų vykdymui," }],
-          [{ "text": "parduotuvės tobulinimui," }],
-          [{ "text": "reklaminių pranešimų siuntimui (jei pasirinkta)." }]
-        ]
-      },
-      { "kind": "hr", "lines": [] },
-      { "kind": "h3", "lines": [[{ "text": "„Facebook“ įskiepio integravimas" }]] },
-      { "kind": "p", "lines": [[{ "text": "Įskiepis aktyvuojamas tik jūsų iniciatyva.\nAktyvavus:" }]] },
-      {
-        "kind": "ul",
-        "lines": [
-          [{ "text": "„Facebook“ gali gauti jūsų IP adresą," }],
-          [{ "text": "duomenys perduodami į JAV serverius," }],
-          [{ "text": "informacija gali būti naudojama reklamai ir rinkos tyrimams." }]
-        ]
-      },
-      { "kind": "hr", "lines": [] },
-      { "kind": "h3", "lines": [[{ "text": "„YouTube“ naudojimas" }]] },
-      { "kind": "p", "lines": [[{ "text": "Apsilankius puslapiuose su „YouTube“ įskiepiu:" }]] },
-      {
-        "kind": "ul",
-        "lines": [
-          [{ "text": "sukuriamas ryšys su „YouTube“ serveriais," }],
-          [{ "text": "jei esate prisijungę, naršymo duomenys gali būti susieti su jūsų profiliu." }]
-        ]
-      },
-      { "kind": "hr", "lines": [] },
-      { "kind": "h3", "lines": [[{ "text": "Skaičiavimo sistema – Tvoros skaičiuoklė" }]] },
-      { "kind": "p", "lines": [[{ "text": "Naudojant skaičiuoklę renkame:" }]] },
-      { "kind": "ul", "lines": [[{ "text": "vardą," }], [{ "text": "telefoną," }], [{ "text": "el. paštą." }]] },
-      { "kind": "p", "lines": [[{ "text": "Duomenys naudojami tik užklausos įvykdymui ir saugomi iki 1 metų." }]] },
-      { "kind": "hr", "lines": [] },
-      { "kind": "h3", "lines": [[{ "text": "Kontaktas" }]] },
+      {"kind": "h", "lines": [[{"text": "Pakeitimai"}]]},
       {
         "kind": "p",
-        "lines": [[{ "text": "MB „Moderni tvora“\nLauko g. 1, Trakiškių k., LT-69492 Marijampolės sav., Lietuva\nTel. +370 663 47011" }]]
-      },
-      { "kind": "hr", "lines": [] },
-      { "kind": "h3", "lines": [[{ "text": "Privatumo politikos pakeitimai" }]] },
-      { "kind": "p", "lines": [[{ "text": "Politika gali būti keičiama. Naujausia versija visada pateikiama tinklalapyje." }]] },
-      { "kind": "p", "lines": [[{ "text": "Data: 2022‑06‑01", "bold": true }]] }
+        "lines": [
+          [{"text": "Pasikeitus duomenų tvarkymui, šį puslapį atnaujinsime – čia visada skelbiama galiojanti versija."}]
+        ]
+      }
     ],
     "text_en": [
-      { "kind": "h", "lines": [[{ "text": "Privacy Policy" }]] },
       {
         "kind": "p",
         "lines": [
-          [
-            {
-              "text": "This Privacy and Cookie Policy (hereinafter – the Policy) applies when you visit the MB “Moderni tvora” website. This Policy does not apply when you browse other companies’ websites accessed through the MB “Moderni tvora” website."
-            }
-          ]
+          [{"text": "This page explains what data we receive when you visit this website, calculate a price, write to us or call us, and what we do with it. Updated on 30 December 2026."}]
         ]
       },
+      {"kind": "h", "lines": [[{"text": "Who processes your data"}]]},
       {
         "kind": "p",
         "lines": [
-          [
-            {
-              "text": "We collect data from visitors to our website in accordance with the Law on Legal Protection of Personal Data of the Republic of Lithuania, the Law on Electronic Communications of the Republic of Lithuania, the European Union data protection laws, other applicable legal acts, and the instructions of supervisory authorities."
-            }
-          ]
+          [{"text": "MB „Moderni tvora“, company code 305174431, Lauko g. 1, Trakiškių k., Marijampolė municipality, Lithuania. Email "}, {"text": "info@modernitvora.lt", "href": "mailto:info@modernitvora.lt"}, {"text": ", phone "}, {"text": "+370 663 47011", "href": "tel:+37066347011"}, {"text": "."}]
         ]
       },
-      { "kind": "hr", "lines": [] },
-      { "kind": "h3", "lines": [[{ "text": "Who We Are" }]] },
-      {
-        "kind": "p",
-        "lines": [
-          [
-            { "text": "MB “Moderni tvora”.\nWebsite address: " },
-            { "text": "https://www.modernitvora.lt", "href": "/" },
-            { "text": "\nFor any questions, please contact: " },
-            { "text": "info@modernitvora.lt", "bold": true, "href": "mailto:info@modernitvora.lt" }
-          ]
-        ]
-      },
-      { "kind": "hr", "lines": [] },
-      { "kind": "h3", "lines": [[{ "text": "Purpose and Legal Basis for Processing Personal Data" }]] },
-      {
-        "kind": "p",
-        "lines": [
-          [
-            {
-              "text": "a. Your personal data will be used to carry out pre-contractual measures such as preparing offers and performing contracts, in accordance with Article 6(1)(b) of the GDPR."
-            }
-          ]
-        ]
-      },
-      {
-        "kind": "p",
-        "lines": [
-          [
-            {
-              "text": "b. Your personal data will also be processed when there is a legal obligation to do so, in accordance with Article 6(1)(c) of the GDPR (commercial and tax law requirements)."
-            }
-          ]
-        ]
-      },
-      {
-        "kind": "p",
-        "lines": [
-          [
-            {
-              "text": "c. Company data may be transferred to a credit agency based on legitimate interests. In the case of a partnership, this may involve the transfer of personal data under Article 6(1)(f) of the GDPR to reduce credit risk and ensure financial security."
-            }
-          ]
-        ]
-      },
-      {
-        "kind": "p",
-        "lines": [
-          [
-            {
-              "text": "d. Under Article 26 of the GDPR, your contact and company data may also be shared with MB “Moderni tvora” partner companies. These partners collaborate closely within a CRM system and jointly determine how data is processed at different stages. The institution listed as No. 1 is responsible for collecting your data for the purposes described in points a–c. All partners act as joint controllers and share responsibilities accordingly."
-            }
-          ]
-        ]
-      },
-      { "kind": "hr", "lines": [] },
-      { "kind": "h3", "lines": [[{ "text": "Data Retention Period" }]] },
-      {
-        "kind": "p",
-        "lines": [
-          [
-            {
-              "text": "We store your data only for as long as necessary to achieve the relevant processing purpose. Once the retention period expires, the data is deleted. This includes retention periods required by commercial and tax laws."
-            }
-          ]
-        ]
-      },
-      { "kind": "hr", "lines": [] },
-      { "kind": "h3", "lines": [[{ "text": "What Personal Data We Collect" }]] },
-      { "kind": "p", "lines": [[{ "text": "Comments", "bold": true }]] },
+      {"kind": "h", "lines": [[{"text": "What data we receive"}]]},
       {
         "kind": "ul",
         "lines": [
-          [{ "text": "Data entered in the comment form" }],
-          [{ "text": "Visitor’s IP address" }],
-          [{ "text": "Browser user agent string" }],
-          [{ "text": "A hashed version of your email may be sent to Gravatar to check if you use the service." }]
+          [{"text": "When you send a request from the calculator: your name, phone number, email, city, comment, calculator choices and the calculated price. Only a phone number or an email is required."}],
+          [{"text": "When you write in the chat window: your messages, the files you send and the contact details you choose to give."}],
+          [{"text": "When you email or call us: your contact details and what you provide, such as the site address, measurements and photos."}],
+          [{"text": "When you order: the data needed for the contract, production, delivery, installation and payment."}],
+          [{"text": "When you simply visit: which page was opened and when, which website you came from, your browser type and your IP address without its last part."}]
         ]
       },
-      { "kind": "p", "lines": [[{ "text": "Files", "bold": true }]] },
+      {"kind": "h", "lines": [[{"text": "What we use it for"}]]},
       {
-        "kind": "p",
-        "lines": [[{ "text": "If you upload images, avoid including EXIF GPS location data, as visitors may extract this information." }]]
+        "kind": "ul",
+        "lines": [
+          [{"text": "To calculate a price, prepare an offer and answer your questions – at your request before entering into a contract or with your consent (GDPR Art. 6(1)(b) and (a))."}],
+          [{"text": "To conclude and perform a contract and provide warranty service (GDPR Art. 6(1)(b))."}],
+          [{"text": "For accounting and other legal obligations (GDPR Art. 6(1)(c))."}],
+          [{"text": "To count website visits, keep the website secure and handle claims – this is our legitimate interest (GDPR Art. 6(1)(f))."}]
+        ]
       },
-      { "kind": "hr", "lines": [] },
-      { "kind": "h3", "lines": [[{ "text": "Cookies" }]] },
+      {"kind": "p", "lines": [[{"text": "We do not sell your data."}]]},
+      {"kind": "h", "lines": [[{"text": "Artificial intelligence"}]]},
       {
         "kind": "p",
         "lines": [
-          [
-            {
-              "text": "When you leave a comment, you may choose to save your name, email, and website in cookies for convenience.\nCookie durations:"
-            }
-          ]
+          [{"text": "Replies to messages received in the chat window and other channels are prepared with the help of artificial intelligence – the “Claude” service by Anthropic (USA). It receives the text of your message and other information needed for the reply. We do not make automated decisions that have legal effects for you. If you would rather deal only with a person, please call us."}]
+        ]
+      },
+      {"kind": "h", "lines": [[{"text": "Who may receive the data"}]]},
+      {
+        "kind": "ul",
+        "lines": [
+          [{"text": "Providers of servers, email and maintenance of our system."}],
+          [{"text": "Anthropic – to prepare replies to messages."}],
+          [{"text": "hCaptcha (Intuition Machines, USA) – when a chat starts, it checks that a person is writing; it receives your IP address and browser data for this."}],
+          [{"text": "Partners who produce, deliver or install your order, and our accounting service provider."}],
+          [{"text": "Public authorities, where required by law."}]
+        ]
+      },
+      {
+        "kind": "p",
+        "lines": [
+          [{"text": "We share only what is necessary. When a provider is outside the European Union, data is transferred using the safeguards set out in the GDPR, such as the standard contractual clauses approved by the European Commission."}]
+        ]
+      },
+      {"kind": "h", "lines": [[{"text": "How long we keep it"}]]},
+      {
+        "kind": "ul",
+        "lines": [
+          [{"text": "Requests and chats – 30 days after the last message, then they are deleted automatically."}],
+          [{"text": "Offers that were not accepted – up to 9 months after they expire."}],
+          [{"text": "Order and contract data – while the contract is performed and the warranty is valid, and for 10 more years (limitation period for claims)."}],
+          [{"text": "Accounting documents – 10 years."}],
+          [{"text": "Visit counts – up to 400 days; visitors cannot be identified from them."}]
+        ]
+      },
+      {"kind": "h", "lines": [[{"text": "Cookies"}]]},
+      {
+        "kind": "p",
+        "lines": [
+          [{"text": "We do not use advertising or analytics cookies of our own, and we count visitors without cookies."}]
         ]
       },
       {
         "kind": "ul",
         "lines": [
-          [{ "text": "Comment cookies: " }, { "text": "1 year", "bold": true }],
-          [{ "text": "Login cookies: " }, { "text": "2 days", "bold": true }],
-          [{ "text": "Display settings cookies: " }, { "text": "1 year", "bold": true }],
-          [{ "text": "“Remember me”: " }, { "text": "2 weeks", "bold": true }]
+          [{"text": "When you start a chat, your browser stores a chat key so that you can see your messages when you return. The hCaptcha check loaded with it may set its own cookies."}],
+          [{"text": "The Google map loads only after you press “Show map” or accept in the cookie banner. Google then receives your IP address and may set its own cookies."}]
         ]
       },
-      { "kind": "hr", "lines": [] },
-      { "kind": "h3", "lines": [[{ "text": "Embedded Content from Other Websites" }]] },
       {
         "kind": "p",
         "lines": [
-          [
-            {
-              "text": "Embedded content (videos, images, articles, etc.) behaves the same as if you visited the source website.\nThese websites may:"
-            }
-          ]
+          [{"text": "If the website shows a cookie banner, you can change your choice at any time by pressing “Cookie settings” at the bottom of the page. You can also delete cookies in your browser settings."}]
         ]
       },
+      {"kind": "h", "lines": [[{"text": "Your rights"}]]},
       {
         "kind": "ul",
         "lines": [
-          [{ "text": "collect data about you," }],
-          [{ "text": "use cookies," }],
-          [{ "text": "track your interactions with embedded content." }]
+          [{"text": "To find out what data we hold about you and receive a copy."}],
+          [{"text": "To ask us to correct, delete or restrict the use of it, except for data we must keep by law."}],
+          [{"text": "To object to processing based on our legitimate interest."}],
+          [{"text": "To withdraw your consent at any time."}],
+          [{"text": "To receive the data you provided in a machine-readable format."}]
         ]
       },
-      { "kind": "hr", "lines": [] },
-      { "kind": "h3", "lines": [[{ "text": "With Whom We Share Your Data" }]] },
       {
         "kind": "p",
         "lines": [
-          [
-            {
-              "text": "Your personal data may be shared with suppliers if your order includes home delivery. If you decline this service, your data will not be shared."
-            }
-          ]
+          [{"text": "Write to "}, {"text": "info@modernitvora.lt", "href": "mailto:info@modernitvora.lt"}, {"text": " – we will reply within 1 month. If you believe we process your data improperly, you can lodge a complaint with the "}, {"text": "State Data Protection Inspectorate", "href": "https://vdai.lrv.lt"}, {"text": "."}]
         ]
       },
-      { "kind": "hr", "lines": [] },
-      { "kind": "h3", "lines": [[{ "text": "How Long We Store Your Data" }]] },
-      {
-        "kind": "ul",
-        "lines": [
-          [
-            { "text": "Comments are stored " },
-            { "text": "indefinitely", "bold": true },
-            { "text": " to automatically recognize future comments." }
-          ],
-          [{ "text": "User account data is stored as long as the account exists." }],
-          [{ "text": "Order information is stored for the period required by tax and accounting laws." }]
-        ]
-      },
-      { "kind": "hr", "lines": [] },
-      { "kind": "h3", "lines": [[{ "text": "Your Rights" }]] },
-      { "kind": "p", "lines": [[{ "text": "You may request:" }]] },
-      {
-        "kind": "ul",
-        "lines": [
-          [{ "text": "an exported file of all personal data we hold about you," }],
-          [{ "text": "deletion of all personal data we store (except data we must retain for legal reasons)." }]
-        ]
-      },
-      { "kind": "hr", "lines": [] },
-      { "kind": "h3", "lines": [[{ "text": "Where We Send Your Data" }]] },
-      { "kind": "p", "lines": [[{ "text": "Visitor comments may be checked through automated spam detection services." }]] },
-      { "kind": "hr", "lines": [] },
-      { "kind": "h3", "lines": [[{ "text": "Contact Information" }]] },
+      {"kind": "h", "lines": [[{"text": "Changes"}]]},
       {
         "kind": "p",
         "lines": [
-          [
-            { "text": "For privacy-related questions:\n" },
-            { "text": "info@modernitvora.lt", "bold": true, "href": "mailto:info@modernitvora.lt" }
-          ]
+          [{"text": "If the way we process data changes, we will update this page – the current version is always published here."}]
         ]
-      },
-      { "kind": "hr", "lines": [] },
-      { "kind": "h3", "lines": [[{ "text": "Additional Information" }]] },
-      { "kind": "p", "lines": [[{ "text": "While you browse our store, we collect:" }]] },
-      {
-        "kind": "ul",
-        "lines": [
-          [{ "text": "viewed products (to show recently viewed items)," }],
-          [{ "text": "location, IP address, browser type (for tax and shipping calculations)," }],
-          [{ "text": "shipping address." }]
-        ]
-      },
-      { "kind": "p", "lines": [[{ "text": "When purchasing, you provide:" }]] },
-      {
-        "kind": "ul",
-        "lines": [
-          [{ "text": "name and surname," }],
-          [{ "text": "address," }],
-          [{ "text": "email," }],
-          [{ "text": "phone number," }],
-          [{ "text": "payment information," }],
-          [{ "text": "chosen username and password." }]
-        ]
-      },
-      { "kind": "p", "lines": [[{ "text": "This information is used to:" }]] },
-      {
-        "kind": "ul",
-        "lines": [
-          [{ "text": "send account and order updates," }],
-          [{ "text": "respond to inquiries, returns, and complaints," }],
-          [{ "text": "process payments and prevent fraud," }],
-          [{ "text": "create your store account," }],
-          [{ "text": "comply with legal requirements (e.g., tax calculations)," }],
-          [{ "text": "improve store functionality," }],
-          [{ "text": "send promotional messages (if opted in)." }]
-        ]
-      },
-      { "kind": "hr", "lines": [] },
-      { "kind": "h3", "lines": [[{ "text": "Facebook Plugin Integration" }]] },
-      {
-        "kind": "p",
-        "lines": [
-          [{ "text": "We use the Facebook social plugin. It is activated only when you explicitly choose to enable it.\nOnce activated:" }]
-        ]
-      },
-      {
-        "kind": "ul",
-        "lines": [
-          [{ "text": "Facebook receives your IP address and page visit information," }],
-          [{ "text": "data is transferred to servers in the USA," }],
-          [{ "text": "Facebook may use the data for advertising and analytics." }]
-        ]
-      },
-      { "kind": "hr", "lines": [] },
-      { "kind": "h3", "lines": [[{ "text": "YouTube Integration" }]] },
-      {
-        "kind": "p",
-        "lines": [
-          [
-            {
-              "text": "Pages containing YouTube plugins establish a connection to YouTube servers.\nIf logged in, your browsing behavior may be linked to your YouTube profile."
-            }
-          ]
-        ]
-      },
-      { "kind": "hr", "lines": [] },
-      { "kind": "h3", "lines": [[{ "text": "Fence Calculator System" }]] },
-      { "kind": "p", "lines": [[{ "text": "To use the Fence Calculator, you must provide:" }]] },
-      { "kind": "ul", "lines": [[{ "text": "name," }], [{ "text": "phone number," }], [{ "text": "email address." }]] },
-      {
-        "kind": "p",
-        "lines": [
-          [
-            { "text": "Data is used solely to prepare and send a detailed response to your inquiry and is stored for up to " },
-            { "text": "one year", "bold": true },
-            { "text": " unless you request deletion earlier." }
-          ]
-        ]
-      },
-      { "kind": "hr", "lines": [] },
-      { "kind": "h3", "lines": [[{ "text": "Contact" }]] },
-      {
-        "kind": "p",
-        "lines": [
-          [
-            {
-              "text": "MB “Moderni tvora”\nLauko g. 1, Trakiškiai village, LT-69492 Marijampolė municipality, Lithuania\nTel. +370 663 47011"
-            }
-          ]
-        ]
-      },
-      { "kind": "hr", "lines": [] },
-      { "kind": "h3", "lines": [[{ "text": "Changes to This Privacy Policy" }]] },
-      {
-        "kind": "p",
-        "lines": [
-          [
-            {
-              "text": "This Privacy Policy is approved as of the date below.\nWe reserve the right to update it at any time. The latest version is always available on the website."
-            }
-          ]
-        ]
-      },
-      { "kind": "p", "lines": [[{ "text": "Date: 2022‑06‑01", "bold": true }]] }
+      }
     ]
   },
   "pristatymas-ir-grazinimas": {

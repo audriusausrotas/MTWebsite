@@ -297,7 +297,15 @@
     "text": "Please try again a little later.",
     "back": "Back to home page"
   },
+  "cookies": {
+    "title": "Cookies",
+    "privacy": "Privacy policy",
+    "decline": "Decline",
+    "accept": "Accept",
+    "settings": "Cookie settings"
+  },
   "map": {
+    "show": "Show map",
     "google": "Open in Google Maps",
     "waze": "Open in Waze"
   },

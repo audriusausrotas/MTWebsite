@@ -1,6 +1,7 @@
 <script setup lang="ts">
 const { text, links, telHref } = useContent();
 const { home } = useLang();
+const { enabled, reset } = useCookieConsent();
 
 const year = new Date().getFullYear();
 const mapLink = (address: string) => `https://maps.google.com/?q=${encodeURIComponent(address)}`;
@@ -88,6 +89,9 @@ const addresses = computed(() => [text("office1.address"), text("office2.address
           <BaseLink v-for="item in links('footer.links')" :key="item.link" :to="item.link" class="hover:text-white transition-colors">
             {{ item.title }}
           </BaseLink>
+          <button v-if="enabled" type="button" class="hover:text-white hover:cursor-pointer transition-colors" @click="reset">
+            {{ $t("cookies.settings") }}
+          </button>
         </nav>
         <a
           v-if="text('company.facebook')"

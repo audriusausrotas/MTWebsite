@@ -8,6 +8,7 @@ export const groups = [
   { id: "imone", title: "Kontaktai ir rekvizitai", path: "/kontaktai" },
   { id: "bendri", title: "Skelbimas ir dalijimasis", path: "/" },
   { id: "straipsniai", title: "Straipsnių puslapiai", path: "/straipsniai/tvoros-kaina-kiek-kainuoja-tvora" },
+  { id: "slapukai", title: "Slapukų juosta", path: "/" },
 ];
 
 const link = (title: string, title_en: string, link: string) => ({ title, title_en, link });
@@ -121,6 +122,26 @@ export const fields: Field[] = [
     max: 1,
     default: [{ src: "/images/og-default.jpg" }],
     hint: "Geriausia 1200 × 630",
+  },
+
+  {
+    key: "cookies.show",
+    group: "slapukai",
+    label: "Rodyti slapukų juostą",
+    type: "bool",
+    default: false,
+    hint: "Įjunkite, kai tinklapyje atsiras „Google Analytics“, reklama ar kiti slapukai. Dabar tinklapis veikia ir be jos",
+  },
+  {
+    key: "cookies.text",
+    group: "slapukai",
+    label: "Juostos tekstas",
+    type: "textarea",
+    default: "Būtini dalykai įkeliami visada, o kitų įmonių slapukai, pvz. „Google“ žemėlapio, – tik jums sutikus.",
+    defaultIn: {
+      en: "Essential parts always load. Cookies from other companies, such as the Google map, are used only if you accept.",
+    },
+    required: true,
   },
 
   {
