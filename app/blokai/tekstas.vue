@@ -5,6 +5,7 @@ defineProps<{
   title: string;
   text: RichNode[];
   look: "left" | "center";
+  background: string;
   button: string;
   link: string;
   secondButton: string;
@@ -13,7 +14,7 @@ defineProps<{
 </script>
 
 <template>
-  <BaseSection v-if="look === 'center'">
+  <BaseSection v-if="look === 'center'" :background="background">
     <div class="flex flex-col items-center text-center gap-8 max-w-150 w-full m-auto py-10">
       <h2 v-if="title" class="text-4xl font-medium">{{ title }}</h2>
       <RichText v-if="text.length" :nodes="text" />
@@ -23,7 +24,7 @@ defineProps<{
       </div>
     </div>
   </BaseSection>
-  <BaseSection v-else>
+  <BaseSection v-else :background="background">
     <div class="flex flex-col gap-4 max-w-200">
       <h2 v-if="title" class="text-3xl font-medium">{{ title }}</h2>
       <RichText v-if="text.length" :nodes="text" />

@@ -34,7 +34,7 @@ const scroll = (direction: 1 | -1) => {
           :aria-label="
             direction === -1 ? $t('articles.pagination.previous') : $t('articles.pagination.next')
           "
-          class="w-14 h-14 flex items-center justify-center border-2 border-red-main text-red-main transition-colors duration-100 hover:bg-red-main hover:text-white hover:cursor-pointer"
+          class="w-14 h-14 flex items-center justify-center border-2 border-red-main text-red-main transition-colors duration-100 hover:bg-red-main hover:text-(--on-red,#fff) hover:cursor-pointer"
           @click="scroll(direction)"
         >
           <svg
@@ -56,13 +56,9 @@ const scroll = (direction: 1 | -1) => {
       <li
         v-for="(review, index) in reviews"
         :key="index"
-        class="snap-start shrink-0 w-[85%] sm:w-[calc(50%-12px)] lg:w-[calc((100%-48px)/3)] bg-gray-100 rounded-lg p-8 flex flex-col gap-4"
+        class="snap-start shrink-0 w-[85%] sm:w-[calc(50%-12px)] lg:w-[calc((100%-48px)/3)] paper bg-gray-100 rounded-lg p-8 flex flex-col gap-4"
       >
-        <svg class="w-8 h-8 shrink-0 fill-red-main" viewBox="0 0 24 24" aria-hidden="true">
-          <path
-            d="M4 18v-5.2C4 8.6 6.2 6 10 5l.6 1.8C8.5 7.6 7.5 9 7.4 11H10v7H4Zm10 0v-5.2c0-4.2 2.2-6.8 6-7.8l.6 1.8c-2.1.8-3.1 2.2-3.2 4.2H20v7h-6Z"
-          />
-        </svg>
+        <BaseQuote />
         <p class="whitespace-pre-line" :class="expanded[index] ? '' : 'line-clamp-6'">{{ review.text }}</p>
         <button
           v-if="review.text.length > LONG"

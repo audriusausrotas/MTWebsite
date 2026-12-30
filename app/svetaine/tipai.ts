@@ -23,6 +23,14 @@ export interface RichNode {
 
 export type Data = { [key: string]: unknown };
 
+/** Pasirinkimas. Redaktoriuje: color – spalvos langelis (#rrggbb, accent arba tint), sketch – maža schema */
+export interface Choice {
+  id: string;
+  label: string;
+  color?: string;
+  sketch?: string[];
+}
+
 export interface Field {
   key: string;
   label: string;
@@ -33,7 +41,9 @@ export interface Field {
   format?: "email" | "url";
   hint?: string;
   max?: number;
-  options?: { id: string; label: string }[];
+  options?: Choice[];
+  /** select: tinka ir sava spalva (#rrggbb) */
+  custom?: boolean;
   fields?: Field[];
   /** Tekstas visoms kalboms tas pats (telefonas, įmonės kodas) */
   shared?: boolean;
@@ -49,6 +59,8 @@ export interface BlockDef {
   hint?: string;
   /** Suprogramuota konkretaus puslapio dalis: pridėti kitur ar pašalinti negalima */
   fixed?: boolean;
+  /** Maža schema redaktoriui: eilutės iš dalių, raidė – kas joje, ilgis – plotis (Platformos README „Tinklapio redaktorius“) */
+  sketch?: string[];
   fields: Field[];
 }
 

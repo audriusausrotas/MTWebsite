@@ -21,9 +21,9 @@ const variants = {
       text-red-main
       bg--white
       group-hover:bg-red-main
-      group-hover:text-white
+      group-hover:text-(--on-red,#fff)
     `,
-    text: "text-black",
+    text: "text-(--ink,#000)",
   },
 
   secondary: {

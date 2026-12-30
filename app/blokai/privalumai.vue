@@ -1,9 +1,9 @@
 <script setup lang="ts">
-defineProps<{ title: string; items: { title: string; text: string }[] }>();
+defineProps<{ title: string; background: string; items: { title: string; text: string }[] }>();
 </script>
 
 <template>
-  <BaseSection v-if="items.length" :title="title">
+  <BaseSection v-if="items.length" :title="title" :background="background">
     <ul class="grid grid-cols-1 sm:grid-cols-2 gap-8">
       <li v-for="(item, i) in items" :key="i" class="flex gap-4">
         <span class="mt-2 w-3 h-3 shrink-0 bg-red-main"></span>
