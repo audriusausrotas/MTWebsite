@@ -1,7 +1,6 @@
 <script setup lang="ts">
 definePageMeta({
   breadcrumb: "kontaktai",
-  hero: "/images/tvoros/tvora20.jpg",
 });
 
 useSeo("kontaktai");

@@ -1,14 +1,14 @@
 <script setup lang="ts">
 definePageMeta({
   breadcrumb: "lauko-zaliuzes",
-  hero: "/images/zaliuzes/blinds2.jpg",
 });
 
 // Turinys – pagal MTSoft viešą žaliuzių pasiūlymą (mtsoft.lt/zaliuzes), tik be kainų.
 const { t } = useI18n();
 const localePath = useLocalePath();
 
-const introImage = "/images/zaliuzes/blinds.jpg";
+const { image } = useWebsite();
+const introImage = image("blinds.intro");
 
 useSeo("lauko-zaliuzes", introImage);
 
@@ -19,7 +19,7 @@ const info = computed(() =>
 // Žaliuzės – vieno standarto: 19x100 (pavadinimas kaip MTSoft'e, neverčiamas)
 const model = computed(() => ({
   title: t("blinds.models.name", { name: "19x100" }),
-  image: "/images/zaliuzes/blinds2.jpg",
+  image: image("blinds.model"),
   alt: t("blinds.models.alt"),
   specs: [
     { label: t("blinds.models.thickness"), value: "19 mm" },

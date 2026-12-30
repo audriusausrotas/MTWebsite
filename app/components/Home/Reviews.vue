@@ -2,7 +2,7 @@
 // Atsiliepimų juosta: vienodo aukščio kortelės, slenkamos horizontaliai (pirštu arba rodyklėmis).
 // Ilgi atsiliepimai sutrumpinami ir išskleidžiami paspaudus.
 interface Review {
-  name: string;
+  title: string;
   text: string;
 }
 
@@ -55,7 +55,7 @@ const scroll = (direction: 1 | -1) => {
     >
       <li
         v-for="(review, index) in reviews"
-        :key="review.name + index"
+        :key="review.title + index"
         class="snap-start shrink-0 w-[85%] sm:w-[calc(50%-12px)] lg:w-[calc((100%-48px)/3)] bg-gray-100 rounded-lg p-8 flex flex-col gap-4"
       >
         <svg class="w-8 h-8 shrink-0 fill-red-main" viewBox="0 0 24 24" aria-hidden="true">
@@ -73,7 +73,7 @@ const scroll = (direction: 1 | -1) => {
         >
           {{ expanded[index] ? $t("fences.readLess") : $t("fences.readMore") }}
         </button>
-        <p class="mt-auto pt-2 text-xl font-medium">{{ review.name }}</p>
+        <p class="mt-auto pt-2 text-xl font-medium">{{ review.title }}</p>
       </li>
     </ul>
   </div>

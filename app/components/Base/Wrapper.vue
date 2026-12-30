@@ -20,8 +20,9 @@ const title = computed(() => {
   return te(`seo.${key}.h1`) ? t(`seo.${key}.h1`) : t(`menu.${key}`);
 });
 
-// Hero nuotrauka – definePageMeta({ hero }); be jos lieka numatytoji
-const hero = computed(() => (route.meta.hero as string | undefined) || undefined);
+// Hero nuotrauka – pagal tą patį breadcrumb (data/website.ts „hero.…“ arba pakeista Platformoje)
+const website = useWebsite();
+const hero = computed(() => website.hero(route.meta.breadcrumb));
 </script>
 
 <template>

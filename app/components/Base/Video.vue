@@ -3,6 +3,8 @@
 // tik plačiame ekrane ir jei lankytojas neprašo mažinti judesio
 interface Props {
   height?: number;
+  // kita nei video kadras – rodoma tik nuotrauka, be video
+  photo?: string;
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -14,7 +16,7 @@ const POSTER = "/video/MTLOOP3-poster.jpg";
 
 const showVideo = ref(false);
 onMounted(() => {
-  showVideo.value = window.matchMedia(
+  showVideo.value = (props.photo ?? POSTER) === POSTER && window.matchMedia(
     "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
   ).matches;
 });
@@ -24,7 +26,7 @@ onMounted(() => {
   <!-- max-h-svh: aukštis niekada neviršija ekrano aukščio -->
   <div class="relative w-full max-h-svh overflow-hidden" :style="{ height: height + 'px' }">
     <NuxtImg
-      :src="POSTER"
+      :src="photo ?? POSTER"
       alt=""
       sizes="sm:100vw md:100vw lg:100vw xl:100vw"
       fetchpriority="high"

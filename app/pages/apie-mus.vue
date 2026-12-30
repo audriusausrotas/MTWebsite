@@ -1,10 +1,10 @@
 <script setup lang="ts">
 definePageMeta({
   breadcrumb: "apie-mus",
-  hero: "/images/tvoros/tvora11.jpg",
 });
 
 useSeo("apie-mus");
+const { image } = useWebsite();
 </script>
 
 <template>
@@ -19,7 +19,7 @@ useSeo("apie-mus");
         </p>
       </div>
       <NuxtImg
-        src="/images/sertifikatai/stipriausi.jpg"
+        :src="image('about.awards')"
         :alt="$t('about.awardsAlt')"
         sizes="sm:100vw md:50vw lg:600px"
         class="w-full h-auto rounded-lg"
@@ -29,19 +29,19 @@ useSeo("apie-mus");
     <AboutBlock
       :title="$t('about.box1.title')"
       :text="$t('about.box1.text')"
-      :url="$t('about.box1.url')"
+      :url="image('about.box1')"
     />
     <AboutCards />
     <AboutBlock
       reverse
       :title="$t('about.box2.title')"
       :text="$t('about.box2.text')"
-      :url="$t('about.box2.url')"
+      :url="image('about.box2')"
     />
     <AboutBlock
       :title="$t('about.box3.title')"
       :text="$t('about.box3.text')"
-      :url="$t('about.box3.url')"
+      :url="image('about.box3')"
     />
   </BaseWrapper>
 </template>

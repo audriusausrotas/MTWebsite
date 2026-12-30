@@ -51,7 +51,7 @@ const valueOf = <T>(result: PromiseSettledResult<T>, path: string): T | null => 
   return null;
 };
 
-// Kešuojama 10 min. (pasibaigus atiduodama sena reikšmė ir atnaujinama fone), kad kiekvienas
+// Kešuojama 1 min. (pasibaigus atiduodama sena reikšmė ir atnaujinama fone), kad kiekvienas
 // lankytojas nekviestų mtsoft.lt. Nepilnas atsakymas nekešuojamas – kitas kreipimasis bandys vėl.
 // Jei MTSoft nepasiekiamas, svetainė veikia toliau, tik be tvorų / galerijos duomenų.
 export const getSiteData = defineCachedFunction(
@@ -85,7 +85,7 @@ export const getSiteData = defineCachedFunction(
   },
   {
     name: "site-data",
-    maxAge: 60 * 10,
+    maxAge: 60,
     swr: true,
     validate: (entry) => entry.value?.complete === true,
   },

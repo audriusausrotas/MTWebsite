@@ -1,11 +1,11 @@
 import type { WebsiteFence } from "#shared/types/website";
 
 // Tvorų kategorijų puslapiai: raktas = puslapio kelias (/tvoros/<key>) ir i18n raktas,
-// category – MTSoft tvoros kategorija, image – kategorijos kortelės nuotrauka
+// category – MTSoft tvoros kategorija; kortelės nuotrauka – data/website.ts „card.<key>“
 export const FENCE_CATEGORIES = [
-  { key: "skardines-tvoros", category: "Tvora", image: "/images/tvoros/daimond6090.jpg" },
-  { key: "tvoralentes", category: "Tvoralentė", image: "/images/tvoros/dilė.jpg" },
-  { key: "segmentines-tvoros", category: "Segmentas", image: "/images/tvoros/tvora22.jpg" },
+  { key: "skardines-tvoros", category: "Tvora" },
+  { key: "tvoralentes", category: "Tvoralentė" },
+  { key: "segmentines-tvoros", category: "Segmentas" },
 ] as const;
 
 export type FenceCategoryKey = (typeof FENCE_CATEGORIES)[number]["key"];

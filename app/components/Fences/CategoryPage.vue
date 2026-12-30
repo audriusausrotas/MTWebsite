@@ -7,6 +7,7 @@ const props = defineProps<{ category: FenceCategoryKey }>();
 
 const localePath = useLocalePath();
 const { groupsOf } = useFences();
+const { image } = useWebsite();
 
 const groups = computed(() => groupsOf(props.category));
 const others = computed(() => FENCE_CATEGORIES.filter((item) => item.key !== props.category));
@@ -60,7 +61,7 @@ const others = computed(() => FENCE_CATEGORIES.filter((item) => item.key !== pro
           v-for="item in others"
           :key="item.key"
           :title="$t(`menu.${item.key}`)"
-          :image="item.image"
+          :image="image(`card.${item.key}`)"
           :to="localePath(`/tvoros/${item.key}`)"
         />
       </div>

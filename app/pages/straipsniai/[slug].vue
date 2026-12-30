@@ -5,10 +5,10 @@ import type { ArticleListItem } from "#shared/types/website";
 const localePath = useLocalePath();
 const { locale } = useI18n();
 const route = useRoute();
+const website = useWebsite();
 
 definePageMeta({
   breadcrumb: "straipsniai",
-  hero: "/images/tvoros/eglėplus.jpg",
   slug: true,
   article: true,
 });
@@ -123,7 +123,7 @@ useHead(() => ({
         }}</BaseButton>
       </div>
       <NuxtImg
-        src="/images/tvoros/tvora5.jpg"
+        :src="website.image('articles.cta')"
         alt=""
         sizes="sm:100vw md:600px"
         loading="lazy"

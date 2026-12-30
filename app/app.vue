@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { DEFAULT_OG_IMAGE, SITE_NAME, absoluteUrl } from "#shared/site";
+import { SITE_NAME, absoluteUrl } from "#shared/site";
 
 const { locale } = useI18n();
 const route = useRoute();
 const switchLocalePath = useSwitchLocalePath();
 const localePath = useLocalePath();
 const { gatewayBase } = useRuntimeConfig().public;
+const { image, color } = useWebsite();
 
 const canonical = computed(() => absoluteUrl(route.path));
 
@@ -25,7 +26,7 @@ const alternates = computed(() => {
 });
 
 useHead(() => ({
-  htmlAttrs: { lang: locale.value },
+  htmlAttrs: { lang: locale.value, ...(color.value && { style: `--color-red-main:${color.value}` }) },
   // Pavadinimai su „Moderni Tvora“ (pvz. iš straipsnių seoTitle) nedubliuojami
   titleTemplate: (title?: string) =>
     !title ? SITE_NAME : /moderni\s*tvora/i.test(title) ? title : `${title} | ${SITE_NAME}`,
@@ -46,7 +47,7 @@ useSeoMeta({
   ogSiteName: SITE_NAME,
   ogType: "website",
   ogUrl: () => canonical.value,
-  ogImage: absoluteUrl(DEFAULT_OG_IMAGE),
+  ogImage: absoluteUrl(image("og")),
   ogLocale: () => (locale.value === "lt" ? "lt_LT" : "en_US"),
   ogLocaleAlternate: () => (locale.value === "lt" ? "en_US" : "lt_LT"),
   twitterCard: "summary_large_image",

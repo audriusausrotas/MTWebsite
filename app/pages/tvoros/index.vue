@@ -3,7 +3,8 @@ definePageMeta({
   breadcrumb: "tvoros",
 });
 
-const introImage = "/images/tvoros/tvora11.jpg";
+const { image } = useWebsite();
+const introImage = image("fences.intro");
 
 useSeo("tvoros", introImage);
 
@@ -17,7 +18,7 @@ const { groupsOf } = useFences();
 const categories = computed(() =>
   FENCE_CATEGORIES.map((item) => ({
     key: item.key,
-    image: item.image,
+    image: image(`card.${item.key}`),
     to: localePath(`/tvoros/${item.key}`),
     title: t(`menu.${item.key}`),
     text: t(`fences.categories.${item.key}.short`),

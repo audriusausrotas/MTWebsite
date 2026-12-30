@@ -1,11 +1,12 @@
 <script setup lang="ts">
 const localePath = useLocalePath();
+const { image } = useWebsite();
 </script>
 
 <template>
   <div class="flex lg:flex-row flex-col text-white w-full max-w-default px-4 m-auto">
     <NuxtImg
-      src="/images/tvoros/tvora5.jpg"
+      :src="image('home.calculator')"
       alt=""
       sizes="sm:100vw md:100vw lg:800px"
       loading="lazy"

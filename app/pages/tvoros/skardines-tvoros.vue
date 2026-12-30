@@ -4,7 +4,7 @@ definePageMeta({
   breadcrumb: "skardines-tvoros",
 });
 
-useSeo("skardines-tvoros", "/images/tvoros/daimond6090.jpg");
+useSeo("skardines-tvoros", useWebsite().image("card.skardines-tvoros"));
 
 await loadSiteData("fences");
 </script>

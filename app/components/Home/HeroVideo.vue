@@ -1,11 +1,12 @@
 <script setup lang="ts">
 const localePath = useLocalePath();
+const { image } = useWebsite();
 </script>
 
 <template>
   <div class="relative">
     <!-- aukštis – 900px, bet ne daugiau nei ekranas (telefone hero neužima daugiau nei vieno ekrano) -->
-    <BaseVideo :height="900" />
+    <BaseVideo :height="900" :photo="image('home.hero')" />
     <div class="absolute inset-0 bg-linear-to-t from-black/70 via-black/30 to-black/20"></div>
     <div class="absolute inset-0 flex items-end">
       <div class="max-w-default w-full mx-auto px-4 pb-14 md:pb-28 flex flex-col gap-6 text-white">

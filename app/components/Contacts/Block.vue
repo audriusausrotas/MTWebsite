@@ -1,12 +1,12 @@
 <script setup lang="ts">
 const { t } = useI18n();
 
-const email = "info@modernitvora.lt";
+const email = computed(() => t("company.email"));
 const mapLink = (address: string) => `https://maps.google.com/?q=${encodeURIComponent(address)}`;
 
 // Kol nėra užklausų formos – laiškas į info@
 const inquiryLink = computed(
-  () => `mailto:${email}?subject=${encodeURIComponent(t("contacts.emailSubject"))}`,
+  () => `mailto:${email.value}?subject=${encodeURIComponent(t("contacts.emailSubject"))}`,
 );
 </script>
 

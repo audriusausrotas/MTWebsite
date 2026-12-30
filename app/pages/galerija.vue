@@ -1,10 +1,9 @@
 <script setup lang="ts">
 definePageMeta({
   breadcrumb: "galerija",
-  hero: "/images/tvoros/tvora12.jpg",
 });
 
-useSeo("galerija", "/images/tvoros/tvora12.jpg");
+useSeo("galerija", useWebsite().image("hero.galerija"));
 
 await loadSiteData("gallery");
 </script>

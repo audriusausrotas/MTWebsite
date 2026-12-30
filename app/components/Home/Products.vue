@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const localePath = useLocalePath();
+const { image } = useWebsite();
 </script>
 
 <template>
@@ -10,31 +11,31 @@ const localePath = useLocalePath();
       <HomeProductCard
         class="md:col-span-3"
         :title="$t('menu.skardines-tvoros')"
-        url="/images/tvoros/daimond6090.jpg"
+        :url="image('card.skardines-tvoros')"
         :to="localePath('/tvoros/skardines-tvoros')"
       />
       <HomeProductCard
         class="md:col-span-3"
         :title="$t('menu.tvoralentes')"
-        url="/images/tvoros/dilė.jpg"
+        :url="image('card.tvoralentes')"
         :to="localePath('/tvoros/tvoralentes')"
       />
       <HomeProductCard
         class="md:col-span-2"
         :title="$t('menu.segmentines-tvoros')"
-        url="/images/tvoros/tvora22.jpg"
+        :url="image('card.segmentines-tvoros')"
         :to="localePath('/tvoros/segmentines-tvoros')"
       />
       <HomeProductCard
         class="md:col-span-2"
         :title="$t('menu.kiemo-vartai')"
-        url="/images/tvoros/tvora14.jpg"
+        :url="image('card.kiemo-vartai')"
         :to="localePath('/kiemo-vartai')"
       />
       <HomeProductCard
         class="md:col-span-2"
         :title="$t('menu.lauko-zaliuzes')"
-        url="/images/zaliuzes/blinds.jpg"
+        :url="image('card.lauko-zaliuzes')"
         :to="localePath('/lauko-zaliuzes')"
       />
     </div>

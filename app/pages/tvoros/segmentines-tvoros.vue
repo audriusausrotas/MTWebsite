@@ -4,7 +4,7 @@ definePageMeta({
   breadcrumb: "segmentines-tvoros",
 });
 
-useSeo("segmentines-tvoros", "/images/tvoros/tvora22.jpg");
+useSeo("segmentines-tvoros", useWebsite().image("card.segmentines-tvoros"));
 
 await loadSiteData("fences");
 </script>

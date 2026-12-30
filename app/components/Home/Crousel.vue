@@ -67,7 +67,7 @@ const carouselConfig = {
 .carousel {
   --vc-nav-background: rgba(0, 0, 0, 0.3);
   --vc-nav-color: white;
-  --vc-nav-color-hover: #df0914;
+  --vc-nav-color-hover: var(--color-red-main);
   --vc-nav-border-radius: 50%;
   --vc-nav-width: 40px;
   --vc-nav-height: 40px;

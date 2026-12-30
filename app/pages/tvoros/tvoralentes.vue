@@ -4,7 +4,7 @@ definePageMeta({
   breadcrumb: "tvoralentes",
 });
 
-useSeo("tvoralentes", "/images/tvoros/dilė.jpg");
+useSeo("tvoralentes", useWebsite().image("card.tvoralentes"));
 
 await loadSiteData("fences");
 </script>

@@ -1,7 +1,6 @@
 <script setup lang="ts">
 definePageMeta({
   breadcrumb: "kiemo-vartai",
-  hero: "/images/vartai/varstomi-vartai-kieme.jpg",
 });
 
 // Galerija ir pakeisti puslapio vaizdai valdomi MTSoft'e (Tinklapio nustatymai → Vartų puslapis).

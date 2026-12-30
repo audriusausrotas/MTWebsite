@@ -50,6 +50,9 @@ export default defineNuxtConfig({
   modules: ["@nuxtjs/i18n", "@nuxt/image", "@nuxt/fonts", "vue3-carousel-nuxt", "@nuxt/content"],
 
   image: {
+    // ipx (žemiau) + Platformoje įkeltos nuotraukos /media/…
+    provider: "site",
+    providers: { site: { provider: "~/providers/site.ts", options: { modifiers: { format: "webp" } } } },
     format: ["webp"],
     quality: 80,
     ipx: {

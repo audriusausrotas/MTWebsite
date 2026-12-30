@@ -32,23 +32,23 @@ const legal = [
         <div class="flex flex-col gap-3">
           <div class="flex gap-3">
             <img src="/icons/business.svg" alt="" width="20" height="20" />
-            <p>{{ $t("footer.companyCode") }}: <span class="whitespace-nowrap">305174431</span></p>
+            <p>{{ $t("footer.companyCode") }}: <span class="whitespace-nowrap">{{ $t("company.code") }}</span></p>
           </div>
           <div class="flex gap-3">
             <img src="/icons/tag.svg" alt="" width="20" height="20" />
-            <p>{{ $t("footer.vatCode") }}: <span class="whitespace-nowrap">LT100013165913</span></p>
+            <p>{{ $t("footer.vatCode") }}: <span class="whitespace-nowrap">{{ $t("company.vat") }}</span></p>
           </div>
         </div>
 
         <div class="flex flex-col gap-3">
           <div class="flex gap-3">
             <img src="/icons/bank.svg" alt="" width="20" height="20" />
-            <p>{{ $t("footer.bank") }}: <span class="whitespace-nowrap">Swedbank AB</span></p>
+            <p>{{ $t("footer.bank") }}: <span class="whitespace-nowrap">{{ $t("company.bank") }}</span></p>
           </div>
           <div class="flex gap-3">
             <img src="/icons/bank.svg" alt="" width="20" height="20" />
             <p>
-              {{ $t("footer.account") }}: <span class="whitespace-nowrap">LT247300010158952845</span>
+              {{ $t("footer.account") }}: <span class="whitespace-nowrap">{{ $t("company.iban") }}</span>
             </p>
           </div>
         </div>
@@ -62,11 +62,11 @@ const legal = [
             <span>{{ $t("contacts.ofisoTelNr") }}</span>
           </a>
           <a
-            href="mailto:info@modernitvora.lt"
+            :href="`mailto:${t('company.email')}`"
             class="flex gap-3 w-fit hover:text-red-600 transition-colors"
           >
             <img src="/icons/mailFooter.svg" alt="" width="20" height="20" />
-            <span>info@modernitvora.lt</span>
+            <span>{{ $t("company.email") }}</span>
           </a>
         </div>
 
@@ -100,7 +100,7 @@ const legal = [
           </NuxtLinkLocale>
         </nav>
         <a
-          href="https://www.facebook.com/ModerniTvora"
+          :href="t('company.facebook')"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Facebook"
