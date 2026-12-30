@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Biurai – žemėlapis perjungiamas mygtukais; maršruto nuorodos atidaro Google Maps ir Waze programėles.
-// „Google“ žemėlapis įkeliamas tik paspaudus arba sutikus slapukų juostoje: iki tol „Google“ slapukų nėra.
+// „Google“ žemėlapis įkeliamas iškart; įjungus slapukų juostą – tik lankytojui sutikus arba paspaudus mygtuką.
 const { text } = useContent();
 
 // Marijampolės biuras – tikslus įmonės taškas žemėlapyje (kitas adresas rodomas pagal paiešką)
@@ -29,9 +29,9 @@ const offices = computed(() =>
   }),
 );
 
-const { allowed } = useCookieConsent();
+const { enabled, allowed } = useCookieConsent();
 const clicked = ref(false);
-const loaded = computed(() => clicked.value || allowed.value);
+const loaded = computed(() => !enabled.value || allowed.value || clicked.value);
 
 const activeKey = ref("office1");
 const office = computed(() => offices.value.find((item) => item.key === activeKey.value) ?? offices.value[0]);

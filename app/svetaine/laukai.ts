@@ -130,7 +130,7 @@ export const fields: Field[] = [
     label: "Rodyti slapukų juostą",
     type: "bool",
     default: false,
-    hint: "Įjunkite, kai tinklapyje atsiras „Google Analytics“, reklama ar kiti slapukai. Dabar tinklapis veikia ir be jos",
+    hint: "Įjungus „Google“ žemėlapis įkeliamas tik lankytojui sutikus, išjungus – iškart",
   },
   {
     key: "cookies.text",

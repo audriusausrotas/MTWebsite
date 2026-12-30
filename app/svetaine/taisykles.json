@@ -514,7 +514,7 @@
         "kind": "ul",
         "lines": [
           [{"text": "Pradėjus pokalbį, jūsų naršyklėje įsimenamas pokalbio raktas, kad grįžę matytumėte savo žinutes. Kartu įkeliama „hCaptcha“ patikra gali įrašyti savo slapukų."}],
-          [{"text": "„Google“ žemėlapis įkeliamas tik jums paspaudus „Rodyti žemėlapį“ arba sutikus slapukų juostoje. Tada „Google“ gauna jūsų IP adresą ir gali įrašyti savo slapukų."}]
+          [{"text": "„Google“ žemėlapis įkeliamas atidarius puslapį, kuriame jis yra. Tada „Google“ gauna jūsų IP adresą ir gali įrašyti savo slapukų. Kai tinklapyje rodoma slapukų juosta, žemėlapis įkeliamas tik jums sutikus arba paspaudus „Rodyti žemėlapį“."}]
         ]
       },
       {
@@ -630,7 +630,7 @@
         "kind": "ul",
         "lines": [
           [{"text": "When you start a chat, your browser stores a chat key so that you can see your messages when you return. The hCaptcha check loaded with it may set its own cookies."}],
-          [{"text": "The Google map loads only after you press “Show map” or accept in the cookie banner. Google then receives your IP address and may set its own cookies."}]
+          [{"text": "The Google map loads when you open a page that contains it. Google then receives your IP address and may set its own cookies. When the website shows a cookie banner, the map loads only after you accept or press “Show map”."}]
         ]
       },
       {
