@@ -129,7 +129,7 @@ export const fields: Field[] = [
     group: "slapukai",
     label: "Rodyti slapukų juostą",
     type: "bool",
-    default: false,
+    default: true,
     hint: "Įjungus „Google“ žemėlapis įkeliamas tik lankytojui sutikus, išjungus – iškart",
   },
   {
