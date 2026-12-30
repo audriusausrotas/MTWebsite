@@ -87,6 +87,8 @@ export interface SitePage {
   langs?: Record<string, Translation>;
   /** Straipsnis: seo.description – ir trumpas aprašymas sąraše */
   article?: boolean;
+  /** Tik peržiūroje: paslėptas – atidaromas, bet meniu nerodomas */
+  off?: boolean;
   /** 2026-12-30 */
   date?: string;
   cover?: SiteImage[];

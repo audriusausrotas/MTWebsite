@@ -13,9 +13,11 @@ const schemaHash = createHash("sha256").update(schemaText).digest("hex");
 interface Content {
   fields: Data;
   pages: SitePage[];
+  /** Lankytojams rodomi puslapiai – pagal juos ir meniu: ne paslėpti, o straipsnių – kai yra bent vienas */
+  listed: SitePage[];
 }
 /** Platformos atsakymas: tik kas pakeista; hidden – paslėpti pačio tinklapio straipsniai */
-interface Changes extends Content {
+interface Changes extends Omit<Content, "listed"> {
   hidden?: string[];
 }
 
@@ -29,10 +31,10 @@ const merge = (changes: Changes, preview = false): Content => {
   const defaults = Object.fromEntries(
     schema.fields.filter((field) => field.default !== undefined).map((field) => [field.key, field.default]),
   );
-  return {
-    fields: { ...defaults, ...changes.fields },
-    pages: preview || all.some((page) => page.article) ? all : all.filter((page) => page.path !== ARTICLES),
-  };
+  const listed = all.filter(
+    (page) => !page.off && (page.path !== ARTICLES || all.some((other) => other.article && !other.off)),
+  );
+  return { fields: { ...defaults, ...changes.fields }, pages: preview ? all : listed, listed };
 };
 
 /** Puslapio adresas ta kalba; neišverstas – be adreso */
@@ -52,7 +54,7 @@ const linker = (content: Content, lang: string) => (href: string) => {
 
 /** Nuorodos be vedančių į puslapius, kurių ta kalba nėra (nepaskelbtas, ištrintas, neišverstas) */
 const existing = (items: MenuLink[], content: Content, lang: string) =>
-  items.filter(({ link }) => !link.startsWith("/") || content.pages.some((page) => pathOf(page, lang) === split(link)[0]));
+  items.filter(({ link }) => !link.startsWith("/") || content.listed.some((page) => pathOf(page, lang) === split(link)[0]));
 
 export const siteView = (content: Content): Site => ({
   fields: Object.fromEntries(
@@ -92,7 +94,7 @@ const plain = (page: SitePage, lang: string): ArticleCard => {
 /** Straipsniai ta kalba: naujausi – pradžioje */
 export const articlesOf = (content: Content, lang: string): ArticleCard[] =>
   content.pages
-    .filter((page) => page.article && pathOf(page, lang))
+    .filter((page) => page.article && !page.off && pathOf(page, lang))
     .map((page) => ({ date: page.date ?? "", card: plain(page, lang) }))
     .sort((a, b) => b.date.localeCompare(a.date) || a.card.title.localeCompare(b.card.title, lang))
     .map(({ card }) => card);
