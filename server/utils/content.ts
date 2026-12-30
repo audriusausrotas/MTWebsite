@@ -3,7 +3,7 @@
 import { createHash } from "node:crypto";
 import type { H3Event } from "h3";
 import { blocks, fields, NOINDEX, pages, schema } from "~~/app/svetaine";
-import { ARTICLES, languages, localize, mainLanguage } from "~~/app/svetaine/kalbos";
+import { languages, localize, mainLanguage } from "~~/app/svetaine/kalbos";
 import type { ArticleCard, Data, MenuLink, PageView, Site, SitePage } from "~~/app/svetaine/tipai";
 
 /** Aprašas Platformai ir jo maiša: pagal ją Platforma žino, kad tinklapis pasikeitė, ir aprašą pasiima iš naujo */
@@ -13,16 +13,13 @@ const schemaHash = createHash("sha256").update(schemaText).digest("hex");
 interface Content {
   fields: Data;
   pages: SitePage[];
-  /** Lankytojams rodomi puslapiai – pagal juos ir meniu: ne paslėpti, o straipsnių – kai yra bent vienas */
-  listed: SitePage[];
 }
 /** Platformos atsakymas: tik kas pakeista; hidden – paslėpti pačio tinklapio straipsniai */
-interface Changes extends Omit<Content, "listed"> {
+interface Changes extends Content {
   hidden?: string[];
 }
 
-/** preview – redaktorius mato ir dar tuščią straipsnių puslapį */
-const merge = (changes: Changes, preview = false): Content => {
+const merge = (changes: Changes): Content => {
   const changed = new Map(changes.pages.map((page) => [page.id, page]));
   const ids = new Set(pages.map((page) => page.id));
   const all = [...pages.map((page) => changed.get(page.id) ?? page), ...changes.pages.filter((page) => !ids.has(page.id))].filter(
@@ -31,10 +28,7 @@ const merge = (changes: Changes, preview = false): Content => {
   const defaults = Object.fromEntries(
     schema.fields.filter((field) => field.default !== undefined).map((field) => [field.key, field.default]),
   );
-  const listed = all.filter(
-    (page) => !page.off && (page.path !== ARTICLES || all.some((other) => other.article && !other.off)),
-  );
-  return { fields: { ...defaults, ...changes.fields }, pages: preview ? all : listed, listed };
+  return { fields: { ...defaults, ...changes.fields }, pages: all };
 };
 
 /** Puslapio adresas ta kalba; neišverstas – be adreso */
@@ -52,9 +46,9 @@ const linker = (content: Content, lang: string) => (href: string) => {
   return page ? (pathOf(page, lang) ?? path) + rest : href;
 };
 
-/** Nuorodos be vedančių į puslapius, kurių ta kalba nėra (nepaskelbtas, ištrintas, neišverstas) */
+/** Nuorodos be vedančių į puslapius, kurių ta kalba nėra (nepaskelbtas, paslėptas, ištrintas, neišverstas) */
 const existing = (items: MenuLink[], content: Content, lang: string) =>
-  items.filter(({ link }) => !link.startsWith("/") || content.listed.some((page) => pathOf(page, lang) === split(link)[0]));
+  items.filter(({ link }) => !link.startsWith("/") || content.pages.some((page) => !page.off && pathOf(page, lang) === split(link)[0]));
 
 export const siteView = (content: Content): Site => ({
   fields: Object.fromEntries(
@@ -155,7 +149,7 @@ async function load(token?: string): Promise<Content> {
     retry: 0,
   });
   if (!body?.success || !Array.isArray(body.data?.pages)) throw new Error(body?.message || "netikėtas atsakymas");
-  return merge(body.data, !!token);
+  return merge(body.data);
 }
 
 // Vienam puslapiui turinio prireikia kelis kartus (laukai, puslapis), todėl Platformos klausiama ne dažniau kaip kas FRESH_MS

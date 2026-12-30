@@ -31,7 +31,7 @@ export const fields: Field[] = [
     label: "Meniu punktai",
     type: "group",
     max: 9,
-    hint: "Punktas į nepaskelbtą ar neišverstą puslapį lankytojams nerodomas",
+    hint: "Akis paslepia patį puslapį visur, šiukšliadėžė – tik išima iš meniu. Nepaskelbtas ar neišverstas puslapis lankytojams nerodomas",
     default: [
       link("Tvoros", "Fences", "/tvoros"),
       link("Kiemo vartai", "Gates", "/kiemo-vartai"),
