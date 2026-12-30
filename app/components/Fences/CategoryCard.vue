@@ -3,16 +3,17 @@
 defineProps<{
   title: string;
   to: string;
-  image: string;
+  image?: string;
   text?: string;
   models?: string[];
 }>();
 </script>
 
 <template>
-  <NuxtLink :to="to" class="group flex flex-col gap-4">
+  <BaseLink :to="to" class="group flex flex-col gap-4">
     <div class="overflow-hidden rounded-lg bg-gray-100">
       <NuxtImg
+        v-if="image"
         :src="image"
         :alt="title"
         sizes="sm:100vw md:50vw lg:600px"
@@ -36,10 +37,10 @@ defineProps<{
         </svg>
       </span>
     </div>
-    <p v-if="text">{{ text }}</p>
+    <p v-if="text" class="whitespace-pre-line">{{ text }}</p>
     <p v-if="models?.length" class="text-sm text-gray-600">
       <span class="font-semibold text-black">{{ $t("fences.models") }}:</span>
       {{ models.join(" · ") }}
     </p>
-  </NuxtLink>
+  </BaseLink>
 </template>

@@ -29,17 +29,21 @@ export default defineNuxtConfig({
 
   devtools: { enabled: true },
 
-  // MTSoft API adresas (naudojamas tik serveryje). Galima perrašyti per NUXT_API_BASE.
   runtimeConfig: {
+    // Tvoros, galerija ir kainos – iš MTSoft (naudojama tik serveryje). Galima perrašyti per NUXT_API_BASE.
     apiBase: process.env.NODE_ENV === "development" ? "http://localhost:3001" : "https://mtsoft.lt",
+    // Redaktoriumi pakeistas turinys ir įkeltos nuotraukos – iš Platformos. Galima perrašyti per NUXT_CONTENT_BASE.
+    contentBase: process.env.NODE_ENV === "development" ? "http://localhost:3001" : "https://mtsoft.mtsoft-apps.lt",
     public: {
       // MTSoft užklausų servisas (meta-gateway): pokalbių langas ir skaičiuoklės užklausos. Galima perrašyti per
       // NUXT_PUBLIC_GATEWAY_BASE. Tinklapio adresas turi būti įrašytas serviso WEB_ORIGINS sąraše.
       gatewayBase: "https://hooks.mtsoft.lt",
+      // Platforma, kurios „Tinklapis“ lange redaguojamas šis tinklapis (kas gali jį įdėti į peržiūros langą)
+      platformUrl: process.env.NODE_ENV === "development" ? "http://localhost:5173" : "https://mtsoft.mtsoft-apps.lt",
     },
   },
 
-  css: ["./app/assets/css/main.css"],
+  css: ["~/assets/css/main.css"],
 
   vite: {
     plugins: [tailwindcss()],
@@ -47,7 +51,7 @@ export default defineNuxtConfig({
 
   pages: true,
 
-  modules: ["@nuxtjs/i18n", "@nuxt/image", "@nuxt/fonts", "vue3-carousel-nuxt", "@nuxt/content"],
+  modules: ["@nuxtjs/i18n", "@nuxt/image", "@nuxt/fonts", "vue3-carousel-nuxt"],
 
   image: {
     // ipx (žemiau) + Platformoje įkeltos nuotraukos /media/…
@@ -67,7 +71,6 @@ export default defineNuxtConfig({
     defaultLocale: "lt",
     baseUrl: "https://modernitvora.lt",
     strategy: "prefix_except_default",
-    customRoutes: "config",
 
     // visada atidaroma lietuviška versija, kalbą lankytojas keičia pats
     detectBrowserLanguage: false,
@@ -76,34 +79,6 @@ export default defineNuxtConfig({
       { code: "lt", iso: "lt-LT", name: "Lietuvių", file: "lt.json" },
       { code: "en", iso: "en-US", name: "English", file: "en.json" },
     ],
-
-    pages: {
-      tvoros: { en: "/fences", lt: "/tvoros" },
-      galerija: { en: "/gallery", lt: "/galerija" },
-      kontaktai: { en: "/contacts", lt: "/kontaktai" },
-      taisykles: { en: "/rules", lt: "/taisykles" },
-      parduotuve: { en: "/shop", lt: "/parduotuve" },
-      straipsniai: { en: "/articles", lt: "/straipsniai" },
-      "kiemo-vartai": { en: "/yard-gates", lt: "/kiemo-vartai" },
-      "lauko-zaliuzes": { en: "/outdoor-blinds", lt: "/lauko-zaliuzes" },
-      "apie-mus": { en: "/about-us", lt: "/apie-mus" },
-      "tvoros-tvoralentes": { en: "/fences/fenceboards", lt: "/tvoros/tvoralentes" },
-      "tvoru-skaiciuokle": { en: "/fence-calculator", lt: "/tvoru-skaiciuokle" },
-      // LAIKINA: nauja skaičiuoklė su 3D
-      "skaiciuokle-plus": { en: "/calculator-plus", lt: "/skaiciuokle-plus" },
-      "privatumo-politika": { en: "/privacy-policy", lt: "/privatumo-politika" },
-      "pristatymas-ir-grazinimas": { en: "/shipping-and-return", lt: "/pristatymas-ir-grazinimas" },
-      "finansuojamas-projektas": { en: "/funded-project", lt: "/finansuojamas-projektas" },
-      "straipsniai/[slug]": { en: "/articles/[slug]", lt: "/straipsniai/[slug]" },
-      "tvoros-skardines-tvoros": {
-        en: "/fences/sheet-metal-fence",
-        lt: "/tvoros/skardines-tvoros",
-      },
-      "tvoros-segmentines-tvoros": {
-        en: "/fences/segment-fence",
-        lt: "/tvoros/segmentines-tvoros",
-      },
-    },
   },
 
   fonts: {

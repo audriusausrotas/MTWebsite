@@ -12,7 +12,7 @@ const props = defineProps<{
 const open = defineModel<boolean>({ required: true });
 
 const { t } = useI18n();
-const localePath = useLocalePath();
+const { local } = useLang();
 const { request } = useCalculator();
 const { gatewayBase } = useRuntimeConfig().public;
 
@@ -193,7 +193,7 @@ const inputClass = "h-12 w-full px-4 border-2 border-gray-300 bg-white focus:out
             <input v-model="form.consent" type="checkbox" class="mt-1 w-4 h-4 accent-red-main" />
             <span>
               {{ $t("calc.request.consent") }}
-              <NuxtLink :to="localePath('/privatumo-politika')" target="_blank" class="text-red-main font-semibold hover:underline">
+              <NuxtLink :to="local('/privatumo-politika')" target="_blank" class="text-red-main font-semibold hover:underline">
                 {{ $t("calc.request.privacy") }}
               </NuxtLink>
             </span>

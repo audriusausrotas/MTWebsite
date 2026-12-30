@@ -1,15 +1,10 @@
 <script setup lang="ts">
-const { t } = useI18n();
+const { text, links, telHref } = useContent();
+const { home } = useLang();
 
 const year = new Date().getFullYear();
 const mapLink = (address: string) => `https://maps.google.com/?q=${encodeURIComponent(address)}`;
-
-const legal = [
-  "taisykles",
-  "pristatymas-ir-grazinimas",
-  "privatumo-politika",
-  "finansuojamas-projektas",
-];
+const addresses = computed(() => [text("office1.address"), text("office2.address")].filter(Boolean));
 </script>
 
 <template>
@@ -17,9 +12,9 @@ const legal = [
     <div class="max-w-default w-full m-auto px-4 flex flex-col gap-8">
       <!-- Logotipas ir teisės -->
       <div class="flex flex-col items-center gap-4 text-center">
-        <NuxtLinkLocale to="/" aria-label="Moderni Tvora">
+        <NuxtLink :to="home" aria-label="Moderni Tvora">
           <img src="/icons/logo.svg" alt="Moderni Tvora" width="140" height="84" />
-        </NuxtLinkLocale>
+        </NuxtLink>
         <p class="text-sm text-stone-400">©{{ year }} Moderni Tvora. {{ $t("footer.rights") }}</p>
       </div>
 
@@ -32,55 +27,55 @@ const legal = [
         <div class="flex flex-col gap-3">
           <div class="flex gap-3">
             <img src="/icons/business.svg" alt="" width="20" height="20" />
-            <p>{{ $t("footer.companyCode") }}: <span class="whitespace-nowrap">{{ $t("company.code") }}</span></p>
+            <p>{{ $t("footer.companyCode") }}: <span class="whitespace-nowrap">{{ text("company.code") }}</span></p>
           </div>
           <div class="flex gap-3">
             <img src="/icons/tag.svg" alt="" width="20" height="20" />
-            <p>{{ $t("footer.vatCode") }}: <span class="whitespace-nowrap">{{ $t("company.vat") }}</span></p>
+            <p>{{ $t("footer.vatCode") }}: <span class="whitespace-nowrap">{{ text("company.vat") }}</span></p>
           </div>
         </div>
 
         <div class="flex flex-col gap-3">
           <div class="flex gap-3">
             <img src="/icons/bank.svg" alt="" width="20" height="20" />
-            <p>{{ $t("footer.bank") }}: <span class="whitespace-nowrap">{{ $t("company.bank") }}</span></p>
+            <p>{{ $t("footer.bank") }}: <span class="whitespace-nowrap">{{ text("company.bank") }}</span></p>
           </div>
           <div class="flex gap-3">
             <img src="/icons/bank.svg" alt="" width="20" height="20" />
             <p>
-              {{ $t("footer.account") }}: <span class="whitespace-nowrap">{{ $t("company.iban") }}</span>
+              {{ $t("footer.account") }}: <span class="whitespace-nowrap">{{ text("company.iban") }}</span>
             </p>
           </div>
         </div>
 
         <div class="flex flex-col gap-3">
           <a
-            :href="`tel:${t('contacts.ofisoTelNr').replaceAll(' ', '')}`"
+            :href="telHref"
             class="flex gap-3 w-fit hover:text-red-600 transition-colors"
           >
             <img src="/icons/call.svg" alt="" width="20" height="20" />
-            <span>{{ $t("contacts.ofisoTelNr") }}</span>
+            <span>{{ text("company.phone") }}</span>
           </a>
           <a
-            :href="`mailto:${t('company.email')}`"
+            :href="`mailto:${text('company.email')}`"
             class="flex gap-3 w-fit hover:text-red-600 transition-colors"
           >
             <img src="/icons/mailFooter.svg" alt="" width="20" height="20" />
-            <span>{{ $t("company.email") }}</span>
+            <span>{{ text("company.email") }}</span>
           </a>
         </div>
 
         <div class="flex flex-col gap-3">
           <a
-            v-for="key in ['registracijosAdresas', 'ofiso2Adresas']"
-            :key="key"
-            :href="mapLink(t(`contacts.${key}`))"
+            v-for="address in addresses"
+            :key="address"
+            :href="mapLink(address)"
             target="_blank"
             rel="noopener noreferrer"
             class="flex gap-3 w-fit hover:text-red-600 transition-colors"
           >
             <img src="/icons/locationFooter.svg" alt="" width="20" height="20" />
-            <span>{{ $t(`contacts.${key}`) }}</span>
+            <span>{{ address }}</span>
           </a>
         </div>
       </div>
@@ -90,17 +85,13 @@ const legal = [
         class="flex flex-wrap items-center justify-center gap-x-6 gap-y-4 pt-6 border-t border-white/10 text-sm text-stone-400"
       >
         <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2">
-          <NuxtLinkLocale
-            v-for="page in legal"
-            :key="page"
-            :to="`/${page}`"
-            class="hover:text-white transition-colors"
-          >
-            {{ t(`menu.${page}`) }}
-          </NuxtLinkLocale>
+          <BaseLink v-for="item in links('footer.links')" :key="item.link" :to="item.link" class="hover:text-white transition-colors">
+            {{ item.title }}
+          </BaseLink>
         </nav>
         <a
-          :href="t('company.facebook')"
+          v-if="text('company.facebook')"
+          :href="text('company.facebook')"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Facebook"

@@ -1,15 +1,5 @@
 import type { WebsiteFence } from "#shared/types/website";
 
-// Tvorų kategorijų puslapiai: raktas = puslapio kelias (/tvoros/<key>) ir i18n raktas,
-// category – MTSoft tvoros kategorija; kortelės nuotrauka – data/website.ts „card.<key>“
-export const FENCE_CATEGORIES = [
-  { key: "skardines-tvoros", category: "Tvora" },
-  { key: "tvoralentes", category: "Tvoralentė" },
-  { key: "segmentines-tvoros", category: "Segmentas" },
-] as const;
-
-export type FenceCategoryKey = (typeof FENCE_CATEGORIES)[number]["key"];
-
 // Viena puslapio kortelė: tvora arba kelios vienodos tvoros (skiriasi tik dydžiu ar pan.)
 export interface FenceGroup {
   fence: WebsiteFence;
@@ -66,11 +56,8 @@ export const groupFences = (list: WebsiteFence[]): FenceGroup[] => {
 export const useFences = () => {
   const fences = useState("fences", () => [] as WebsiteFence[]);
 
-  // kategorijos puslapio kortelės
-  const groupsOf = (key: FenceCategoryKey) => {
-    const category = FENCE_CATEGORIES.find((item) => item.key === key)?.category;
-    return groupFences(fences.value.filter((fence) => fence.category === category));
-  };
+  /** MTSoft kategorijos (Tvora, Tvoralentė, Segmentas) modeliai */
+  const groupsOf = (category: string) => groupFences(fences.value.filter((fence) => fence.category === category));
 
   return {
     fences,

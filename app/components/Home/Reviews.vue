@@ -2,11 +2,11 @@
 // Atsiliepimų juosta: vienodo aukščio kortelės, slenkamos horizontaliai (pirštu arba rodyklėmis).
 // Ilgi atsiliepimai sutrumpinami ir išskleidžiami paspaudus.
 interface Review {
-  title: string;
+  name: string;
   text: string;
 }
 
-defineProps<{ reviews: Review[] }>();
+defineProps<{ title: string; reviews: Review[] }>();
 
 const LONG = 260;
 
@@ -25,7 +25,7 @@ const scroll = (direction: 1 | -1) => {
 <template>
   <div class="flex flex-col gap-10">
     <div class="flex justify-center sm:justify-between items-center gap-8">
-      <h2 class="text-4xl font-medium">{{ $t("home.reviews") }}</h2>
+      <h2 class="text-4xl font-medium">{{ title }}</h2>
       <div class="hidden sm:flex gap-2">
         <button
           v-for="direction in [-1, 1] as const"
@@ -55,7 +55,7 @@ const scroll = (direction: 1 | -1) => {
     >
       <li
         v-for="(review, index) in reviews"
-        :key="review.title + index"
+        :key="index"
         class="snap-start shrink-0 w-[85%] sm:w-[calc(50%-12px)] lg:w-[calc((100%-48px)/3)] bg-gray-100 rounded-lg p-8 flex flex-col gap-4"
       >
         <svg class="w-8 h-8 shrink-0 fill-red-main" viewBox="0 0 24 24" aria-hidden="true">
@@ -63,7 +63,7 @@ const scroll = (direction: 1 | -1) => {
             d="M4 18v-5.2C4 8.6 6.2 6 10 5l.6 1.8C8.5 7.6 7.5 9 7.4 11H10v7H4Zm10 0v-5.2c0-4.2 2.2-6.8 6-7.8l.6 1.8c-2.1.8-3.1 2.2-3.2 4.2H20v7h-6Z"
           />
         </svg>
-        <p :class="expanded[index] ? '' : 'line-clamp-6'">{{ review.text }}</p>
+        <p class="whitespace-pre-line" :class="expanded[index] ? '' : 'line-clamp-6'">{{ review.text }}</p>
         <button
           v-if="review.text.length > LONG"
           type="button"
@@ -73,7 +73,7 @@ const scroll = (direction: 1 | -1) => {
         >
           {{ expanded[index] ? $t("fences.readLess") : $t("fences.readMore") }}
         </button>
-        <p class="mt-auto pt-2 text-xl font-medium">{{ review.title }}</p>
+        <p class="mt-auto pt-2 text-xl font-medium">{{ review.name }}</p>
       </li>
     </ul>
   </div>

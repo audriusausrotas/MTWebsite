@@ -2,17 +2,18 @@
 interface Props {
   title?: string;
   url?: string;
-  to?: string;
+  to: string;
 }
 
 // Visa kortelė – nuoroda. Nuotrauka per NuxtImg (sumažinta pagal ekraną);
 // tamsus perėjimas apačioje, kad pavadinimas būtų įskaitomas ir ant šviesių nuotraukų
-const props = defineProps<Props>();
+defineProps<Props>();
 </script>
 
 <template>
-  <NuxtLink :to="to" class="group relative block h-80 overflow-hidden">
+  <BaseLink :to="to" class="group relative block h-80 overflow-hidden bg-stone-700">
     <NuxtImg
+      v-if="url"
       :src="url"
       :alt="title"
       sizes="sm:100vw md:50vw lg:600px"
@@ -31,5 +32,5 @@ const props = defineProps<Props>();
       </span>
       <span class="text-2xl font-semibold">{{ title }}</span>
     </div>
-  </NuxtLink>
+  </BaseLink>
 </template>

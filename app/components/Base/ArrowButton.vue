@@ -54,7 +54,7 @@ const variants = {
 </script>
 
 <template>
-  <NuxtLink :to="to" class="group flex items-center gap-4 hover:cursor-pointer">
+  <BaseLink :to="to" class="group flex items-center gap-4 hover:cursor-pointer">
     <div
       class="w-14 h-14 flex items-center justify-center border-2 transition-colors duration-100"
       :class="variants[variant].box"
@@ -67,5 +67,5 @@ const variants = {
     <p class="text-sm font-semibold" :class="[variants[variant].text, customText]">
       {{ name }}
     </p>
-  </NuxtLink>
+  </BaseLink>
 </template>

@@ -1,75 +1,8 @@
 {
-  "menu": {
-    "pagrindinis": "Pradžia",
-    "tvoros": "Tvoros",
-    "skardines-tvoros": "Skardinės tvoros",
-    "segmentines-tvoros": "Segmentinės tvoros",
-    "tvoralentes": "Tvoralentės",
-    "kiemo-vartai": "Kiemo vartai",
-    "lauko-zaliuzes": "Lauko žaliuzės",
-    "tvoru-skaiciuokle": "Skaičiuoklė",
-    "skaiciuokle-plus": "Skaičiuoklė plus",
-    "galerija": "Galerija",
-    "straipsniai": "Straipsniai",
-    "apie-mus": "Apie mus",
-    "kontaktai": "Kontaktai",
-    "parduotuve": "Parduotuvė",
-    "taisykles": "Taisyklės",
-    "privatumo-politika": "Privatumo politika",
-    "pristatymas-ir-grazinimas": "Pristatymas ir grąžinimas",
-    "finansuojamas-projektas": "Finansuojamas projektas"
-  },
-  "home": {
-    "title": "Šiuolaikiški tvorų sprendimai Jūsų namų privatumui",
-    "subtitle": "Tvorų, kiemo vartų ir vartelių gamyba bei montavimas – viskas vienoje vietoje.",
-    "viewFences": "Peržiūrėti tvoras",
-    "projects": "Projektai",
-    "products": "Produktai",
-    "reviews": "Atsiliepimai",
-    "search": "Paieška",
-    "seeMore": "Pamatyti daugiau",
-    "more": "Daugiau"
-  },
-  "skaiciuokle": {
-    "title": "Skaičiuoklė",
-    "text": "Gaukite kainos pasiūlymą dabar!",
-    "button": "Skaičiuoti"
-  },
   "contacts": {
-    "seo": {},
-    "ofisoTelNr": "+370 663 47011",
-    "direktoriausTelNr": "+370 690 36336",
-    "vadybininko1TelNr": "+370 675 17745",
-    "vadybininko2TelNr": "+370 600 97933",
-    "buhalterijosTelNr": "+370 611 10211",
-    "ofisoElPastas": "info",
-    "direktorius": "andrius",
-    "vadybininkas1": "audrius",
-    "vadybininkas2": "dalius",
-    "buhalte": "vaida",
-    "registracijosAdresas": "Lauko g. 1, Trakiškių k., Marijampolės sav.",
-    "ofiso2Adresas": "Chemijos g. 4D, Kaunas",
-    "title": "Susisiekite su mumis!",
-    "text": "Mūsų profesionalų komanda atsakys į visus jums rūpimus klausimus, pakonsultuos ir pateiks individualų pasiūlymą, atitinkantį jūsų poreikius.",
-    "button": "Siųsti užklausą",
-    "emailSubject": "Užklausa iš svetainės",
-    "teamTitle": "Mūsų komanda",
-    "roles": {
-      "director": "Direktorius",
-      "manager": "Vadybininkas",
-      "accountant": "Buhalterė"
-    },
-    "offices": {
-      "marijampole": "Marijampolė",
-      "kaunas": "Kaunas"
-    }
+    "emailSubject": "Užklausa iš svetainės"
   },
   "articles": {
-    "article": {
-      "title": "Planuojate tvoros statybą?",
-      "text": "Nežinote, kokią tvorą pasirinkti? Turite kitų klausimų? Susisiekite su Moderni Tvora tvorų specialistais, kurie išklausę jūsų poreikius pasiūlys individualizuotą sprendimą bei atliks visus darbus. Viskas vienoje vietoje nuo A iki Z.",
-      "button-text": "Susisiekti"
-    },
     "pagination": {
       "previous": "Ankstesnis",
       "next": "Kitas",
@@ -80,43 +13,6 @@
     },
     "related": "Kiti straipsniai"
   },
-  "about": {
-    "aprasymas": {
-      "title": "Moderni tvora",
-      "text": "„Moderni Tvora“ – šiuolaikiškus tvorų sprendimus siūlanti įmonė. Ilgametę patirtį turinti profesionalų komanda padeda išsirinkti geriausią tvoros, vartų ir vartelių variantą jūsų įmonės ar privačiam sklypui bei atlieka visus montavimo darbus."
-    },
-    "box1": {
-      "title": "Kodėl mes?",
-      "text": "„Moderni Tvora“ naudojasi pačia pažangiausia įranga, užtikrinančia projektų įgyvendinimo tikslumą. Mūsų asortimente – tik kokybiškiausios medžiagos, garantuojančios tvoros, vartų ar vartelių ilgaamžiškumą jūsų įmonei ar namams."
-    },
-    "box2": {
-      "title": "Darbų garantija",
-      "text": "Užtikrindami kokybę, atliktiems darbams suteikiame 2 metų garantiją, tvoralentėms taikoma 5-10 metų garantija, o mūsų naudojamoms skardoms suteikiama net 45 metų garantija."
-    },
-    "box3": {
-      "title": "Gyva konsultacija biure",
-      "text": "Atvykite į „Moderni Tvora“ biurą Marijampolėje, kur galėsite gyvai apžiūrėti mūsų medžiagų asortimentą, pasikonsultuoti su specialistais dėl savo projekto ir gauti patarimų."
-    },
-    "cards": {
-      "card1": {
-        "title": "Nestandartiniai projektai",
-        "text": "Nestandartiniams sklypams paruošiame individualius planus, atsižvelgiant į unikalų teritorijos reljefą, taip užtikrindami tobulą tvoros pritaikymą jūsų valdoms."
-      },
-      "card2": {
-        "title": "Greitis",
-        "text": "Kokybiškas ir greitas projektų įgyvendinimas nuo plano sudarymo iki tvoros sumontavimo – bene sparčiausiai Lietuvos rinkoje."
-      },
-      "card3": {
-        "title": "Modernus matavimas",
-        "text": "Naudodami inovatyviausią įrangą, sudarome tikslius 3D formato teritorijos planus, kurie atspindi specifinį jūsų sklypo reljefą."
-      },
-      "card4": {
-        "title": "Pilnas projekto įgyvendinimas",
-        "text": "Ilgametę patirtį turinčios brigados pasirūpins sklandžiu procesu, nuo pirmo pamatavimo iki galutinio tvoros, vartų ir vartelių sumontavimo."
-      }
-    },
-    "awardsAlt": "Moderni Tvora įvertinimai: „Stipriausi Lietuvoje“ ir „European Business Masters“"
-  },
   "fences": {
     "constact": "Susisiekti",
     "getPrice": "Paskaičiuoti kainą",
@@ -124,208 +20,9 @@
     "variants": "Galimi variantai",
     "readMore": "Skaityti daugiau",
     "readLess": "Rodyti mažiau",
-    "other": "Kitos tvoros",
-    "intro": {
-      "title": "Tvoros jūsų namams ir verslui",
-      "text": "Gaminame ir montuojame skardines tvoras, tvoralentes ir segmentines tvoras – privatiems kiemams ir įmonių teritorijoms. Padedame išsirinkti modelį ir spalvą, sklypą išmatuojame 3D įranga ir pasirūpiname visais darbais – nuo pirmo matavimo iki sumontuotos tvoros.",
-      "alt": "Skardinė tvora ir varteliai prie šiuolaikinio namo"
-    },
-    "types": {
-      "title": "Tvorų tipai"
-    },
-    "categories": {
-      "skardines-tvoros": {
-        "short": "Plieno profilių tvoros – aklinos ir pramatomos, įvairių RAL spalvų. Šiuolaikiškas sprendimas tiems, kam svarbus privatumas.",
-        "title": "Skardinės tvoros – privatumas ir šiuolaikiškas vaizdas",
-        "text": "Skardinės tvoros surenkamos iš cinkuoto ir milteliniu būdu dažyto plieno profilių, todėl yra atsparios korozijai ir nereikalauja sudėtingos priežiūros. Profiliai skiriasi forma ir pralaidumu – nuo rombo formos Daimond iki langų žaliuzes primenančios Žaliuzi tvoros, tad galite rinktis, kiek privatumo ir šviesos norite savo kieme."
-      },
-      "tvoralentes": {
-        "short": "Metalinės tvoralentės – lentų tvoros vaizdas be dažymo ir priežiūros rūpesčių. Montuojamos vienpusiai arba dvipusiai.",
-        "title": "Tvoralentės – lentų tvoros vaizdas be priežiūros rūpesčių",
-        "text": "Tvoralentės gaminamos iš cinkuoto ir dažyto metalo, todėl nerūdija, neblunka ir nereikalauja priežiūros. Jos montuojamos vienpusiai arba dvipusiai – taip pasirenkate, kiek tvora bus pralaidi žvilgsniams ir vėjui."
-      },
-      "segmentines-tvoros": {
-        "short": "Suvirinto tinklo segmentai – ekonomiškas ir lengvai sumontuojamas aptvėrimas sklypams ir įmonių teritorijoms.",
-        "title": "Segmentinės tvoros – patikimas ir ekonomiškas aptvėrimas",
-        "text": "Segmentinė tvora surenkama iš suvirinto tinklo segmentų, padengtų cinku ir milteliniais dažais. Tai ekonomiškas ir lengvai sumontuojamas sprendimas privatiems sklypams, įmonių teritorijoms ar aikštelėms – segmentus siūlome kelių aukščių."
-      }
-    },
     "empty": {
       "title": "Modelių sąrašas ruošiamas",
       "text": "Susisiekite su mumis – papasakosime apie galimus sprendimus, parodysime pavyzdžius ir parengsime pasiūlymą."
-    },
-    "why": {
-      "title": "Kodėl „Moderni Tvora“",
-      "w1": {
-        "title": "Viskas vienoje vietoje",
-        "text": "Gamyba, matavimas ir montavimas – vienose rankose, todėl jums nereikia derinti kelių rangovų darbų."
-      },
-      "w2": {
-        "title": "Tikslus 3D matavimas",
-        "text": "Naudodami modernią įrangą sudarome tikslų 3D sklypo planą, atspindintį jo reljefą."
-      },
-      "w3": {
-        "title": "Ilgaamžės medžiagos",
-        "text": "Tvoras gaminame iš cinkuoto ir milteliniu būdu dažyto plieno, atsparaus korozijai ir UV spinduliams."
-      },
-      "w4": {
-        "title": "Nestandartiniai sklypai",
-        "text": "Nelygaus reljefo ar netaisyklingos formos sklypams paruošiame individualų tvoros planą."
-      }
-    },
-    "steps": {
-      "title": "Kaip vyksta darbai",
-      "s1": {
-        "title": "Konsultacija ir matavimas",
-        "text": "Aptariame jūsų poreikius, išmatuojame sklypą ir patariame, kuri tvora jam tinka geriausiai."
-      },
-      "s2": {
-        "title": "Pasiūlymas",
-        "text": "Parengiame pasiūlymą su tvoros modeliu, aukščiu, spalva, vartais ir varteliais."
-      },
-      "s3": {
-        "title": "Gamyba",
-        "text": "Tvora pagaminama pagal tikslius jūsų sklypo matmenis."
-      },
-      "s4": {
-        "title": "Montavimas",
-        "text": "Įrengiame pamatus ir stulpus, sumontuojame tvorą, vartus ir vartelius."
-      }
-    },
-    "faq": {
-      "title": "Dažniausi klausimai",
-      "q1": {
-        "q": "Kiek kainuoja tvora?",
-        "a": "Kaina priklauso nuo tvoros modelio, aukščio ir ilgio, sklypo reljefo bei pasirinktų vartų ir vartelių. Tikslų pasiūlymą parengiame išmatavę sklypą – susisiekite ir pakonsultuosime."
-      },
-      "q2": {
-        "q": "Kurią tvorą rinktis?",
-        "a": "Jei svarbiausia privatumas – rinkitės skardinę tvorą arba tvoralentes. Jei reikia ekonomiško teritorijos aptvėrimo – segmentinę tvorą. Atvykę pamatuoti patarsime, kas geriausiai tinka jūsų sklypui ir namo architektūrai."
-      },
-      "q3": {
-        "q": "Ar prie tvoros galima užsakyti vartus ir vartelius?",
-        "a": "Taip. Gaminame stumdomus ir varstomus kiemo vartus bei vartelius, užpildytus tuo pačiu profiliu ir ta pačia spalva kaip tvora, todėl visas aptvėrimas atrodo vientisas."
-      },
-      "q4": {
-        "q": "Kokia garantija suteikiama?",
-        "a": "Atliktiems darbams suteikiame 2 metų garantiją, tvoralentėms taikoma 5–10 metų garantija, o mūsų naudojamoms skardoms – net 45 metų garantija."
-      }
-    },
-    "articles": {
-      "title": "Plačiau apie tvoras",
-      "a1": "Tvoros kaina – kiek kainuoja tvora?",
-      "a2": "Skardinės tvoros – tvorų tipai jūsų sklypui",
-      "a3": "Kaip išsirinkti idealią tvorą pagal jūsų sklypo reljefą?"
-    },
-    "cta": {
-      "title": "Planuojate tvoros statybą?",
-      "text": "Parašykite arba paskambinkite – pakonsultuosime, atvyksime pamatuoti ir parengsime pasiūlymą.",
-      "button": "Gauti pasiūlymą"
-    }
-  },
-  "gates": {
-    "intro": {
-      "title": "Kiemo vartai ir varteliai, derantys prie jūsų tvoros",
-      "text": "Vartai – pirmas dalykas, kurį mato grįžtantys namo ir atvykstantys svečiai. Siūlome stumdomus ir varstomus kiemo vartus bei vartelius, pagamintus pagal individualius matmenis ir užpildytus tuo pačiu profiliu kaip jūsų tvora. Pasirūpiname viskuo – nuo matavimo ir pamatų iki montavimo bei automatikos paleidimo.",
-      "alt": "Stumdomi kiemo vartai ir varteliai su vertikaliu užpildu",
-      "cta": "Gauti pasiūlymą"
-    },
-    "types": {
-      "title": "Vartų tipai"
-    },
-    "sliding": {
-      "title": "Stumdomi vartai",
-      "text": "Stumdomi vartai atsidaro slinkdami išilgai tvoros, todėl neužima vietos nei kieme, nei gatvėje. Tai populiariausias pasirinkimas, kai įvažiavimas trumpas, kyla į kalną ar automobilis statomas prie pat vartų.",
-      "p1": "Nereikia vietos varčioms atsidaryti – patogu žiemą, kai prie vartų susikaupia sniegas",
-      "p2": "Vartai juda ant pamato sumontuotais ratukais, be bėgio važiuojamojoje dalyje",
-      "p3": "Lengvai automatizuojami ir valdomi pulteliu ar telefonu",
-      "alt": "Stumdomi kiemo vartai"
-    },
-    "swing": {
-      "title": "Varstomi vartai",
-      "text": "Varstomi (atveriami) vartai – klasikinis dviejų varčių sprendimas. Jie tinka ten, kur išilgai tvoros nėra vietos stumdomų vartų sąvarai nuvažiuoti, o kieme pakanka erdvės varčioms atsidaryti.",
-      "p1": "Paprasta ir patikima konstrukcija",
-      "p2": "Nereikia laisvos vietos išilgai tvoros",
-      "p3": "Galima automatizuoti iš karto arba vėliau",
-      "alt": "Varstomi dviejų varčių kiemo vartai"
-    },
-    "wicket": {
-      "title": "Varteliai",
-      "text": "Varteliai gaminami to paties stiliaus kaip vartai ir tvora, todėl įėjimas į kiemą atrodo vientisas. Juos galima montuoti šalia vartų arba atskiroje tvoros vietoje.",
-      "p1": "Mechaninė arba elektrinė spyna",
-      "p2": "Galimybė prijungti telefonspynę ar kodinę klaviatūrą",
-      "p3": "Plotis ir aukštis parenkami pagal jūsų įėjimą",
-      "alt": "Kiemo varteliai su spyna"
-    },
-    "infill": {
-      "title": "Užpildas – toks pat kaip tvoros",
-      "text": "Vartų ir vartelių rėmas užpildomas tuo pačiu profiliu ir ta pačia spalva kaip tvora, todėl visas aptvėrimas atrodo kaip vienas gaminys. Rinktis galite iš viso mūsų tvorų asortimento.",
-      "boards": "Tvoralentės",
-      "segment": "Segmentas"
-    },
-    "automation": {
-      "title": "Vartų automatika",
-      "text": "Vartus komplektuojame su patikimų Italijos gamintojų ROGER Technology ir CAME automatika. Pavarą parenkame pagal vartų tipą, svorį ir naudojimo intensyvumą, ją sumontuojame, suprogramuojame ir parodome, kaip naudotis.",
-      "rogerText": "Tylios, sklandžiai veikiančios pavaros kasdieniam naudojimui – tiek stumdomiems, tiek varstomiems vartams.",
-      "cameText": "Vienas žinomiausių vartų automatikos gamintojų pasaulyje – platus pavarų pasirinkimas įvairaus dydžio ir svorio vartams.",
-      "forSliding": "Stumdomiems vartams",
-      "forSwing": "Varstomiems vartams",
-      "f1": "Valdymas pulteliu, o pasirinkus papildomą modulį – ir telefonu",
-      "f2": "Saugos fotoelementai ir signalinė lempa",
-      "f3": "Sklandus pajudėjimas ir sustojimas",
-      "f4": "Rankinis atrakinimas dingus elektrai",
-      "altSliding": "{brand} stumdomų vartų automatikos komplektas",
-      "altSwing": "{brand} varstomų vartų automatikos komplektas"
-    },
-    "steps": {
-      "title": "Kaip vyksta darbai",
-      "s1": {
-        "title": "Konsultacija ir matavimas",
-        "text": "Aptariame jūsų poreikius, išmatuojame įvažiavimą ir patariame, kurio tipo vartai tinka geriausiai."
-      },
-      "s2": {
-        "title": "Pasiūlymas",
-        "text": "Parengiame pasiūlymą su vartų matmenimis, užpildu, spalva ir automatika."
-      },
-      "s3": {
-        "title": "Gamyba",
-        "text": "Vartai pagaminami pagal tikslius jūsų įvažiavimo matmenis."
-      },
-      "s4": {
-        "title": "Montavimas ir paleidimas",
-        "text": "Įrengiame pamatą, sumontuojame vartus, prijungiame ir suprogramuojame automatiką."
-      }
-    },
-    "gallery": {
-      "title": "Mūsų sumontuoti vartai"
-    },
-    "faq": {
-      "title": "Dažniausi klausimai",
-      "q1": {
-        "q": "Ką rinktis – stumdomus ar varstomus vartus?",
-        "a": "Stumdomi vartai patogesni kasdien ir neužima vietos kieme, bet jiems reikia laisvos vietos išilgai tvoros – šiek tiek daugiau nei įvažiavimo plotis. Varstomiems vartams tokios vietos nereikia, tačiau turi likti erdvės varčioms atsidaryti. Atvykę pamatuoti patarsime, kas geriau tinka jūsų sklypui."
-      },
-      "q2": {
-        "q": "Ar vartai derės prie mano tvoros?",
-        "a": "Taip. Vartai ir varteliai užpildomi tuo pačiu profiliu ir ta pačia spalva kaip tvora, todėl atrodo kaip vientisas aptvėrimas."
-      },
-      "q3": {
-        "q": "Ar automatiką galima sumontuoti vėliau?",
-        "a": "Galima, tačiau patogiau tai numatyti iš karto – montuojant vartus atvedami elektros kabeliai ir paruošiamos tvirtinimo vietos, todėl vėliau nereikia ardyti dangos."
-      },
-      "q4": {
-        "q": "Ar galima užsakyti tik vartus, be tvoros?",
-        "a": "Taip, vartus ir vartelius galima užsakyti ir atskirai – užpildą bei spalvą priderinsime prie jau esamos tvoros."
-      }
-    },
-    "articles": {
-      "title": "Plačiau apie vartus",
-      "a1": "Stumdomi ar atveriami kiemo vartai – kurie tinkami man?",
-      "a2": "Tvoros vartai, varteliai ir vartų automatika – ką reikia žinoti"
-    },
-    "cta": {
-      "title": "Norite vartų savo kiemui?",
-      "text": "Parašykite arba paskambinkite – pakonsultuosime, atvyksime pamatuoti ir parengsime pasiūlymą."
     }
   },
   "calc": {
@@ -561,145 +258,6 @@
       "next": "Toliau",
       "back": "Atgal",
       "stepsNav": "Žingsniai"
-    },
-    "about": {
-      "title": "Kaip skaičiuojama tvoros kaina",
-      "p1": "Tvoros kaina priklauso nuo pasirinkto modelio, skardos, aukščio ir bendro ilgio, taip pat nuo to, ar reikia vartų, vartelių, stulpų su pamatėliais ir montavimo. Skaičiuoklė visa tai susumuoja ir iškart parodo preliminarią kainą su PVM.",
-      "p2": "Kaina yra orientacinė: tiksli sąmata sudaroma pamatavus sklypą, nes ją keičia sklypo reljefas ir kitos vietos sąlygos. Savo pasirinkimus galite perduoti vadybininkui – susisieksime ir atsakysime į klausimus.",
-      "link": "Plačiau: nuo ko priklauso tvoros kaina"
-    }
-  },
-  "blinds": {
-    "intro": {
-      "title": "Lauko žaliuzės terasoms, pavėsinėms ir fasadams",
-      "text": "Lauko žaliuzės – skardinės mentės, iš kurių surenkamos terasų ir pavėsinių sienelės, stogeliai bei fasadų uždangos. Jos saugo nuo saulės, vėjo ir pašalinių žvilgsnių, o atvėrus mentes praleidžia šviesą ir orą. Žaliuzes gaminame iš „Arcelor Ultramatt“ skardos pagal jūsų nurodytus ilgius, todėl jas lengva pritaikyti konkrečiai angai ir priderinti prie tvoros ar namo fasado.",
-      "alt": "Terasos pavėsinė su lauko žaliuzėmis",
-      "contact": "Gauti pasiūlymą"
-    },
-    "info": {
-      "title": "Bendra informacija",
-      "i1": {
-        "title": "1–2 savaitės",
-        "text": "Žaliuzių gamybos terminas"
-      },
-      "i2": {
-        "title": "Pagal jūsų ilgius",
-        "text": "Žaliuzės gaminamos pagal užsakovo nurodytus ilgius"
-      },
-      "i3": {
-        "title": "Visoje Lietuvoje",
-        "text": "Pristatome į bet kurią Lietuvos vietą"
-      }
-    },
-    "models": {
-      "text": "Gaminame vieno standarto skardines lauko žaliuzes – 19x100 mm. Jos saugo nuo saulės, vėjo ir pašalinių žvilgsnių, montuojamos horizontaliai arba vertikaliai.",
-      "name": "Lauko žaliuzė {name}",
-      "alt": "Terasos stogelis ir sienelė iš lauko žaliuzių",
-      "thickness": "Storis",
-      "width": "Plotis",
-      "lengthHorizontal": "Ilgis montuojant horizontaliai",
-      "lengthVertical": "Ilgis montuojant vertikaliai",
-      "upTo": "iki {value} mm"
-    },
-    "features": {
-      "f1": "Mentės su grioveliais, kuriais lietaus vanduo nuteka į galus",
-      "f2": "Dvisluoksne technologija dažyta skarda, atspari UV spinduliams",
-      "f3": "Rinkinyje – žaliuzės, varžtai ir fiksavimo skląsčiai",
-      "f4": "Laikikliai – aliuminiai"
-    },
-    "steel": {
-      "title": "Skardos informacija",
-      "text": "Žaliuzėms naudojame tik „Premium“ klasės skardą – tą pačią, iš kurios gaminame skardines tvoras.",
-      "type": "Skardos tipas",
-      "manufacturer": "Gamintojas",
-      "country": "Gamintojo šalis",
-      "countryValue": "Belgija",
-      "techWarranty": "Techninė garantija",
-      "techWarrantyValue": "45 metai",
-      "colorWarranty": "Spalvos garantija",
-      "colorWarrantyValue": "20 metų",
-      "thickness": "Skardos storis",
-      "sameShade": "Identiško atspalvio garantija",
-      "yes": "Taip",
-      "recommendedLength": "Rekomenduojamas elemento ilgis",
-      "coatingMass": "Metalinės dangos masė",
-      "coating": "Padengimas",
-      "coatingValue": "min. 35 mikronai"
-    },
-    "colors": {
-      "title": "Standartinės spalvos",
-      "note": "Nestandartinės spalvos ir dangos – teiraukitės.",
-      "alt": "Spalva RAL {code}"
-    },
-    "cta": {
-      "title": "Reikia lauko žaliuzių?",
-      "text": "Parašykite arba paskambinkite – pakonsultuosime, padėsime apskaičiuoti kiekį ir parengsime pasiūlymą."
-    }
-  },
-  "seo": {
-    "home": {
-      "title": "Tvoros, kiemo vartai ir jų montavimas",
-      "description": "Moderni Tvora – skardinės ir segmentinės tvoros, tvoralentės, kiemo vartai ir lauko žaliuzės. Gamyba, 3D matavimas ir montavimas – viskas vienoje vietoje."
-    },
-    "tvoros": {
-      "title": "Tvoros – skardinės, segmentinės, tvoralentės",
-      "description": "Išsirinkite tvorą savo sklypui: skardinės tvoros, tvoralentės ir segmentinės tvoros. Gamyba ir montavimas – Moderni Tvora."
-    },
-    "skardines-tvoros": {
-      "title": "Skardinės tvoros",
-      "description": "Skardinės tvoros Daimond, Plank, Eglė, Žaliuzi ir kiti profiliai – aklinos ir pramatomos, įvairių RAL spalvų, su montavimu."
-    },
-    "tvoralentes": {
-      "title": "Tvoralentės",
-      "description": "Metalinės tvoralentės Dilė, Alba ir kitos – vienpusis ar dvipusis montavimas, ilgaamžė danga ir profesionalus montavimas."
-    },
-    "segmentines-tvoros": {
-      "title": "Segmentinės tvoros",
-      "description": "Segmentinės tvoros privatiems sklypams ir įmonių teritorijoms – įvairūs aukščiai, cinkuotos ir dažytos, su montavimu."
-    },
-    "kiemo-vartai": {
-      "title": "Kiemo vartai",
-      "description": "Stumdomi ir varstomi kiemo vartai, varteliai ir vartų automatika – pagal individualius matmenis, su tvora derančiu užpildu ir montavimu."
-    },
-    "lauko-zaliuzes": {
-      "title": "Lauko žaliuzės",
-      "description": "Skardinės lauko žaliuzės terasoms, pavėsinėms ir fasadams – gaminamos pagal jūsų ilgius per 1–2 savaites, pristatomos visoje Lietuvoje."
-    },
-    "tvoru-skaiciuokle": {
-      "title": "Tvorų skaičiuoklė – tvoros kaina iškart",
-      "description": "Pasirinkite tvoros modelį, aukštį, ilgį, vartus ir iškart pamatykite preliminarią kainą su montavimu. Be registracijos ir kontaktų.",
-      "h1": "Tvorų skaičiuoklė"
-    },
-    "galerija": {
-      "title": "Galerija – įgyvendinti projektai",
-      "description": "Moderni Tvora sumontuotų tvorų, vartų ir tvoralenčių nuotraukos. Pasisemkite idėjų savo sklypui.",
-      "h1": "Įgyvendintų projektų galerija"
-    },
-    "straipsniai": {
-      "title": "Straipsniai apie tvoras",
-      "description": "Patarimai apie tvoros pasirinkimą, pamatus, montavimą, priežiūrą ir kainą.",
-      "h1": "Straipsniai apie tvoras"
-    },
-    "apie-mus": {
-      "title": "Apie mus",
-      "description": "Moderni Tvora – tvorų gamybos ir montavimo įmonė. 3D matavimas, kokybiškos medžiagos ir patyrusios montavimo brigados."
-    },
-    "kontaktai": {
-      "title": "Kontaktai",
-      "description": "Susisiekite su Moderni Tvora: +370 663 47011, info{'@'}modernitvora.lt. Biurai Marijampolėje ir Kaune."
-    },
-    "finansuojamas-projektas": {
-      "title": "Finansuojamas projektas",
-      "description": "Informacija apie Moderni Tvora finansuojamą projektą."
-    },
-    "parduotuve": {
-      "title": "Parduotuvė",
-      "description": "Tvorų medžiagos ir priedai."
-    },
-    "skaiciuokle-plus": {
-      "title": "Skaičiuoklė plus – tvora 3D vaizde",
-      "description": "Nubraižykite sklypą, pasirinkite tvorą kiekvienai kraštinei, pamatykite ją 3D vaizde ir iškart sužinokite preliminarią kainą.",
-      "h1": "Skaičiuoklė plus"
     }
   },
   "footer": {
@@ -721,7 +279,8 @@
     "closeMenu": "Uždaryti meniu",
     "language": "Kalba",
     "home": "Moderni Tvora – pradžia",
-    "breadcrumbs": "Naršymo kelias"
+    "breadcrumbs": "Naršymo kelias",
+    "start": "Pradžia"
   },
   "gallery": {
     "previous": "Ankstesnė nuotrauka",
@@ -741,10 +300,6 @@
   "map": {
     "google": "Atidaryti Google Maps",
     "waze": "Atidaryti Waze"
-  },
-  "shop": {
-    "title": "Parduotuvė jau ruošiama",
-    "text": "Internetinę parduotuvę dar kuriame. Kol kas tvoras, vartus ir lauko žaliuzes galite užsisakyti susisiekę su mumis – pakonsultuosime ir parengsime pasiūlymą."
   },
   "calcPlus": {
     "view": {
@@ -907,16 +462,5 @@
       "manual": "Nukopijuokite nuorodą:",
       "help": "Nuoroda atidaro skaičiuoklę su visais jūsų pasirinkimais – sklypu, tvoromis ir vartais."
     }
-  },
-  "company": {
-    "email": "info{'@'}modernitvora.lt",
-    "code": "305174431",
-    "vat": "LT100013165913",
-    "bank": "Swedbank AB",
-    "iban": "LT247300010158952845",
-    "facebook": "https://www.facebook.com/ModerniTvora"
-  },
-  "notice": {
-    "text": ""
   }
 }

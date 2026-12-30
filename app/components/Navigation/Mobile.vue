@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { navigation } from "~/config/navigation";
 const { t } = useI18n();
 const route = useRoute();
-const localePath = useLocalePath();
+const { home } = useLang();
+const { links } = useContent();
 
 const menuOpen = ref<boolean>(false);
 const searchOpen = ref<boolean>(false);
@@ -12,10 +12,7 @@ const closeHandler = () => {
   searchOpen.value = false;
 };
 
-const isActive = (to: string) => {
-  const path = localePath(to);
-  return route.path === path || route.path.startsWith(path + "/");
-};
+const isActive = (path: string) => route.path === path || route.path.startsWith(path + "/");
 
 watch(() => route.fullPath, closeHandler);
 </script>
@@ -39,9 +36,9 @@ watch(() => route.fullPath, closeHandler);
         />
       </button>
 
-      <NuxtLinkLocale to="/" :aria-label="t('nav.home')" @click="closeHandler">
+      <NuxtLink :to="home" :aria-label="t('nav.home')" @click="closeHandler">
         <img src="/icons/logo.svg" :alt="t('nav.home')" width="100" height="50" />
-      </NuxtLinkLocale>
+      </NuxtLink>
 
       <NavigationLangSelector class="text-white" />
     </div>
@@ -69,15 +66,15 @@ watch(() => route.fullPath, closeHandler);
         </button>
         <BaseSearch v-if="searchOpen" dark @navigate="closeHandler" />
         <template v-else>
-          <NuxtLinkLocale
-            v-for="item in navigation"
-            :key="item.to"
-            :to="item.to"
+          <BaseLink
+            v-for="item in links('menu')"
+            :key="item.link"
+            :to="item.link"
             class="transition"
-            :class="isActive(item.to) ? 'text-red-500 hover:text-red-500' : 'hover:text-red-300'"
+            :class="isActive(item.link) ? 'text-red-500 hover:text-red-500' : 'hover:text-red-300'"
           >
-            {{ t(item.name) }}
-          </NuxtLinkLocale>
+            {{ item.title }}
+          </BaseLink>
         </template>
       </nav>
     </Transition>

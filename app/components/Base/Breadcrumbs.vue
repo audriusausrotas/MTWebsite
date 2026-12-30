@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { absoluteUrl } from "#shared/site";
 
-const { t } = useI18n();
-const localePath = useLocalePath();
-const { breadcrumbs } = useBreadcrumbs();
+const props = defineProps<{ crumbs: { title: string; path: string }[] }>();
 
-// Pradžia + puslapio kelias; adresai jau išversti į dabartinę kalbą
+const { t } = useI18n();
+const { home } = useLang();
+
 const items = computed(() => [
-  { label: t("menu.pagrindinis"), to: localePath("/") },
-  ...breadcrumbs.value.map((crumb) => ({ label: crumb.label, to: localePath(crumb.to) })),
+  { label: t("nav.start"), to: home.value },
+  ...props.crumbs.map(({ title, path }) => ({ label: title, to: path })),
 ]);
 
 // Google rezultatuose rodomas kelias (BreadcrumbList)
@@ -17,8 +17,7 @@ useHead(() => ({
     {
       key: "breadcrumbs-ld",
       type: "application/ld+json",
-      innerHTML: JSON.stringify({
-        "@context": "https://schema.org",
+      innerHTML: jsonLd({
         "@type": "BreadcrumbList",
         itemListElement: items.value.map((item, index) => ({
           "@type": "ListItem",

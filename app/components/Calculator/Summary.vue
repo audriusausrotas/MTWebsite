@@ -158,7 +158,8 @@ const fields = computed(() => [
   { label: t("calc.steps.install"), values: [installLine.value] },
 ]);
 
-const phone = computed(() => t("contacts.ofisoTelNr"));
+const { text: field } = useContent();
+const phone = computed(() => field("company.phone"));
 </script>
 
 <template>

@@ -3,8 +3,8 @@ export default defineEventHandler(async (event) => {
   const name = getRouterParam(event, "name") ?? "";
   if (!/^[a-z2-7]{26}-\d{1,4}x\d{1,4}\.jpg$/.test(name)) throw createError({ statusCode: 404, statusMessage: "Nuotrauka nerasta" });
   const width = String(getQuery(event).w ?? "");
-  const { apiBase } = useRuntimeConfig(event);
-  const url = new URL(`/api/siteMedia/${name}`, apiBase);
+  const { contentBase } = useRuntimeConfig(event);
+  const url = new URL(`/api/siteMedia/${name}`, contentBase);
   if (width === "480" || width === "960") url.searchParams.set("w", width);
   let photo: Blob;
   try {

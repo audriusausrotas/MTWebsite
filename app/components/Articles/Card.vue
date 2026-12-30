@@ -1,25 +1,21 @@
 <script setup lang="ts">
-import type { ArticleListItem } from "#shared/types/website";
+import type { ArticleCard } from "../../svetaine/tipai";
 
 // Straipsnio kortelė (sąraše ir „Kiti straipsniai“): visa kortelė – nuoroda
-const props = withDefaults(defineProps<{ article: ArticleListItem; tag?: "h2" | "h3" }>(), {
+withDefaults(defineProps<{ article: ArticleCard; tag?: "h2" | "h3" }>(), {
   tag: "h2",
 });
-
-const localePath = useLocalePath();
-
-const slug = computed(() => props.article.path.split("/").pop() ?? "");
 </script>
 
 <template>
   <NuxtLink
-    :to="localePath({ name: 'straipsniai-slug', params: { slug } })"
+    :to="article.path"
     class="group flex flex-col h-full rounded-lg overflow-hidden bg-white border border-gray-100 shadow-lg transition-shadow hover:shadow-xl"
   >
     <div class="overflow-hidden bg-gray-100">
       <NuxtImg
         v-if="article.image"
-        :src="article.image"
+        :src="article.image.src"
         :alt="article.title"
         sizes="sm:100vw md:50vw lg:400px"
         loading="lazy"
@@ -33,8 +29,8 @@ const slug = computed(() => props.article.path.split("/").pop() ?? "");
       >
         {{ article.title }}
       </component>
-      <p v-if="article.description" class="text-gray-700 line-clamp-3">
-        {{ article.description }}
+      <p v-if="article.text" class="text-gray-700 line-clamp-3">
+        {{ article.text }}
       </p>
       <span class="mt-auto pt-2 font-bold text-red-main">
         {{ $t("articles.pagination.read-more") }}

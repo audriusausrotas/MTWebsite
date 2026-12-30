@@ -5,7 +5,7 @@ import { FENCE_MARKS } from "~/composables/usePlusCalculator";
 // su kiekiu, vienetu, vieneto kaina ir suma be PVM; apačioje – suma be PVM, PVM ir su PVM);
 // „Gauti pasiūlymą“ (užklausa vadybininkui) ir „Dalintis nuoroda“ (atidaro skaičiuoklę su tais pačiais pasirinkimais)
 const { t, locale } = useI18n();
-const localePath = useLocalePath();
+const { local } = useLang();
 const { plus, plusResult, plusLoading, plusMissing, plusRequest, usedFences, fenceIndexOf, config, consoleCount, shareCode } =
   usePlusCalculator();
 const { number, linesOf, fenceTitle, inquiryFields } = usePlusSummary();
@@ -27,7 +27,7 @@ const shareState = ref<"" | "copied" | "manual">("");
 const shareLink = ref("");
 
 const share = async () => {
-  const link = linkFor(localePath("/skaiciuokle-plus"));
+  const link = linkFor(local("/skaiciuokle-plus"));
   shareLink.value = link;
   // telefone – sistemos „Dalintis“ meniu
   if (navigator.share && window.matchMedia("(pointer: coarse)").matches) {

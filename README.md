@@ -1,40 +1,57 @@
 # MTWebsite – modernitvora.lt
 
-Nauja „Moderni Tvora“ svetainė (Nuxt 4, Tailwind 4, @nuxtjs/i18n, @nuxt/content). Talpinama Vercel.
+„Moderni Tvora“ svetainė (Nuxt 4, Tailwind 4, @nuxtjs/i18n). Turinį klientas keičia Platformoje, lange „Tinklapis“.
 
 ## Paleidimas
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000, duomenys iš http://localhost:3001 (MTSoftServer)
-npm run build    # produkcinis build'as (Vercel preset)
+npm run dev        # http://localhost:3000, duomenys iš http://localhost:3001
+npm run typecheck
+npm run build
 ```
+
+| Aplinkos kintamasis        | Kam                                                             | Numatyta (serveryje)            |
+| -------------------------- | --------------------------------------------------------------- | ------------------------------- |
+| `NUXT_API_BASE`            | MTSoft: tvoros, galerija, skaičiuoklės parinktys ir kainos      | `https://mtsoft.lt`             |
+| `NUXT_CONTENT_BASE`        | Platforma: redaktoriumi pakeistas turinys ir įkeltos nuotraukos | `https://mtsoft.mtsoft-apps.lt` |
+| `NUXT_PUBLIC_PLATFORM_URL` | Platformos adresas, kurio lange rodoma redaktoriaus peržiūra    | `https://mtsoft.mtsoft-apps.lt` |
+| `NUXT_PUBLIC_GATEWAY_BASE` | Pokalbių langas ir skaičiuoklės užklausos                       | `https://hooks.mtsoft.lt`       |
 
 ## Diegimas
 
-- **Savas serveris (laikinai `modernitvora.mtsoft.lt`):** push į `main` → `.github/workflows/deploy.yml` (tas pats principas kaip MTSoft) sukompiliuoja projektą ir įkelia `.output` į `/var/www/modernitvora`; PM2 procesas `moderni-tvora-website` klausosi `127.0.0.1:7000`, viešai – per Caddy. Reikalingi repozitorijos „secrets“: `VPS_IP`, `VPS_USERNAME`, `VPS_SSH_KEY`.
-- **Vercel:** veikia kaip anksčiau (preset'as parenkamas automatiškai).
-- Kanoninis adresas visur – `https://modernitvora.lt` (`shared/site.ts`), todėl laikinas subdomenas paieškoje nedubliuoja svetainės.
+Push į `main` → `.github/workflows/deploy.yml` sukompiliuoja ir įdiegia serveryje; naujai versijai nepasileidus lieka ankstesnė. Versijos ir
+būklė – Platformos valdymo skyde, „Tinklapiai“. Kanoninis adresas visur – `https://modernitvora.lt` (`shared/site.ts`).
 
-MTSoft API adresą galima perrašyti per `NUXT_API_BASE` (numatyta: dev – `http://localhost:3001`, prod – `https://mtsoft.lt`).
+## Puslapiai ir redaktorius
 
-## Kas iš kur
+Bendros taisyklės (laukų rūšys, aprašas `/platforma.json`, peržiūra) – Platformos README „Tinklapio redaktorius“.
 
-- **Valdymas iš Platformos (langas „Tinklapis“):** tekstai, SEO, nuotraukos, atsiliepimai, skelbimas, spalva ir kontaktai. Laukų sąrašas ir numatytosios reikšmės – Platformos `clients/mtsoft/website.json`; numatytąsias reikšmes pakeitus čia (`i18n/locales`, `app/data/website.ts`), atnaujinti ir ten.
-  - `server/utils/websiteContent.ts` skaito tik pakeistas reikšmes (`/api/website/content?saved=1`, 30 s kešas); Platformai neatsakius rodomi numatytieji.
-  - `app/plugins/website.ts` pakeistus tekstus uždeda ant i18n, todėl komponentuose – įprastas `$t(...)`; nuotraukos – `useWebsite().image("raktas")`.
-  - Įkeltos nuotraukos – `/media/…` (`server/routes/media`), mažesnius dydžius parenka `app/providers/site.ts`.
-- **Kalbos:** lietuvių be priešdėlio, anglų – `/en`. Išversti adresai – `nuxt.config.ts` → `i18n.pages`. Tekstai – `i18n/locales/*.json`, puslapių SEO – raktas `seo.<puslapis>`.
-- **Straipsniai ir teisiniai tekstai:** `content/lt/straipsniai`, `content/en/articles`, `content/<kalba>/tekstai`. Frontmatter: `title`, `description`, `seoTitle`, `seoDescription`, `image`, `date`. Sąraše (kortelės) rodomas `title`, `description` ir `image`; rikiuojama pagal `date` (naujausi viršuje). Straipsnio pavadinimas rodomas viršutinėje juostoje, todėl teksto `# antraštė` praleidžiama.
-- **Viršutinės juostos nuotrauka:** `app/data/website.ts` raktas `hero.<breadcrumb>`; be jo – `hero.kita`.
-- **Galerijos filtrai:** mygtukai sudaromi iš nuotraukų pavadinimų (MTSoft „Tinklapio nustatymai“) – vienodai pavadintos nuotraukos patenka į vieną filtrą.
-- **Kontaktai:** darbuotojų kortelės – iš i18n `contacts` (`Contacts/Team.vue`); biurų žemėlapiai – `Contacts/Map.vue`.
-- **Tvoros, galerija, vartų puslapio vaizdai ir galerija, finansuojamas projektas:** valdomi MTSoft'e (Tinklapio nustatymai, tvorų nustatymai „Rodyti tinklapyje“). Svetainės serveris juos ima per `server/api/site-data.get.ts` → `server/utils/siteData.ts`:
-  - iš `getFences` paliekami tik vieši laukai (be kainų ir savikainos), tik tvoros su „Rodyti tinklapyje“;
-  - atsakymas kešuojamas 1 min.;
-  - jei mtsoft.lt nepasiekiamas, svetainė veikia toliau, tik be šių duomenų.
-  - Nuotraukos – įkeltos Platformoje (`/media/...`) arba šio projekto `public/images`.
-- **Lauko žaliuzės:** `app/pages/lauko-zaliuzes.vue`, tekstai – i18n raktas `blinds` (be kainų). Nuorodos į MTSoft skaičiuoklę nėra (MTSoft – privatus); žaliuzių skaičiuoklė bus prie tvorų skaičiuoklės.
-- **Skaičiuoklė (`/tvoru-skaiciuokle`):** parinktys ir kaina – iš MTSoft (`server/api/calculator.get.ts`, `server/api/estimate.post.ts` → MTSoft `/api/webCalculator`, `/api/webEstimate`); naršyklė į MTSoft tiesiogiai nesikreipia. Modelių nuotraukos – tvorų nuotraukos iš MTSoft tvorų nustatymų. Būsena ir pasirinkimų taisyklės – `app/composables/useCalculator.ts`, žingsniai – `app/components/Calculator/`. Kol nėra užklausų formos, „Gauti pasiūlymą“ atidaro laišką su pasirinkimais.
-- **Paieška:** `server/api/search.get.ts` (tvorų pavadinimai + straipsnių pavadinimai/aprašymai).
-- **SEO:** canonical, hreflang, og ir `titleTemplate` – `app/app.vue`; `sitemap.xml` – `server/routes/sitemap.xml.ts`; neužbaigti puslapiai turi `definePageMeta({ noindex: true })` ir nėra sitemap'e.
+- **`app/svetaine/`** – pradinis turinys: `puslapiai.ts` (puslapiai, adresai ir SEO abiem kalbomis), `straipsniai.json`, `taisykles.json`
+  (teisiniai tekstai), `laukai.ts` (meniu, spalva, kontaktai ir kiti bendri laukai), `kalbos.ts`. Klientui puslapį ar lauką pakeitus, rodomas jo
+  variantas. Puslapių, blokų ir laukų `id` / `key` nekeisti – pagal juos randami kliento pakeitimai.
+- **`app/blokai/`** – blokai, iš kurių dedami puslapiai: `index.ts` aprašo laukus, `<type>.vue` – kaip blokas atrodo. Naujas blokas – įrašas
+  `index.ts` ir failas šalia; Platforma jį pamato pati.
+- **Suprogramuotos dalys** (`fixed`): tvorų modeliai, vartų nuotraukos, galerija, finansuojamo projekto plakatai ir abi skaičiuoklės. Klientas
+  keičia tik tekstus aplink jas.
+- **`app/pages/[...slug].vue`** rodo visus puslapius; straipsnius – `components/Articles/Page.vue`.
+- **`server/utils/content.ts`** sudeda pradinį turinį su pakeitimais iš Platformos. Platformai neatsakant rodomas paskutinis gautas turinys.
+- **Kalbos:** lietuvių be priešdėlio, anglų – `/en`. Anglų kalbos tekstas – tas pats raktas su `_en`; jo nėra – rodomas lietuviškas.
+  Neverčiami redaktoriuje užrašai (mygtukai, skaičiuoklės, paieška) – `i18n/locales`.
+- **Nuotraukos** iš redaktoriaus – `/media/…` (`server/routes/media`), jų dydžius parenka `app/providers/site.ts`.
+
+## Duomenys iš MTSoft
+
+- **Tvoros, galerija, vartų nuotraukos, finansuojamas projektas** – MTSoft „Tinklapio nustatymai“ ir tvorų nustatymas „Rodyti tinklapyje“.
+  Serveris juos ima per `server/api/site-data.get.ts` → `server/utils/siteData.ts`: paliekami tik vieši laukai (be kainų ir savikainos), atsakymas
+  laikomas 1 min.; MTSoft nepasiekiamas – svetainė veikia toliau be šių duomenų.
+- **Galerijos filtrai** sudaromi iš nuotraukų pavadinimų: vienodai pavadintos patenka į vieną filtrą.
+- **Skaičiuoklė** (`/tvoru-skaiciuokle`): parinktys ir kaina – iš MTSoft (`server/api/calculator.get.ts`, `estimate.post.ts`); naršyklė į MTSoft
+  tiesiogiai nesikreipia. Pasirinkimų taisyklės – `app/composables/useCalculator.ts`, žingsniai – `app/components/Calculator/`. `/skaiciuokle-plus` –
+  laikina: su sklypu ir 3D vaizdu, kol pakeis senąją.
+- **Paieška** – `server/api/search.get.ts` (tvorų pavadinimai, straipsnių pavadinimai ir aprašymai).
+
+## SEO
+
+Pavadinimas, aprašymas, canonical, hreflang ir Open Graph – `composables/usePageSeo.ts` (redaktoriuje „SEO ir adresas“); bendra `<head>` dalis –
+`useSiteHead.ts`; `sitemap.xml` – `server/routes/sitemap.xml.ts`. Neužbaigti puslapiai – `NOINDEX` ir `NOT_IN_SITEMAP` (`app/svetaine/index.ts`).

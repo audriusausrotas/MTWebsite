@@ -41,3 +41,31 @@ input[type="number"]::-webkit-outer-spin-button {
   transform: translateY(-20px);
   opacity: 0;
 }
+
+/* Ilgi tekstai (RichText prose): straipsniai ir – su prose-page – taisyklės */
+.prose :where(h2) {
+  font-size: 1.4rem;
+}
+
+.prose :where(h3) {
+  font-size: 1.2rem;
+}
+
+@media (min-width: 600px) {
+  .prose :where(h2) {
+    font-size: 1.8rem;
+  }
+
+  .prose :where(h3) {
+    font-size: 1.3rem;
+  }
+}
+
+.prose-page :where(h2) {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.prose-page :where(h3) {
+  font-size: 1.25rem;
+}

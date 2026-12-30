@@ -27,23 +27,12 @@ export interface SiteData {
   funded: SiteImage[];
   // vartų puslapio nuotraukos
   gates: SiteImage[];
-  // vartų puslapio fiksuoti vaizdai: name – vietos raktas (intro, sliding, ...)
-  gateSlots: SiteImage[];
 }
 
 export interface SearchResult {
   type: "fence" | "article";
   title: string;
-  // tvorai – kategorija, straipsniui – content kelias (/straipsniai/... arba /articles/...)
+  // tvorai – kategorija, straipsniui – jo adresas
   category?: string;
   path?: string;
-}
-
-// Straipsnis sąraše (content kelias: /straipsniai/... arba /articles/...; date – YYYY-MM-DD, tik rikiavimui)
-export interface ArticleListItem {
-  title: string;
-  path: string;
-  image?: string;
-  description?: string;
-  date?: string;
 }

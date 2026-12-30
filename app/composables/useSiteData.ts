@@ -8,7 +8,6 @@ const STATE_KEY: Record<Part, string> = {
   gallery: "images",
   funded: "funded",
   gates: "gateImages",
-  gateSlots: "gateSlots",
 };
 
 // Puslapis, kuriam reikia MTSoft duomenų, įsikelia tik savo dalį (kitų puslapių HTML jų neneša).

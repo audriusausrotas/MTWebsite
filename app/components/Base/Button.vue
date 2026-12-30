@@ -14,15 +14,14 @@ const props = withDefaults(defineProps<Props>(), {
 </script>
 
 <template>
-  <NuxtLink
+  <BaseLink
     v-if="to || href"
-    :to="to || href"
-    :external="!!href"
+    :to="(to || href)!"
     class="flex gap-2 border-2 px-4 justify-center items-center border-red-main text-red-main font-bold hover:cursor-pointer hover:bg-red-100 transition-colors"
     :class="[width, height]"
   >
     <slot />
-  </NuxtLink>
+  </BaseLink>
   <button
     v-else
     class="flex gap-2 border-2 px-4 justify-center items-center border-red-main text-red-main font-bold hover:cursor-pointer hover:bg-red-100 transition-colors disabled:opacity-40 disabled:cursor-default disabled:hover:bg-transparent"

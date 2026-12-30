@@ -5,8 +5,7 @@ import { FENCE_CATEGORY_PAGES } from "#shared/site";
 const props = withDefaults(defineProps<{ dark?: boolean }>(), { dark: false });
 const emit = defineEmits<{ navigate: [] }>();
 
-const { locale } = useI18n();
-const localePath = useLocalePath();
+const { lang, local } = useLang();
 
 const input = ref("");
 const results = ref<SearchResult[]>([]);
@@ -28,7 +27,7 @@ watch(input, (value) => {
     const request = ++lastRequest;
     try {
       const data = await $fetch<SearchResult[]>("/api/search", {
-        query: { q: term, locale: locale.value },
+        query: { q: term, locale: lang.value.id },
       });
       // senesnis atsakymas neperrašo naujesnio
       if (request !== lastRequest) return;
@@ -47,12 +46,7 @@ const fences = computed(() => results.value.filter((r) => r.type === "fence"));
 const articles = computed(() => results.value.filter((r) => r.type === "article"));
 
 const linkTo = (result: SearchResult) =>
-  result.type === "fence"
-    ? localePath(FENCE_CATEGORY_PAGES[result.category ?? ""] ?? "/tvoros")
-    : localePath({
-        name: "straipsniai-slug",
-        params: { slug: result.path?.split("/").pop() ?? "" },
-      });
+  result.type === "fence" ? local(FENCE_CATEGORY_PAGES[result.category ?? ""] ?? "/tvoros") : (result.path ?? "/");
 </script>
 
 <template>

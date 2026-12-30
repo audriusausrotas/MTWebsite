@@ -3,14 +3,13 @@ import type { FenceGroup } from "~/composables/useFences";
 
 // Tvoros modelio blokas: galerija (nuotrauka + brėžinys) ir aprašymas
 const props = defineProps<{ group: FenceGroup; reverse?: boolean }>();
-const localePath = useLocalePath();
-const { locale } = useI18n();
+const { lang, local } = useLang();
 
 const fence = computed(() => props.group.fence);
 
 // Aprašymas MTSoft'e skirstomas <br>
 const text = computed(() =>
-  (locale.value === "en" ? fence.value.descriptionEn : fence.value.description)
+  (lang.value.path ? fence.value.descriptionEn : fence.value.description)
     .split("<br>")
     .map((line) => line.trim())
     .filter(Boolean),
@@ -76,8 +75,8 @@ const visibleCount = computed(() => {
       </button>
 
       <div class="flex flex-col sm:flex-row gap-4 items-center justify-center md:justify-start">
-        <BaseButton :to="localePath('/tvoru-skaiciuokle')">{{ $t("fences.getPrice") }}</BaseButton>
-        <BaseButton :to="localePath('/kontaktai')">{{ $t("fences.constact") }}</BaseButton>
+        <BaseButton :to="local('/tvoru-skaiciuokle')">{{ $t("fences.getPrice") }}</BaseButton>
+        <BaseButton :to="local('/kontaktai')">{{ $t("fences.constact") }}</BaseButton>
       </div>
     </div>
   </article>

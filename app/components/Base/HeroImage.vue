@@ -3,15 +3,16 @@ interface Props {
   url?: string;
   name?: string;
   heading?: boolean;
-  breadcrumbs?: boolean;
+  // kelias iki puslapio – po nuotrauka
+  crumbs?: { title: string; path: string }[];
   // ilgas pavadinimas (pvz. straipsnio) – mažesnis šriftas
   small?: boolean;
 }
-const props = withDefaults(defineProps<Props>(), {
+withDefaults(defineProps<Props>(), {
   url: "/images/hero1.jpg",
   name: "",
   heading: true,
-  breadcrumbs: true,
+  crumbs: undefined,
   small: false,
 });
 </script>
@@ -40,7 +41,6 @@ const props = withDefaults(defineProps<Props>(), {
         </component>
       </div>
     </div>
-    <BaseBreadcrumbs v-if="breadcrumbs" />
-    <div v-else class="h-20"></div>
+    <BaseBreadcrumbs v-if="crumbs" :crumbs="crumbs" />
   </div>
 </template>

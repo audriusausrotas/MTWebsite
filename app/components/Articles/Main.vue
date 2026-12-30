@@ -1,18 +1,11 @@
 <script setup lang="ts">
-import type { ArticleListItem } from "#shared/types/website";
+import type { ArticleCard } from "../../svetaine/tipai";
 
-const { locale } = useI18n();
+const props = defineProps<{ articles: ArticleCard[] }>();
 const route = useRoute();
 
-// Sąrašas per serverio API (naršyklei nereikia content duomenų bazės)
-const { data: articles } = await useFetch<ArticleListItem[]>("/api/articles", {
-  key: `articles-${locale.value}`,
-  query: { locale },
-  default: () => [],
-});
-
 const perPage = 9;
-const totalPages = computed(() => Math.max(1, Math.ceil(articles.value.length / perPage)));
+const totalPages = computed(() => Math.max(1, Math.ceil(props.articles.length / perPage)));
 
 // Puslapis laikomas adrese (?page=2) – „atgal“ grąžina į tą patį puslapį
 const currentPage = computed(() => {
@@ -22,7 +15,7 @@ const currentPage = computed(() => {
 
 const pagedArticles = computed(() => {
   const start = (currentPage.value - 1) * perPage;
-  return articles.value.slice(start, start + perPage);
+  return props.articles.slice(start, start + perPage);
 });
 
 const goToPage = async (page: number) => {
