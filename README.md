@@ -14,8 +14,8 @@ npm run build
 | Aplinkos kintamasis        | Kam                                                             | Numatyta (serveryje)            |
 | -------------------------- | --------------------------------------------------------------- | ------------------------------- |
 | `NUXT_API_BASE`            | MTSoft: tvoros, galerija, skaičiuoklės parinktys ir kainos      | `https://mtsoft.lt`             |
-| `NUXT_CONTENT_BASE`        | Platforma: redaktoriumi pakeistas turinys ir įkeltos nuotraukos | `https://mtsoft.mtsoft-apps.lt` |
-| `NUXT_PUBLIC_PLATFORM_URL` | Platformos adresas, kurio lange rodoma redaktoriaus peržiūra    | `https://mtsoft.mtsoft-apps.lt` |
+| `NUXT_CONTENT_BASE`        | Platforma: redaktoriumi pakeistas turinys ir įkeltos nuotraukos | `https://mtsoft.inosoft.lt` |
+| `NUXT_PUBLIC_PLATFORM_URL` | Platformos adresas, kurio lange rodoma redaktoriaus peržiūra    | `https://mtsoft.inosoft.lt` |
 | `NUXT_PUBLIC_GATEWAY_BASE` | Pokalbių langas ir skaičiuoklės užklausos                       | `https://hooks.mtsoft.lt`       |
 
 ## Diegimas

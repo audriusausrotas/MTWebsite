@@ -33,13 +33,13 @@ export default defineNuxtConfig({
     // Tvoros, galerija ir kainos – iš MTSoft (naudojama tik serveryje). Galima perrašyti per NUXT_API_BASE.
     apiBase: process.env.NODE_ENV === "development" ? "http://localhost:3001" : "https://mtsoft.lt",
     // Redaktoriumi pakeistas turinys ir įkeltos nuotraukos – iš Platformos. Galima perrašyti per NUXT_CONTENT_BASE.
-    contentBase: process.env.NODE_ENV === "development" ? "http://localhost:3001" : "https://mtsoft.mtsoft-apps.lt",
+    contentBase: process.env.NODE_ENV === "development" ? "http://localhost:3001" : "https://mtsoft.inosoft.lt",
     public: {
       // MTSoft užklausų servisas (meta-gateway): pokalbių langas ir skaičiuoklės užklausos. Galima perrašyti per
       // NUXT_PUBLIC_GATEWAY_BASE. Tinklapio adresas turi būti įrašytas serviso WEB_ORIGINS sąraše.
       gatewayBase: "https://hooks.mtsoft.lt",
       // Platforma, kurios „Tinklapis“ lange redaguojamas šis tinklapis (kas gali jį įdėti į peržiūros langą)
-      platformUrl: process.env.NODE_ENV === "development" ? "http://localhost:5173" : "https://mtsoft.mtsoft-apps.lt",
+      platformUrl: process.env.NODE_ENV === "development" ? "http://localhost:5173" : "https://mtsoft.inosoft.lt",
     },
   },
 
